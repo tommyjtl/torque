@@ -404,6 +404,59 @@ def resolve_proposal(proposal, vision, recent, navigation):
     )
 
 
+class LocalGemma:
+    """Run Gemma E4B for route choices or game-frame decisions on the Mac."""
+
+    def __init__(self, *, vision=False):
+        self.context_size = 4096 if vision else 2048
+        self.client = httpx.Client(
+            base_url="http://127.0.0.1:11434", timeout=20, trust_env=False
+        )
+
+    def warmup(self):
+        response = self.client.post("/api/generate", json={
+            "model": DECISION_MODEL, "keep_alive": "30m", "stream": False,
+            "options": {"num_ctx": self.context_size},
+        })
+        response.raise_for_status()
+
+    def _chat(self, message, max_tokens, schema):
+        response = self.client.post("/api/chat", json={
+            "model": DECISION_MODEL,
+            "think": False,
+            "stream": False,
+            "keep_alive": "30m",
+            "options": {"temperature": 0, "num_predict": max_tokens, "num_ctx": self.context_size},
+            "format": schema,
+            "messages": [message],
+        })
+        response.raise_for_status()
+        return json.loads(response.json()["message"]["content"])
+
+    def _read_frame(self, jpeg, prompt, max_tokens, *, schema):
+        return self._chat({"role": "user", "content": prompt,
+                           "images": [base64.b64encode(jpeg).decode("ascii")]}, max_tokens, schema)
+
+    def choose(self, objective, suggested, allowed, recent, memory, *, camera=None):
+        schema = {
+            "type": "object", "properties": {"action": {"type": "string", "enum": allowed}},
+            "required": ["action"], "additionalProperties": False,
+        }
+        prompt = (
+            "Choose one Quake movement input. Follow the suggested route when available. "
+            "If recent inputs have stalled, choose an allowed recovery move. Return only the action in JSON. "
+            + json.dumps({"objective": objective, "suggested": suggested, "allowed": allowed,
+                          "recent": recent, "camera": camera, "outcome": memory.get("last_outcome")}, separators=(",", ":"))
+        )
+        action = self._chat({"role": "user", "content": prompt}, 28, schema)["action"]
+        if action not in allowed:
+            raise ValueError("Local Gemma returned an unavailable game input")
+        return action
+
+    def close(self):
+        self.client.close()
+
+
 class Models:
     def __init__(self, key, *, single_call=False, cloud_model=VISION_MODEL):
         self.cloud_model = cloud_model

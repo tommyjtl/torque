@@ -4,8 +4,10 @@ from queue import Queue
 import subprocess
 import sys
 import io
-from threading import Thread
+from tempfile import TemporaryDirectory
+from threading import Condition, Thread
 import unittest
+from unittest.mock import Mock, patch
 from PIL import Image
 
 from encounter_memory import EncounterMemory
@@ -13,15 +15,134 @@ from navigation import RouteMemory
 from unoq_bridge import turn_duration
 from unoq_observatory import (
     BoardGuide,
+    DecisionStats,
+    board_address,
+    camera_heading,
     camera_steer,
     choose,
+    choose_player,
+    guard_correction,
     limit_blind_turns,
     move_choices,
     Pilot,
+    use_local_route,
 )
 
 
 class BoardLinkTests(unittest.TestCase):
+    def test_guard_tracking_aligns_camera_without_authorizing_a_shot(self):
+        fire = {"action": "fire", "opponent": "live_ahead"}
+        self.assertEqual(guard_correction(fire, {"point": [15, 25]}), (14, -10))
+        self.assertIsNone(guard_correction(fire, {"point": [50, 50]}))
+        self.assertIsNone(guard_correction(fire, None))
+        self.assertIsNone(guard_correction({"action": "turn_left", "opponent": "fallen"}, {"point": [15, 25]}))
+
+    def test_camera_heading_uses_route_turn_only_at_a_confirmed_match(self):
+        self.assertEqual(camera_heading(375, -8, {"matched": False, "route": [0, 45]}),
+                         {"yaw_degrees": 15, "pitch_degrees": -8})
+        self.assertEqual(camera_heading(375, -8, {"matched": True, "route": [0, 45]})["route_turn"],
+                         {"direction": "left", "degrees": 45})
+        self.assertEqual(camera_heading(90, 4, {"matched": True, "route": [100, 45]})["route_turn"],
+                         {"direction": "right", "degrees": 45})
+
+    def test_local_route_requires_recent_vision_and_a_matched_clear_route(self):
+        context = {"prepared_route": {"matched": True, "suggested": "follow_route"},
+                   "exploration": {"blocked_inputs": []}}
+        self.assertTrue(use_local_route(200, 100, context, False))
+        self.assertFalse(use_local_route(244, 100, context, False))
+        self.assertFalse(use_local_route(200, 100, context, True))
+        self.assertFalse(use_local_route(200, 100, dict(context, encounter={"recent_hit": True}), False))
+        context["prepared_route"]["control"] = "Lift button"
+        self.assertFalse(use_local_route(200, 100, context, False))
+
+    def test_local_route_decisions_use_bounded_choices_and_fall_back_to_vision(self):
+        context = {"prepared_route": {"matched": True, "suggested": "follow_route"},
+                   "exploration": {"blocked_inputs": ["back_up"]},
+                   "camera": {"yaw_degrees": 90, "pitch_degrees": 0}}
+        local = Mock()
+        local.choose.return_value = "follow_route"
+        cloud = Mock()
+        result = choose_player(local, cloud, b"frame", None, [], False, context)
+        self.assertEqual(result["decision_model"], "local")
+        self.assertEqual(result["action"], "follow_route")
+        self.assertEqual(local.choose.call_args.args[2], ["follow_route", "check_view"])
+        self.assertEqual(local.choose.call_args.kwargs["camera"], context["camera"])
+        local.choose.side_effect = ValueError("Invalid local output")
+        with patch("unoq_observatory.choose", return_value={"action": "fire"}) as vision:
+            result = choose_player(local, cloud, b"frame", None, [], False, context)
+        vision.assert_called_once()
+        self.assertEqual(result, {"action": "fire", "decision_model": "cloud", "decision_input": "frame"})
+
+    def test_local_only_route_error_uses_local_vision(self):
+        context = {"prepared_route": {"matched": True, "suggested": "follow_route"},
+                   "exploration": {"blocked_inputs": []}}
+        local = Mock()
+        local.choose.side_effect = ValueError("Invalid local output")
+        with patch("unoq_observatory.choose", return_value={"action": "check_view"}) as vision:
+            result = choose_player(local, local, b"frame", None, [], False, context, vision_source="local")
+        vision.assert_called_once_with(local, b"frame", None, [], False, context)
+        self.assertEqual(result, {"action": "check_view", "decision_model": "local", "decision_input": "frame"})
+
+    def test_stats_count_rejected_decisions_and_exclude_unfinished_calls(self):
+        stats = DecisionStats()
+        self.assertIsNone(stats.snapshot()["p50_ms"])
+        stats.record({"api_ms": 200, "applied_tick": 54})
+        stats.record({"api_ms": 1000, "status": "stale observation"})
+        stats.record({"status": "Interrupted"})
+        self.assertEqual(stats.snapshot(), {"count": 2, "applied": 1, "p50_ms": 600, "p95_ms": 960})
+
+    def test_board_address_supports_bare_hosts_and_explicit_accounts(self):
+        self.assertEqual(board_address(" tommy-uno-q.local "), "arduino@tommy-uno-q.local")
+        self.assertEqual(board_address("192.168.1.12"), "arduino@192.168.1.12")
+        self.assertEqual(board_address("lab-user@uno-q"), "lab-user@uno-q")
+        for value in (None, "", "-oProxyCommand=x", "arduino@-hostname", "a@b@host",
+                      "ssh://host", "host:22", "host/path", "host invalid", "host..local"):
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                board_address(value)
+
+    def test_changed_address_is_used_for_both_staging_and_the_bridge(self):
+        pilot = Pilot.__new__(Pilot)
+        pilot.board = "arduino@old.local"
+        pilot.default_decision_mode = "local"
+        pilot.decision_model = "local"
+        pilot.set_decision_mode = Mock()
+        pilot.cv = Condition()
+        pilot.process = None
+        pilot.connecting = pilot.closed = False
+        pilot.generation = pilot.revision = 0
+        pilot.reset = Mock()
+        pilot.receive_loop = Mock()
+        address = "arduino@192.168.1.12"
+        with TemporaryDirectory() as directory, \
+                patch("unoq_observatory.stage_bundle") as stage, \
+                patch("unoq_observatory.board_bundle", return_value=([], [], ".cache/bundle")), \
+                patch("unoq_observatory.subprocess.Popen") as ssh:
+            pilot.records = Path(directory)
+            self.assertTrue(pilot.connect(address=address, stage=True, encounter=True, unlimited_health=True))
+            with pilot.cv:
+                self.assertTrue(pilot.cv.wait_for(lambda: not pilot.connecting, timeout=2))
+            stage.assert_called_once_with(address)
+            self.assertEqual(ssh.call_args.args[0][-2:], [
+                address, "exec python3 -u .cache/bundle/unoq_bridge.py --encounter --unlimited-health",
+            ])
+            self.assertFalse(pilot.connect(address="arduino@other.local", stage=True))
+            self.assertEqual(pilot.board, address)
+            pilot.set_decision_mode.assert_called_once_with("local")
+
+    def test_local_only_vision_stays_on_mac_and_can_reset_to_hybrid(self):
+        pilot = Pilot.__new__(Pilot)
+        pilot.local_routes, pilot.local_vision, pilot.gemma = Mock(), Mock(), Mock()
+        pilot.default_decision_mode = "local"
+        pilot.set_decision_mode("local-only")
+        self.assertIs(pilot.local, pilot.local_vision)
+        self.assertIs(pilot.vision, pilot.local_vision)
+        self.assertEqual(pilot.vision_source, "local")
+        self.assertEqual(pilot.default_decision_mode, "local")
+        pilot.set_decision_mode(pilot.default_decision_mode)
+        self.assertIs(pilot.local, pilot.local_routes)
+        self.assertIs(pilot.vision, pilot.gemma)
+        self.assertEqual(pilot.vision_source, "cloud")
+
     def test_camera_correction_scales_with_visible_offset(self):
         nav = {"prepared_route": {}}
         near = camera_steer({"action": "face_left", "opponent_x": 45}, nav)
@@ -181,7 +302,7 @@ class Game:
         if forward: self.forward_yaws.append(self.yaw)
         return bytes(768+320*240)
     def stats(self):
-        return {'yaw': str(self.yaw), 'hp':'100','intermission':'0', 'attack_ticks': self.attack_ticks, 'forward_yaws': self.forward_yaws}
+        return {'yaw': str(self.yaw), 'pitch': str(self.pitch), 'hp':'100','intermission':'0', 'attack_ticks': self.attack_ticks, 'forward_yaws': self.forward_yaws}
 serve(Game())
 """
         proc = subprocess.Popen(
@@ -275,6 +396,16 @@ serve(Game())
             self.assertEqual(contacted["stats"]["attack_ticks"], 24)
             previous = len(ended["stats"]["forward_yaws"])
             self.assertEqual(set(contacted["stats"]["forward_yaws"][previous:]), {201})
+            wait("mode", mode="paused", token=5)
+            send(op="step", token=6)
+            sample = wait("frame", mode="step")
+            send(op="input", id=9, source=sample["tick"], action="track_guard", steer=-12, pitch_steer=-8)
+            applied = wait("applied", id=9)
+            aligned = wait("end", id=9)
+            self.assertEqual(applied["pitch_degrees"], -8)
+            self.assertEqual(float(aligned["stats"]["yaw"]), 189)
+            self.assertEqual(float(aligned["stats"]["pitch"]), -8)
+            self.assertEqual(aligned["stats"]["attack_ticks"], 24)
         finally:
             proc.stdin.close()
             try:

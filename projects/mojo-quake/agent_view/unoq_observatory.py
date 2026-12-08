@@ -1,11 +1,12 @@
 # /// script
 # requires-python = ">=3.11"
-# dependencies = ["httpx>=0.28,<1", "numpy>=1.26,<3", "opencv-python-headless>=4.10,<5", "Pillow>=11,<13"]
+# dependencies = ["httpx>=0.28,<1", "numpy>=1.26,<3", "opencv-python-headless>=4.10,<5", "Pillow>=11,<13", "onnxruntime>=1.20,<2"]
 # ///
 """Host the UNO Q live pilot on the Mac. The SSH peer owns Quake's clock."""
 
 import argparse
 import base64
+from bisect import insort
 from collections import deque
 from concurrent.futures import ThreadPoolExecutor
 import hashlib
@@ -13,6 +14,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import io
 import json
 import math
+import os
 from pathlib import Path
 import re
 import subprocess
@@ -27,16 +29,43 @@ from PIL import Image
 
 from encounter_memory import EncounterMemory, screen_yaw
 from landmarks import validated_marker
-from models import CLOUD_MODELS, Models, read_key
+from models import CLOUD_MODELS, LocalGemma, Models, read_key
 from hud import HealthHUD
 from navigation import RouteMemory
 from planning import read_plan
 from route_guide import RouteAtlas, RouteGuide, STAGES
-from unoq_bridge import HZ, MAX_ROUTE_STEER, MAX_TURN_ANGLE, MOVES
+from targets import CharacterTrack, GameCharacters, track_character
+from unoq_bridge import GUARD_MAX_TICKS, HZ, MAX_ROUTE_STEER, MAX_TURN_ANGLE, MOVES
 
 HERE = Path(__file__).resolve().parent
 BOARD_CACHE = ".cache/mojo-quake-board"
+DEFAULT_BOARD = "arduino@tommy-uno-q.local"
+DECISION_MODES = ("local", "local-only", "cloud")
+DEFAULT_DECISION_MODE = "cloud"
+TRACKER_CACHE = Path.home() / "Library/Caches/mojo-quake"
+DECISION_MODELS = {
+    "local": {"name": "Gemma 4 E4B", "location": "Local · Mac"},
+    "cloud": {"name": "Gemma 4 31B", "location": "Modular Cloud"},
+}
+BOARD_ADDRESS_ERROR = "Enter a hostname or IPv4 address, optionally preceded by user@."
+HOST_LABEL = r"[A-Za-z0-9_](?:[A-Za-z0-9_-]{0,61}[A-Za-z0-9_])?"
 OPPONENT_LABELS = ("live_ahead", "live_left", "live_right", "fallen", "none", "unclear")
+
+
+def board_address(value):
+    value = value.strip() if isinstance(value, str) else ""
+    if len(value) > 285 or not re.fullmatch(
+        rf"(?:[A-Za-z_][A-Za-z0-9_.-]{{0,31}}@)?{HOST_LABEL}(?:\.{HOST_LABEL})*\.?",
+        value,
+    ):
+        raise ValueError(BOARD_ADDRESS_ERROR)
+    return value if "@" in value else "arduino@" + value
+
+
+def ssh_environment():
+    env = os.environ.copy()
+    env.pop("MODULAR_API_KEY", None)
+    return env
 
 
 def board_bundle():
@@ -53,19 +82,23 @@ def board_bundle():
 def stage_bundle(board):
     files, digests, destination = board_bundle()
     ssh = ["ssh", "-4", "-T", "-o", "BatchMode=yes", "-o", "ConnectTimeout=5", board]
+    env = ssh_environment()
     check = (
         "printf '%s\\n' "
         + " ".join(f"'{digest}  {path.name}'" for path, digest in zip(files, digests))
         + " | sha256sum -c --status"
     )
-    if (
-        subprocess.run([*ssh, f"cd {destination} 2>/dev/null && {check}"]).returncode
-        == 0
-    ):
+    cached = subprocess.run(
+        [*ssh, f"cd {destination} 2>/dev/null && {check}"],
+        env=env, capture_output=True, text=True, timeout=15,
+    )
+    if cached.returncode == 255:
+        cached.check_returncode()
+    if cached.returncode == 0:
         return
     stage = subprocess.check_output(
         [*ssh, f"mkdir -p {BOARD_CACHE} && mktemp -d {BOARD_CACHE}/stage.XXXXXXXX"],
-        text=True,
+        env=env, stderr=subprocess.PIPE, text=True, timeout=15,
     ).strip()
     if not re.fullmatch(re.escape(BOARD_CACHE) + r"/stage\.[A-Za-z0-9]{8}", stage):
         raise RuntimeError("Unexpected staging directory on the board")
@@ -81,14 +114,14 @@ def stage_bundle(board):
             *map(str, files),
             f"{board}:{stage}/",
         ],
-        check=True,
+        env=env, capture_output=True, text=True, check=True, timeout=45,
     )
     subprocess.run(
         [
             *ssh,
             f"(cd {stage} && {check}) && mv -Tn {stage} {destination} && (cd {destination} && {check})",
         ],
-        check=True,
+        env=env, capture_output=True, text=True, check=True, timeout=15,
     )
 
 
@@ -112,11 +145,20 @@ def route_input(hint, memory):
     return None
 
 
+def camera_heading(yaw, pitch, hint):
+    info = {"yaw_degrees": round(yaw % 360, 1) % 360, "pitch_degrees": round(pitch, 1)}
+    if hint.get("matched") and hint.get("route"):
+        turn = round(screen_yaw(hint["route"][0]), 1)
+        info["route_turn"] = {"direction": "left" if turn > 0 else "right" if turn < 0 else "ahead",
+                              "degrees": abs(turn)}
+    return info
+
+
 def move_choices(hint, memory):
     basic = [
         k
         for k in MOVES
-        if k not in ("follow_route", "touch_switch", "ride_lift", "wait_door", "check_view")
+        if k not in ("follow_route", "touch_switch", "ride_lift", "wait_door", "check_view", "track_guard")
     ]
     blocked = set(memory.get("blocked_inputs", []))
     suggested = route_input(hint, memory)
@@ -343,6 +385,8 @@ def choose(model, jpeg, plan, recent, initial_turn, navigation=None):
         "Use map_input as the next navigation input when it is available and the way is clear. "
         "A search turn points back toward the route after losing the match. "
         "When there is no map_input, the last landmark is a reference and could be elsewhere. "
+        "The camera context gives the current heading. When route_turn is available it describes the turn from this camera toward the matched route. "
+        "tracked_guard, when present, is a recent local detection in full-frame percent coordinates. Use it as a cue and inspect the current image. "
         "Give fresh obstacles and previous failed movement priority over an older planner suggestion. "
         + lift_instructions
         + exit_instructions
@@ -439,11 +483,74 @@ def choose(model, jpeg, plan, recent, initial_turn, navigation=None):
     return decision
 
 
+def use_local_route(tick, last_vision, context, initial_turn):
+    hint, memory = context["prepared_route"], context["exploration"]
+    return (
+        not initial_turn and not context.get("encounter") and not context.get("tracked_guard") and hint.get("matched")
+        and not hint.get("control") and route_input(hint, memory) == "follow_route"
+        and tick - last_vision < 2 * HZ
+    )
+
+
+def choose_player(local, vision, jpeg, plan, recent, initial_turn, context, *, vision_source="cloud"):
+    if local is not None:
+        route, memory = context["prepared_route"], context["exploration"]
+        allowed = [action for action in move_choices(route, memory) if action in ("follow_route", "back_up")]
+        allowed.append("check_view")
+        try:
+            action = local.choose(route.get("objective"), "follow_route", allowed, recent, memory,
+                                  camera=context.get("camera"))
+        except (httpx.HTTPError, ValueError, KeyError):
+            pass
+        else:
+            return {"action": action, "opponent": "none", "decision_model": "local", "decision_input": "route",
+                    "scene": "Selected from the matched route and recent movement."}
+    return {**choose(vision, jpeg, plan, recent, initial_turn, context),
+            "decision_model": vision_source, "decision_input": "frame"}
+
+
+def guard_correction(choice, target):
+    if (not target or not choice["opponent"].startswith("live_")
+        or choice["action"] not in ("face_left", "face_right", "turn_left", "turn_right", "fire")):
+        return None
+    yaw, pitch, _ = track_character(target["point"])
+    if abs(yaw) < 4 and abs(pitch) < 6:
+        return None if choice["action"] == "fire" else (0, 0)
+    return yaw, pitch
+
+
+class DecisionStats:
+    def __init__(self):
+        self.latencies = []
+        self.applied = 0
+
+    def record(self, decision):
+        latency = decision.get("api_ms")
+        if latency is not None:
+            insort(self.latencies, latency)
+            self.applied += decision.get("applied_tick") is not None
+
+    def snapshot(self):
+        n = len(self.latencies)
+
+        def percentile(fraction):
+            if not n:
+                return None
+            index = (n - 1) * fraction
+            lower = int(index)
+            upper = min(lower + 1, n - 1)
+            return round(self.latencies[lower] + (index - lower) * (self.latencies[upper] - self.latencies[lower]))
+
+        return {"count": n, "applied": self.applied, "p50_ms": percentile(.5), "p95_ms": percentile(.95)}
+
+
 class Pilot:
-    def __init__(self, board, key, records, key_file=None):
+    def __init__(self, board, key, records, key_file=None, *, decision_model="cloud", guard_detector=None):
         self.board = board
         self.records = records
         self.key_file = key_file
+        self.default_decision_mode = decision_model
+        self.unlimited_health = False
         self.hud = HealthHUD(
             Path.home() / "Library/Application Support/Mojo Quake/media/id1/pak0.pak"
         )
@@ -454,14 +561,21 @@ class Pilot:
         self.route_line = [
             [int(s.position[0]), int(s.position[1]), s.tick] for s in self.atlas.samples
         ]
+        self.local_routes = LocalGemma()
+        self.local_vision = LocalGemma(vision=True)
         self.gemma = Models(key, single_call=True, cloud_model=CLOUD_MODELS["gemma"])
+        self.set_decision_mode(decision_model)
         self.planner = Models(
             key, single_call=True, cloud_model=CLOUD_MODELS["minimax"]
         )
         self.actor_pool = ThreadPoolExecutor(1)
         self.plan_pool = ThreadPoolExecutor(1)
+        self.guard_detector = guard_detector
+        self.guard_pool = ThreadPoolExecutor(1) if guard_detector else None
+        self.guard_job = None
         self.cv = threading.Condition()
         self.process = None
+        self.connecting = False
         self.generation = self.revision = self.token = self.seq = 0
         self.closed = False
         self.heartbeat = threading.Thread(target=self.ping_loop, daemon=True)
@@ -469,6 +583,13 @@ class Pilot:
         self.mode = self.requested = "closed"
         self.phase = "Game closed"
         self.heartbeat.start()
+
+    def set_decision_mode(self, mode):
+        self.decision_model = mode
+        self.local = {"local": self.local_routes, "local-only": self.local_vision, "cloud": None}[mode]
+        local_only = mode == "local-only"
+        self.vision = self.local_vision if local_only else self.gemma
+        self.vision_source = "local" if local_only else "cloud"
 
     def reset(self):
         self.guide = BoardGuide(self.atlas)
@@ -488,6 +609,10 @@ class Pilot:
         self.phase = "Connecting"
         self.error = ""
         self.history = deque(maxlen=50)
+        self.decision_stats = DecisionStats()
+        self.last_vision = -10000
+        self.guard = None
+        self.guard_track = CharacterTrack(self.guard_detector) if self.guard_detector else None
         self.actor = self.strategy = None
         self.plan_since = self.retry = self.last_source = -10000
         self.last_accept = 0
@@ -503,46 +628,72 @@ class Pilot:
         with (self.directory / "events.jsonl").open("a") as stream:
             print(json.dumps(record, separators=(",", ":")), file=stream)
 
-    def connect(self, *, encounter=False):
+    def connect(self, *, encounter=False, address=None, stage=False, decision_mode=None, unlimited_health=False):
         with self.cv:
-            if self.process is not None or self.closed:
+            if self.process is not None or self.connecting or self.closed:
                 return False
+            self.set_decision_mode(decision_mode if decision_mode is not None else self.default_decision_mode)
+            self.unlimited_health = unlimited_health
+            board = address if address is not None else self.board
+            self.board = board
+            self.connecting = True
             self.generation += 1
             self.reset()
-            self.directory = Path(tempfile.mkdtemp(prefix="board-", dir=self.records))
-            _, _, bundle = board_bundle()
-            err = (self.directory / "ssh.log").open("w")
-            try:
-                self.process = subprocess.Popen(
-                    [
-                        "ssh",
-                        "-4",
-                        "-T",
-                        "-o",
-                        "BatchMode=yes",
-                        "-o",
-                        "ConnectTimeout=5",
-                        "-o",
-                        "ServerAliveInterval=3",
-                        "-o",
-                        "ServerAliveCountMax=2",
-                        self.board,
-                        f"exec python3 -u {bundle}/unoq_bridge.py"
-                        + (" --encounter" if encounter else ""),
-                    ],
-                    stdin=subprocess.PIPE,
-                    stdout=subprocess.PIPE,
-                    stderr=err,
-                )
-            finally:
-                err.close()
+            self.phase = "Checking board address" if stage else "Connecting"
             threading.Thread(
-                target=self.receive_loop,
-                args=(self.process, self.generation, self.directory),
+                target=self.open_board, args=(board, encounter, stage),
                 daemon=True,
             ).start()
             self.changed()
             return True
+
+    def open_board(self, board, encounter, stage):
+        try:
+            if self.decision_model == "local-only":
+                with self.cv:
+                    self.phase = "Warming local Gemma"
+                    self.changed()
+                try:
+                    self.local_vision.warmup()
+                except httpx.HTTPError as exc:
+                    raise RuntimeError("Local Gemma is unavailable. Check Ollama on the Mac and try again.") from exc
+            if stage:
+                stage_bundle(board)
+            _, _, bundle = board_bundle()
+            with self.cv:
+                if self.closed:
+                    return
+                self.directory = Path(tempfile.mkdtemp(prefix="board-", dir=self.records))
+                with (self.directory / "ssh.log").open("w") as err:
+                    self.process = subprocess.Popen(
+                        [
+                            "ssh", "-4", "-T", "-o", "BatchMode=yes", "-o", "ConnectTimeout=5",
+                            "-o", "ServerAliveInterval=3", "-o", "ServerAliveCountMax=2",
+                            board, f"exec python3 -u {bundle}/unoq_bridge.py"
+                            + (" --encounter" if encounter else "")
+                            + (" --unlimited-health" if self.unlimited_health else ""),
+                        ],
+                        stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=err,
+                        env=ssh_environment(),
+                    )
+                self.phase = "Connecting"
+                threading.Thread(
+                    target=self.receive_loop,
+                    args=(self.process, self.generation, self.directory),
+                    daemon=True,
+                ).start()
+        except (OSError, RuntimeError, subprocess.SubprocessError) as exc:
+            detail = str(exc)
+            if isinstance(exc, subprocess.CalledProcessError) and exc.stderr:
+                detail = exc.stderr.strip()[-300:]
+            with self.cv:
+                self.mode = self.requested = "closed"
+                self.phase = "Board unavailable"
+                self.error = f"Could not open the game on {board}. {detail}"
+        finally:
+            with self.cv:
+                self.connecting = False
+                self.changed()
 
     def send(self, **message):
         if self.process is None:
@@ -565,7 +716,7 @@ class Pilot:
 
     def command(self, name):
         if name in ("connect", "encounter"):
-            return self.connect(encounter=name == "encounter")
+            return self.connect(encounter=name == "encounter", stage=True)
         with self.cv:
             if self.process is None or (name != "close" and not self.frame):
                 return False
@@ -581,7 +732,8 @@ class Pilot:
                     self.changed()
                     return False
                 for model in (self.gemma, self.planner):
-                    model.cloud.headers["Authorization"] = auth
+                    if model is not None:
+                        model.cloud.headers["Authorization"] = auth
                 self.error = ""
             self.token += 1
             self.requested = "paused" if name in ("pause", "close") else name
@@ -653,8 +805,42 @@ class Pilot:
             self.active["end_state"] = stats
         self.last_decision = self.active.copy()
         self.history.append(self.last_decision)
+        self.decision_stats.record(self.last_decision)
         self.log(self.last_decision)
         self.active = None
+
+    def sample_guard(self, jpeg, frame, received):
+        if not self.guard_track or self.guard_job is not None:
+            return
+        entry = self.active or self.last_decision or {}
+        fired = bool(self.active and self.active.get("action") == "fire" and self.active.get("applied_tick") is not None)
+        job = self.guard_pool.submit(
+            self.guard_track.read, jpeg, frame["tick"], frame["yaw"], frame.get("pitch", 0),
+            fired=fired, ammo=entry.get("navigation", {}).get("visible_ammo"),
+        )
+        self.guard_job = job
+        job.add_done_callback(lambda f, generation=self.generation: self.guard_ready(f, generation, frame, received))
+
+    def guard_ready(self, job, generation, frame, received):
+        with self.cv:
+            self.guard_job = None
+            if generation != self.generation or self.closed:
+                return
+            try:
+                found = job.result()
+            except (RuntimeError, ValueError):
+                found = None
+            self.guard = ({**found, "tick": frame["tick"], "received": received,
+                           "yaw": frame["yaw"], "pitch": frame.get("pitch", 0)} if found else None)
+
+    def recent_guard(self, tick, yaw, pitch):
+        target = self.guard
+        if (target is None or not 0 <= tick - target["tick"] <= GUARD_MAX_TICKS
+            or time.monotonic() - target["received"] > .25
+            or abs((yaw - target["yaw"] + 180) % 360 - 180) > 4
+            or abs(pitch - target["pitch"]) > 4):
+            return None
+        return {k: target[k] for k in ("point", "confidence", "source", "tick")}
 
     def receive(self, msg, jpeg, now):
         kind = msg["type"]
@@ -710,6 +896,7 @@ class Pilot:
             if self.mode == "paused" and self.requested == "paused":
                 self.phase = "Paused"
             if self.mode in ("play", "step") and self.requested == self.mode:
+                self.sample_guard(jpeg, msg, now)
                 self.offer(now)
             elif self.mode == "paused" and self.route_hint is None:
                 self.offer(now)
@@ -717,9 +904,10 @@ class Pilot:
             self.active.update(
                 applied_tick=msg["tick"], age_ms=msg["age_ms"], status="Applying"
             )
-            if msg.get("turn_degrees"):
+            if msg.get("turn_degrees") or msg.get("pitch_degrees"):
                 self.active.update(
-                    turn_degrees=msg["turn_degrees"], turn_ticks=msg["turn_ticks"]
+                    turn_degrees=msg["turn_degrees"], pitch_degrees=msg.get("pitch_degrees", 0),
+                    turn_ticks=msg["turn_ticks"],
                 )
             self.phase = "Applying input"
             count = self.frame.get("stats", {}).get("kills", "").partition("/")[0]
@@ -797,17 +985,18 @@ class Pilot:
             return
         self.last_source = tick
         img, yaw, captured = self.jpeg, self.frame["yaw"], self.frame["captured"]
+        pitch = self.frame.get("pitch", 0)
         job = self.actor_pool.submit(
-            self.guide.board_view, img, yaw, tick, self.frame.get("pitch", 0)
+            self.guide.board_view, img, yaw, tick, pitch
         )
         self.matcher = job
         job.add_done_callback(
             lambda f, gen=self.generation, token=self.token: self.located(
-                f, gen, token, tick, img, yaw, captured, now
+                f, gen, token, tick, img, yaw, pitch, captured, now
             )
         )
 
-    def located(self, job, gen, token, tick, img, yaw, captured, received):
+    def located(self, job, gen, token, tick, img, yaw, pitch, captured, received):
         with self.cv:
             if gen != self.generation:
                 return
@@ -833,18 +1022,22 @@ class Pilot:
             ):
                 return
             memory = self.memory.guidance(hint.get("route"))
-            self.request_decision(tick, img, yaw, captured, received, hint, memory)
+            self.request_decision(tick, img, yaw, pitch, captured, received, hint, memory)
 
-    def request_decision(self, tick, img, yaw, captured, received, hint, memory):
+    def request_decision(self, tick, img, yaw, pitch, captured, received, hint, memory):
         now = time.monotonic()
         hp, ammo = self.hud.read_status(img)
         self.encounter.observe_health(hp, tick)
         context = {
             "prepared_route": hint,
             "exploration": memory,
+            "camera": camera_heading(yaw, pitch, hint),
             "visible_hp": hp,
             "visible_ammo": ammo,
         }
+        target = self.recent_guard(tick, yaw, pitch)
+        if target:
+            context["tracked_guard"] = target
         encounter = self.encounter.context(tick, yaw)
         if encounter:
             context["encounter"] = encounter
@@ -883,8 +1076,10 @@ class Pilot:
             and not self.last_accept
             and (self.info or {}).get("start") == "entrance"
         )
+        local = self.local if use_local_route(tick, self.last_vision, context, initial) else None
         current = dict(
             id=ident,
+            decision_model="local" if local else self.vision_source,
             source_tick=tick,
             before_yaw=yaw,
             navigation=context,
@@ -905,16 +1100,22 @@ class Pilot:
             else None
         )
         job = self.actor_pool.submit(
-            choose,
-            self.gemma,
+            choose_player,
+            local,
+            self.vision,
             img,
             plan,
             [r.get("action") for r in list(self.history)[-5:]],
             initial,
             context,
+            vision_source=self.vision_source,
         )
         self.actor = job
-        self.phase = "Gemma is reading the board frame"
+        self.phase = (
+            "Local Gemma is choosing a route move" if local
+            else "Local Gemma is reading the board frame" if self.vision_source == "local"
+            else "Gemma is reading the board frame"
+        )
         job.add_done_callback(
             lambda f, g=self.generation, k=self.token, i=ident, s=now: self.decided(
                 f, g, k, i, s
@@ -949,6 +1150,8 @@ class Pilot:
                 return
             try:
                 choice = job.result()
+                if choice["decision_input"] == "frame":
+                    self.last_vision = self.active["source_tick"]
                 if self.active["objective"] != "Inspect one side of the entrance":
                     choice = self.encounter.react(
                         choice,
@@ -962,25 +1165,38 @@ class Pilot:
                         self.history,
                         self.active["navigation"],
                     )
-                self.active.update(
-                    choice, api_ms=round((time.monotonic() - started) * 1000)
-                )
                 steer = camera_steer(choice, self.active["navigation"])
+                pitch_steer = 0
+                input_source = self.active["source_tick"]
+                target = self.recent_guard(self.frame["tick"], self.frame["yaw"], self.frame.get("pitch", 0))
+                correction = guard_correction(choice, target)
+                if correction is not None:
+                    steer, pitch_steer = correction
+                    input_source = target["tick"]
+                    turning = bool(steer or pitch_steer)
+                    choice = dict(choice, model_action=choice["action"], action="track_guard" if turning else "check_view",
+                                  tracked_guard=target, input_source_tick=input_source,
+                                  camera_reason="Aligning to the latest Mac guard track." if turning else "The Mac tracker has the guard centered.")
+                self.active.update(choice, api_ms=round((time.monotonic() - started) * 1000))
                 self.error = ""
                 self.active["status"] = self.phase = "Awaiting input receipt"
                 if not self.send(
                     op="input",
                     id=ident,
-                    source=self.active["source_tick"],
+                    source=input_source,
                     action=choice["action"],
                     steer=steer,
+                    pitch_steer=pitch_steer,
                 ):
                     raise RuntimeError("Board input link closed")
             except Exception as exc:
                 self.error = str(exc)[:200]
                 self.finish_receipt("Model or link error", self.frame["tick"])
                 self.retry = time.monotonic() + 1
-                if isinstance(
+                if self.vision_source == "local" and isinstance(exc, httpx.ConnectError):
+                    self.error = "Local Gemma is unavailable. Start Ollama on the Mac, then press Play or Single step."
+                    self.command("pause")
+                elif self.vision_source == "cloud" and isinstance(
                     exc, httpx.HTTPStatusError
                 ) and exc.response.status_code in (401, 403):
                     self.error = f"Modular Cloud rejected this credential (HTTP {exc.response.status_code}). Update the Mac credential and press Play or Single step."
@@ -1003,9 +1219,18 @@ class Pilot:
                 revision=self.revision,
                 generation=self.generation,
                 board=self.info,
+                board_address=self.board,
+                connecting=self.connecting,
                 mode=self.mode,
                 requested=self.requested,
                 phase=self.phase,
+                decision_model="local" if self.local else "cloud",
+                decision_mode=self.decision_model,
+                default_decision_mode=self.default_decision_mode,
+                unlimited_health=self.unlimited_health,
+                decision_models=DECISION_MODELS,
+                decision_stats=self.decision_stats.snapshot(),
+                guard_tracking=self.guard_detector is not None,
                 error=self.error,
                 terminal=self.terminal,
                 connected=self.process is not None,
@@ -1037,10 +1262,14 @@ class Pilot:
         with self.cv:
             self.closed = True
             self.send(op="close")
-            self.cv.wait_for(lambda: self.process is None, timeout=6)
+            self.cv.wait_for(lambda: self.process is None and not self.connecting, timeout=6)
         self.actor_pool.shutdown(wait=True, cancel_futures=True)
         self.plan_pool.shutdown(wait=True, cancel_futures=True)
+        if self.guard_pool:
+            self.guard_pool.shutdown(wait=True, cancel_futures=True)
         self.gemma.close()
+        self.local_routes.close()
+        self.local_vision.close()
         self.planner.close()
 
 
@@ -1114,18 +1343,55 @@ class Web(BaseHTTPRequestHandler):
             "/api/encounter",
         ):
             return self.reply(404)
+        if self.path in ("/api/connect", "/api/encounter"):
+            try:
+                length = int(self.headers.get("Content-Length", "0"))
+                if not 0 <= length <= 512:
+                    raise ValueError(BOARD_ADDRESS_ERROR)
+                address = None
+                decision_mode = None
+                unlimited_health = False
+                if length:
+                    data = json.loads(self.rfile.read(length))
+                    if not isinstance(data, dict):
+                        raise ValueError(BOARD_ADDRESS_ERROR)
+                    if "board" in data:
+                        address = board_address(data["board"])
+                    if "decision_mode" in data:
+                        decision_mode = data["decision_mode"]
+                        if decision_mode not in DECISION_MODES:
+                            return self.reply(400, json.dumps({
+                                "error": "Choose a decision model from the list.", "field": "decision_mode",
+                            }).encode())
+                    unlimited_health = data.get("unlimited_health", False)
+                    if type(unlimited_health) is not bool:
+                        return self.reply(400, json.dumps({
+                            "error": "Unlimited health must be on or off.", "field": "unlimited_health",
+                        }).encode())
+            except (ValueError, UnicodeError):
+                return self.reply(400, json.dumps({"error": BOARD_ADDRESS_ERROR}).encode())
+            accepted = self.server.pilot.connect(
+                encounter=self.path == "/api/encounter", address=address, stage=True,
+                decision_mode=decision_mode,
+                unlimited_health=unlimited_health,
+            )
+            return self.reply(204 if accepted else 409)
         return self.reply(204 if self.server.pilot.command(self.path[5:]) else 409)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--board", default="arduino@tommy-uno-q.local")
+    parser.add_argument("--board", default=DEFAULT_BOARD)
     parser.add_argument(
         "--stage",
         action="store_true",
-        help="Stage and verify the bridge and ARM64 game before connecting",
+        help="Stage and verify the bridge and ARM64 game for an automatic startup connection",
     )
     parser.add_argument("--key-file", type=Path)
+    parser.add_argument("--enemy-detector", type=Path, default=TRACKER_CACHE / "quake-characters-yolo11n-512x320.onnx")
+    parser.add_argument("--weapon-profile", type=Path, default=TRACKER_CACHE / "weapon-poses.npz")
+    parser.add_argument("--decision-model", choices=DECISION_MODES, default=DEFAULT_DECISION_MODE,
+                        help="Use local route choices with cloud vision, local E4B for every decision, or cloud Gemma for every decision")
     parser.add_argument("--port", type=int, default=8792)
     parser.add_argument(
         "--start", choices=("entrance", "encounter", "closed"), default="entrance"
@@ -1134,21 +1400,33 @@ def main():
         "--records", type=Path, default=HERE.parent / "build/board-observatory"
     )
     args = parser.parse_args()
-    if not re.fullmatch(r"[a-zA-Z0-9_][a-zA-Z0-9_.@-]*", args.board):
-        parser.error("Invalid SSH board address")
-    if args.stage:
-        stage_bundle(args.board)
+    try:
+        args.board = board_address(args.board)
+    except ValueError as exc:
+        parser.error(str(exc))
     args.records.mkdir(parents=True, exist_ok=True)
     server = ThreadingHTTPServer(("127.0.0.1", args.port), Web)
     server.hosts = {
         f"127.0.0.1:{server.server_port}",
         f"localhost:{server.server_port}",
     }
-    pilot = Pilot(args.board, read_key(args.key_file), args.records, args.key_file)
+    detector = None
+    if args.enemy_detector.is_file():
+        profile = args.weapon_profile if args.weapon_profile.is_file() else None
+        detector = GameCharacters(args.enemy_detector, profile)
+    else:
+        print(f"Mac guard tracking unavailable. Detector weights were not found at {args.enemy_detector}.", flush=True)
+    pilot = Pilot(args.board, read_key(args.key_file), args.records, args.key_file,
+                  decision_model=args.decision_model, guard_detector=detector)
     server.pilot = pilot
     try:
+        if pilot.local:
+            try:
+                pilot.local.warmup()
+            except httpx.HTTPError as exc:
+                print(f"Could not warm local E4B using Ollama on this Mac: {exc}", flush=True)
         if args.start != "closed":
-            pilot.connect(encounter=args.start == "encounter")
+            pilot.connect(encounter=args.start == "encounter", stage=args.stage)
         print(f"UNO Q Observatory: http://127.0.0.1:{server.server_port}/", flush=True)
         server.serve_forever()
     except KeyboardInterrupt:

@@ -279,6 +279,15 @@ static void mq_move(usercmd_t *cmd, int *buttons, int *impulse)
                 mq_checkpoint("STATE");
                 continue;
             }
+            if (mq_agent && !strcmp(line, "unlimited_health\n")) {
+                if (!sv.active || !svs.clients[0].edict)
+                    Sys_Error("Unlimited health requires an active single-player game");
+                edict_t *player = svs.clients[0].edict;
+                player->v.flags = (int)player->v.flags | FL_GODMODE;
+                printf("MQ_UNLIMITED_HEALTH %d\n", mq_input_ticks);
+                fflush(stdout);
+                continue;
+            }
             if (!strcmp(line, "brushes\n")) {
                 mq_brushes();
                 continue;

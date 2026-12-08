@@ -1,5 +1,6 @@
 """UNO Q end of the SSH game link. Uses only the standard library on the board."""
 
+import argparse
 import base64
 import collections
 import fcntl
@@ -16,15 +17,19 @@ import time
 import zlib
 
 HZ = 72
+FIRE_MAX_TICKS = 90
+FIRE_MAX_AGE_SECONDS = FIRE_MAX_TICKS / HZ
 MAX_TURN_ANGLE = 45
 MAX_ROUTE_STEER = 36
 TURN_DEGREES_PER_TICK = 4.5
+GUARD_MAX_TICKS = 12
 # Duration in simulation ticks, forward, side, relative camera yaw.
 MOVES = {
     "turn_left": (12, 0, 0, 32),
     "turn_right": (12, 0, 0, -32),
     "face_left": (8, 0, 0, 20),
     "face_right": (8, 0, 0, -20),
+    "track_guard": (4, 0, 0, 0),
     "fire": (24, 0, 0, 0),
     "check_view": (8, 0, 0, 0),
     "advance": (24, 290, 0, 0),
@@ -50,10 +55,18 @@ def valid_steer(action, steer):
         return False
     if not steer:
         return True
+    if action == "track_guard":
+        return abs(steer) <= 14
     if action in ("follow_route", "touch_switch"):
         return abs(steer) <= MAX_ROUTE_STEER
     # Signed offsets for look actions must agree with the selected direction.
     return steer * MOVES[action][3] > 0
+
+
+def valid_pitch(action, pitch):
+    return type(pitch) in (int, float) and (
+        -10 <= pitch <= 10 if action == "track_guard" else pitch == 0
+    )
 
 
 class Output:
@@ -140,6 +153,9 @@ class NativeGame:
                 "99999",
                 "+scr_sbaralpha",
                 "1",
+                # Use the compact HUD so the inventory strip doesn't cover the viewmodel.
+                "+viewsize",
+                "110",
                 "+skill",
                 "1",
                 "+map",
@@ -200,6 +216,12 @@ class NativeGame:
             )
         }
 
+    def enable_unlimited_health(self):
+        self.p.stdin.write(b"unlimited_health\n")
+        self.p.stdin.flush()
+        if self.line(b"MQ_UNLIMITED_HEALTH ")[1:] != [str(self.tick)]:
+            raise RuntimeError("Quake did not acknowledge unlimited health at the current tick.")
+
     def close(self):
         self.p.stdin.close()
         try:
@@ -236,7 +258,7 @@ def encounter_frame(game):
     raise RuntimeError("Incomplete Quake encounter recording.")
 
 
-def serve(game, encounter=False):
+def serve(game, encounter=False, unlimited_health=False):
     out = Output()
     incoming = queue.Queue()
 
@@ -276,6 +298,8 @@ def serve(game, encounter=False):
         )
 
     pixels = encounter_frame(game) if encounter else game.move(24)
+    if unlimited_health:
+        game.enable_unlimited_health()
     stats = game.stats()
     out.put(
         "ready",
@@ -284,6 +308,7 @@ def serve(game, encounter=False):
         renderer="Mojo software",
         screen="640 × 480",
         start="encounter" if encounter else "entrance",
+        unlimited_health=unlimited_health,
     )
     frame(pixels, time.monotonic())
     deadline = last_contact = mode_since = time.monotonic()
@@ -326,20 +351,23 @@ def serve(game, encounter=False):
                 source = msg.get("source")
                 action = msg.get("action")
                 steer = msg.get("steer", 0)
+                pitch = msg.get("pitch_steer", 0)
                 age = (
                     now - stamps.get(source, -1e10) if type(source) is int else math.inf
                 )
                 reason = None
                 if type(i) is not int or i <= last_id or action not in MOVES:
                     reason = "invalid input"
-                elif not valid_steer(action, steer):
+                elif not valid_steer(action, steer) or not valid_pitch(action, pitch):
                     reason = "invalid route direction"
                 elif mode == "paused" or active:
                     reason = "board not accepting input"
                 elif age > 1.5 or not 0 <= game.tick - source <= 96:
                     reason = "stale observation"
+                elif action == "track_guard" and (age > 0.25 or game.tick - source > GUARD_MAX_TICKS):
+                    reason = "stale guard track"
                 elif action == "fire":
-                    if age > 0.85 or game.tick - source > 60:
+                    if age > FIRE_MAX_AGE_SECONDS or game.tick - source > FIRE_MAX_TICKS:
                         reason = "stale opponent sighting"
                     else:
                         stats = game.stats()
@@ -357,6 +385,9 @@ def serve(game, encounter=False):
                     align_ticks = turning_ticks if action == "touch_switch" else 0
                     if turning_in_place:
                         duration = turning_ticks
+                    if action == "track_guard":
+                        pitch = max(-70 - game.pitch, min(80 - game.pitch, pitch))
+                        turning_ticks = duration
                     duration += align_ticks
                     active = dict(
                         id=i,
@@ -367,9 +398,11 @@ def serve(game, encounter=False):
                         forward=forward,
                         side=side,
                         turn=turn,
+                        pitch=pitch,
                         turn_ticks=turning_ticks,
                         align_ticks=align_ticks,
                         start_yaw=game.yaw,
+                        start_pitch=game.pitch,
                         started=False,
                     )
             # Pings and commands must not postpone a due simulation tick.
@@ -406,9 +439,10 @@ def serve(game, encounter=False):
             aligning = elapsed < active["align_ticks"]
             if aligning:
                 count = min(count, active["align_ticks"] - elapsed)
-            if active["turn"]:
+            if active["turn"] or active["pitch"]:
                 fraction = min(1, (elapsed + count) / active["turn_ticks"])
                 game.yaw = (active["start_yaw"] + fraction * active["turn"]) % 360
+                game.pitch = active["start_pitch"] + fraction * active["pitch"]
             pixels = game.move(
                 count,
                 0 if aligning else active["forward"],
@@ -436,6 +470,7 @@ def serve(game, encounter=False):
                     age_ms=round(1000 * (stamp - stamps[active["source"]]), 1),
                     duration_ticks=active["duration"],
                     turn_degrees=active["turn"],
+                    pitch_degrees=active["pitch"],
                     turn_ticks=active["turn_ticks"],
                 )
                 active["started"] = True
@@ -460,9 +495,10 @@ def serve(game, encounter=False):
 
 
 def main():
-    encounter = sys.argv[1:] == ["--encounter"]
-    if sys.argv[1:] and not encounter:
-        raise SystemExit("Expected --encounter or no arguments.")
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--encounter", action="store_true")
+    parser.add_argument("--unlimited-health", action="store_true")
+    args = parser.parse_args()
     directory = Path.home() / ".cache/mojo-quake-board"
     directory.mkdir(parents=True, exist_ok=True)
     with (directory / "agent.lock").open("a") as lock:
@@ -480,9 +516,9 @@ def main():
             except (FileNotFoundError, PermissionError, ProcessLookupError):
                 continue
         with tempfile.TemporaryDirectory(prefix="session-", dir=directory) as profile:
-            game = NativeGame(profile, "start" if encounter else "e1m1")
+            game = NativeGame(profile, "start" if args.encounter else "e1m1")
             try:
-                serve(game, encounter)
+                serve(game, args.encounter, args.unlimited_health)
             finally:
                 game.close()
 
