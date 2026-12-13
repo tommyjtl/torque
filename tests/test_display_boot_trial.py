@@ -18,6 +18,8 @@ class DisplayRecoveryTests(unittest.TestCase):
         writable = patch.object(trial, 'direct_efi_writable', return_value=True)
         writable.start()
         self.addCleanup(writable.stop)
+        directory = self.enterContext(tempfile.TemporaryDirectory())
+        self.enterContext(patch.object(trial, 'STORE', Path(directory) / 'ubootefi.var'))
 
     def value(self, default='normal-*'):
         return {'trial_id': trial.TRIAL_ID, 'kernel': trial.KERNEL,

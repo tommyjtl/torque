@@ -23,6 +23,15 @@ projects/*
 !projects/desktop-control/
 !projects/joycon-input-check/
 !projects/apex-coast/
+!projects/camera0-imx219-2026-11-08/
+projects/camera0-imx219-2026-11-08/*
+!projects/camera0-imx219-2026-11-08/camera-host.dts
+!projects/camera0-imx219-2026-11-08/trial.py
+!projects/live-voice-orb-2026-11-06/
+projects/live-voice-orb-2026-11-06/*
+!projects/live-voice-orb-2026-11-06/credentials.py
+!projects/live-voice-orb-2026-11-06/personality.py
+!projects/live-voice-orb-2026-11-06/personality.md
 *.bin
 *.elf
 *.hex

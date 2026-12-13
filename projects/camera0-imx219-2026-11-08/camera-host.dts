@@ -1,0 +1,17 @@
+/dts-v1/;
+/plugin/;
+
+/* Camera-host fragment from Arduino's installed media-carrier overlay.
+ * The sensor overlay supplies CAMERA0, its clock and its power/reset expander.
+ * Keep the carrier's unrelated LED nodes out of this camera-only experiment.
+ */
+/ {
+    fragment@0 {
+        target = <&camss>;
+        __overlay__ {
+            status = "okay";
+            vdda-csiphy-1p2-supply = <&pm4125_l5>;
+            vdda-pll-1p8-supply = <&pm4125_l13>;
+        };
+    };
+};

@@ -275,8 +275,15 @@ class KernelPolicyTests(unittest.TestCase):
 #include "gt911_policy.h"
 static int offset,calls;
 static int read_fake(void *ctx,unsigned short reg,unsigned char *out,int n) {
- (void)ctx; assert(n>0 && n<=12);assert(reg==0x8047+offset);
- for(int i=0;i<n;i++)out[i]=(reg+i)&255;offset+=n;calls++;return 0;
+ (void)ctx;
+ assert(n>0 && n<=12);
+ assert(reg==0x8047+offset);
+ for(int i=0;i<n;i++) {
+  out[i]=(reg+i)&255;
+ }
+ offset+=n;
+ calls++;
+ return 0;
 }
 int main(void) {
  unsigned char config[186];assert(trial_read_chunks(0,0x8047,config,186,read_fake)==0);assert(calls==16 && offset==186);
