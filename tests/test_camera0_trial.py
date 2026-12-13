@@ -176,6 +176,14 @@ class CameraSelectionTests(unittest.TestCase):
 
 
 class CameraBootGuards(unittest.TestCase):
+    def setUp(self):
+        esp = Path(self.enterContext(tempfile.TemporaryDirectory())).resolve()
+        base = esp / trial.BASE.relative_to(trial.ESP)
+        base.parent.mkdir()
+        base.touch()
+        self.enterContext(patch.object(trial, 'ESP', esp))
+        self.enterContext(patch.object(trial, 'BASE', base))
+
     def test_entry_changes_only_title_and_tree(self):
         text = ('title Working display\nlinux /kernel/linux\ninitrd /kernel/initrd\n'
                 'options root=UUID=test unchanged=1\ndevicetree /torque-display/waveshare-2-8.dtb\n')
