@@ -1,0 +1,12 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Torque Desktop
+Comment=Voice control for applications on this UNO Q
+Exec=/usr/local/bin/torque --desktop
+Path=/home/arduino/torque/projects/desktop-control/native-voice
+Icon=/home/arduino/.local/share/icons/live-voice-orb.png
+Terminal=false
+StartupNotify=false
+StartupWMClass=torque-voice-overlay
+Categories=AudioVideo;Audio;

@@ -11,7 +11,7 @@ with Keypad() as keypad:
     for event in keypad.poll(timeout=0.02):
         if event.action == 'press' and event.key == 'KP8':
             rotate()
-        elif event.action == 'press' and event.key == 'ESC':
+        elif event.action == 'press' and event.key in ('KP0', '0', 'ESC'):
             quit_game()
         elif event.action == 'resync':
             reset_transient_input()

@@ -1,0 +1,83 @@
+
+/lib/modules/7.0.0-g122c2c22d838/kernel/drivers/input/touchscreen/goodix_ts.ko:     file format elf64-littleaarch64
+
+
+Disassembly of section .text:
+
+0000000000000408 <goodix_i2c_read>:
+     408:	d503233f 	paciasp
+     40c:	d101c3ff 	sub	sp, sp, #0x70
+     410:	5ac00428 	rev16	w8, w1
+     414:	910063e5 	add	x5, sp, #0x18
+     418:	91005be6 	add	x6, sp, #0x16
+     41c:	52a00047 	mov	w7, #0x20000               	// #131072
+     420:	a9047bfd 	stp	x29, x30, [sp, #64]
+     424:	910103fd 	add	x29, sp, #0x40
+     428:	a90553f3 	stp	x19, x20, [sp, #80]
+     42c:	aa0003f3 	mov	x19, x0
+     430:	d5384100 	mrs	x0, sp_el0
+     434:	f90033f5 	str	x21, [sp, #96]
+     438:	2a0303f4 	mov	w20, w3
+     43c:	aa0203e3 	mov	x3, x2
+     440:	12003c35 	and	w21, w1, #0xffff
+     444:	f9429c04 	ldr	x4, [x0, #1336]
+     448:	f9001fe4 	str	x4, [sp, #56]
+     44c:	d2800004 	mov	x4, #0x0                   	// #0
+     450:	aa0503e1 	mov	x1, x5
+     454:	f9400e60 	ldr	x0, [x19, #24]
+     458:	52800025 	mov	w5, #0x1                   	// #1
+     45c:	79400664 	ldrh	w4, [x19, #2]
+     460:	52800042 	mov	w2, #0x2                   	// #2
+     464:	a901ffff 	stp	xzr, xzr, [sp, #24]
+     468:	a902ffff 	stp	xzr, xzr, [sp, #40]
+     46c:	79002fe8 	strh	w8, [sp, #22]
+     470:	790033e4 	strh	w4, [sp, #24]
+     474:	b801a3e7 	stur	w7, [sp, #26]
+     478:	f90013e6 	str	x6, [sp, #32]
+     47c:	790053e4 	strh	w4, [sp, #40]
+     480:	790057e5 	strh	w5, [sp, #42]
+     484:	79005bf4 	strh	w20, [sp, #44]
+     488:	f9001be3 	str	x3, [sp, #48]
+     48c:	94000000 	bl	0 <i2c_transfer>
+			48c: R_AARCH64_CALL26	i2c_transfer
+     490:	2a0003e4 	mov	w4, w0
+     494:	37f80260 	tbnz	w0, #31, 4e0 <goodix_i2c_read+0xd8>
+     498:	7100081f 	cmp	w0, #0x2
+     49c:	54000201 	b.ne	4dc <goodix_i2c_read+0xd4>  // b.any
+     4a0:	52800004 	mov	w4, #0x0                   	// #0
+     4a4:	d5384100 	mrs	x0, sp_el0
+     4a8:	f9401fe2 	ldr	x2, [sp, #56]
+     4ac:	f9429c01 	ldr	x1, [x0, #1336]
+     4b0:	eb010042 	subs	x2, x2, x1
+     4b4:	d2800001 	mov	x1, #0x0                   	// #0
+     4b8:	54000101 	b.ne	4d8 <goodix_i2c_read+0xd0>  // b.any
+     4bc:	f94033f5 	ldr	x21, [sp, #96]
+     4c0:	2a0403e0 	mov	w0, w4
+     4c4:	a9447bfd 	ldp	x29, x30, [sp, #64]
+     4c8:	a94553f3 	ldp	x19, x20, [sp, #80]
+     4cc:	9101c3ff 	add	sp, sp, #0x70
+     4d0:	d50323bf 	autiasp
+     4d4:	d65f03c0 	ret
+     4d8:	94000000 	bl	0 <__stack_chk_fail>
+			4d8: R_AARCH64_CALL26	__stack_chk_fail
+     4dc:	12800084 	mov	w4, #0xfffffffb            	// #-5
+     4e0:	2a1503e3 	mov	w3, w21
+     4e4:	2a1403e2 	mov	w2, w20
+     4e8:	91008260 	add	x0, x19, #0x20
+     4ec:	90000001 	adrp	x1, 440 <goodix_i2c_read+0x38>
+			4ec: R_AARCH64_ADR_PREL_PG_HI21	.rodata+0x12e0
+     4f0:	91000021 	add	x1, x1, #0x0
+			4f0: R_AARCH64_ADD_ABS_LO12_NC	.rodata+0x12e0
+     4f4:	b9000fe4 	str	w4, [sp, #12]
+     4f8:	94000000 	bl	0 <_dev_err>
+			4f8: R_AARCH64_CALL26	_dev_err
+     4fc:	b9400fe4 	ldr	w4, [sp, #12]
+     500:	17ffffe9 	b	4a4 <goodix_i2c_read+0x9c>
+
+Disassembly of section .init.text:
+
+Disassembly of section .exit.text:
+
+Disassembly of section .plt:
+
+Disassembly of section .text.ftrace_trampoline:

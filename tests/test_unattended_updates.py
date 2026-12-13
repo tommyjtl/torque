@@ -211,6 +211,15 @@ class TransactionTests(Fixture):
             self.updater.prepare(self.source)
         self.fresh.assert_not_called()
 
+    def test_frontend_additions_still_require_the_explicit_bundle_path(self):
+        project=self.source/'pyproject.toml'
+        project.write_text(project.read_text().replace('dependencies=["unoq-control==0.4.0"]',
+            'dependencies=["unoq-control==0.4.0","prompt-toolkit==3.0.53","wcwidth==0.2.13"]'))
+        with self.assertRaisesRegex(RuntimeError,'Dependency changes'):
+            self.updater.prepare(self.source)
+        with self.assertRaisesRegex(ValueError,'application scope'):
+            self.updater.prepare(self.source,scope='examples',frontend_bundle=self.root)
+
     def test_mutating_source_stays_incomplete_and_undeployable(self):
         (self.source/'packages/session/code.py').write_text('new')
         original=update.copy_inputs

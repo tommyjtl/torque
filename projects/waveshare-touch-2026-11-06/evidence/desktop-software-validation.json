@@ -1,0 +1,9 @@
+{
+  "command": "python3 -m unittest discover -s tests -v",
+  "tests": 533,
+  "skipped": 15,
+  "result": "OK",
+  "on_board_headless_cases": 2,
+  "real_desktop_delivery_tested": false,
+  "persistent_enablement_performed": false
+}

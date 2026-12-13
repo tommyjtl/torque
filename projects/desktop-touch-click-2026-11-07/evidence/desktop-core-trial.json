@@ -1,0 +1,14 @@
+{
+  "before_pids": [
+    1247
+  ],
+  "requested_backend": "GDK core-pointer",
+  "session_test_only": true,
+  "driver_changed": false,
+  "system_services_changed": false,
+  "after_pids": [
+    24461
+  ],
+  "launched_pid": 24461,
+  "desktop_running": true
+}

@@ -1,0 +1,190 @@
+{
+  "architecture": "arm64",
+  "source": "Signed metadata in the board Debian trixie APT cache; archives verified against SHA256 before private extraction",
+  "x11_tools": [
+    {
+      "Package": "wmctrl",
+      "Version": "1.07+git20240228.1105759-1",
+      "Architecture": "arm64",
+      "Depends": "libc6 (>= 2.34), libglib2.0-0t64 (>= 2.12.0), libx11-6, libxmu6 (>= 2:1.1.3), libxpm4",
+      "Filename": "pool/main/w/wmctrl/wmctrl_1.07+git20240228.1105759-1_arm64.deb",
+      "Size": "22088",
+      "SHA256": "33b1ccbf36e27954aefd8962b5eb48074cb18782ea60fd858f323dee7e8af9d3"
+    },
+    {
+      "Package": "xdotool",
+      "Version": "1:3.20160805.1-5.1",
+      "Architecture": "arm64",
+      "Depends": "libc6 (>= 2.38), libx11-6, libxdo3 (>= 1:3.20150503.1)",
+      "Filename": "pool/main/x/xdotool/xdotool_3.20160805.1-5.1_arm64.deb",
+      "Size": "50180",
+      "SHA256": "6a75994e3b275bd242936a8c8bcc132c73ed106e070a5c0c35ed8eea753c93e1"
+    },
+    {
+      "Package": "libxdo3",
+      "Version": "1:3.20160805.1-5.1",
+      "Architecture": "arm64",
+      "Depends": "libc6 (>= 2.17), libx11-6, libxinerama1 (>= 2:1.1.4), libxkbcommon0 (>= 0.5.0), libxtst6 (>= 2:1.2.5)",
+      "Filename": "pool/main/x/xdotool/libxdo3_3.20160805.1-5.1_arm64.deb",
+      "Size": "29824",
+      "SHA256": "d0333e523ad8fb37ec620e9b4a9e985b5d11337cb96153de7fc163ff2d6b0245"
+    }
+  ],
+  "inkscape": [
+    {
+      "Package": "inkscape",
+      "Version": "1.4-6",
+      "Architecture": "arm64",
+      "Filename": "pool/main/i/inkscape/inkscape_1.4-6_arm64.deb",
+      "Size": "22917108",
+      "SHA256": "5e953c0696a52faafb1091a9fcfdac01054c5b184d211f2e5d122c9da7dd08be"
+    },
+    {
+      "Package": "lib2geom1.4.0",
+      "Version": "1.4-4",
+      "Architecture": "arm64",
+      "Filename": "pool/main/lib2/lib2geom/lib2geom1.4.0_1.4-4_arm64.deb",
+      "Size": "391248",
+      "SHA256": "d01cb2d84229335801782afc48cfa5cc399906eba4d6c42b85249724116f8d9f"
+    },
+    {
+      "Package": "libatkmm-1.6-1v5",
+      "Version": "2.28.4-1+b2",
+      "Architecture": "arm64",
+      "Filename": "pool/main/a/atkmm1.6/libatkmm-1.6-1v5_2.28.4-1+b2_arm64.deb",
+      "Size": "76416",
+      "SHA256": "731152ae0fa34fd41178c81b5438e7bcac9bc83d933352ee2a96ffb4b2d6c057"
+    },
+    {
+      "Package": "libboost-filesystem1.83.0",
+      "Version": "1.83.0-4.2",
+      "Architecture": "arm64",
+      "Filename": "pool/main/b/boost1.83/libboost-filesystem1.83.0_1.83.0-4.2_arm64.deb",
+      "Size": "273200",
+      "SHA256": "10b958550550b2e7c71f0ae216566bb9eb959da645a6a0db25fb499549c49f15"
+    },
+    {
+      "Package": "libcairomm-1.0-1v5",
+      "Version": "1.14.5-2+b1",
+      "Architecture": "arm64",
+      "Filename": "pool/main/c/cairomm/libcairomm-1.0-1v5_1.14.5-2+b1_arm64.deb",
+      "Size": "54444",
+      "SHA256": "08db19ee01e8ddf13f272daa7dc2e9c66e4548ae98950ccc7582d2bb02ded7a9"
+    },
+    {
+      "Package": "libcdr-0.1-1",
+      "Version": "0.1.7-1+b3",
+      "Architecture": "arm64",
+      "Filename": "pool/main/libc/libcdr/libcdr-0.1-1_0.1.7-1+b3_arm64.deb",
+      "Size": "399400",
+      "SHA256": "c50831c1e548df076310f6b948d875fe69d2a6efcfb4b916a0b418ff36af8add"
+    },
+    {
+      "Package": "libgc1",
+      "Version": "1:8.2.8-1",
+      "Architecture": "arm64",
+      "Filename": "pool/main/libg/libgc/libgc1_8.2.8-1_arm64.deb",
+      "Size": "241044",
+      "SHA256": "58747952e7bd66396023aa8bf53f5039217fddd750b337dfa13352d4fc07f528"
+    },
+    {
+      "Package": "libgsl28",
+      "Version": "2.8+dfsg-5",
+      "Architecture": "arm64",
+      "Filename": "pool/main/g/gsl/libgsl28_2.8+dfsg-5_arm64.deb",
+      "Size": "881300",
+      "SHA256": "28b8b9983b5e21144dc1a7dd37cb3528de1cebb7e020d9c0a544cafcdaf5d170"
+    },
+    {
+      "Package": "libgspell-1-3",
+      "Version": "1.14.0-2+b1",
+      "Architecture": "arm64",
+      "Filename": "pool/main/g/gspell/libgspell-1-3_1.14.0-2+b1_arm64.deb",
+      "Size": "49632",
+      "SHA256": "c07434bfa275959a418b1211dc2f1a9080c8d72cf5b36030d26b1d1cee376c4a"
+    },
+    {
+      "Package": "libgtkmm-3.0-1t64",
+      "Version": "3.24.10-1",
+      "Architecture": "arm64",
+      "Filename": "pool/main/g/gtkmm3.0/libgtkmm-3.0-1t64_3.24.10-1_arm64.deb",
+      "Size": "916756",
+      "SHA256": "dea72416857fa0b4548ef7ab8fe32d7c680b546272c215d993d533ba3d56748a"
+    },
+    {
+      "Package": "libgtksourceview-4-0",
+      "Version": "4.8.4-6",
+      "Architecture": "arm64",
+      "Filename": "pool/main/g/gtksourceview4/libgtksourceview-4-0_4.8.4-6_arm64.deb",
+      "Size": "201996",
+      "SHA256": "ccf7555700bf9e938162ac8517ebf424d65031aacc5d2ec44529984d3bd30496"
+    },
+    {
+      "Package": "libpangomm-1.4-1v5",
+      "Version": "2.46.4-1+b2",
+      "Architecture": "arm64",
+      "Filename": "pool/main/p/pangomm/libpangomm-1.4-1v5_2.46.4-1+b2_arm64.deb",
+      "Size": "61288",
+      "SHA256": "8c9c931191f27da37a32344101f49ffc4ae9e979c14bc3a7b491c0bc47e63147"
+    },
+    {
+      "Package": "libpotrace0",
+      "Version": "1.16-2+b2",
+      "Architecture": "arm64",
+      "Filename": "pool/main/p/potrace/libpotrace0_1.16-2+b2_arm64.deb",
+      "Size": "23352",
+      "SHA256": "4ed60c6a4c20f3ec8c075c26f74ced4cfa2c8fc27bed8665411a6f8d92f0b2b3"
+    },
+    {
+      "Package": "librevenge-0.0-0",
+      "Version": "0.0.5-3+b2",
+      "Architecture": "arm64",
+      "Filename": "pool/main/libr/librevenge/librevenge-0.0-0_0.0.5-3+b2_arm64.deb",
+      "Size": "269624",
+      "SHA256": "4797b876a6fff69a09048b723599af61ffc2de8683c0df01d70444b85f2a2e3a"
+    },
+    {
+      "Package": "libvisio-0.1-1",
+      "Version": "0.1.7-1+b5",
+      "Architecture": "arm64",
+      "Filename": "pool/main/libv/libvisio/libvisio-0.1-1_0.1.7-1+b5_arm64.deb",
+      "Size": "291892",
+      "SHA256": "013042504b30a70c3d73e8a1d0a96c6d56a96e322890c10a9590164d763743f5"
+    },
+    {
+      "Package": "libwpg-0.3-3",
+      "Version": "0.3.4-3+b2",
+      "Architecture": "arm64",
+      "Filename": "pool/main/libw/libwpg/libwpg-0.3-3_0.3.4-3+b2_arm64.deb",
+      "Size": "77332",
+      "SHA256": "d9d5b0ba45334c740c546fc1240f653f647e8cc393d788c163cebd1c56921778"
+    },
+    {
+      "Package": "libgslcblas0",
+      "Version": "2.8+dfsg-5",
+      "Architecture": "arm64",
+      "Filename": "pool/main/g/gsl/libgslcblas0_2.8+dfsg-5_arm64.deb",
+      "Size": "84148",
+      "SHA256": "103364925efc4e4cdb5129cbc10cb12543969ec9993a0765cdb71f735d54a16f"
+    },
+    {
+      "Package": "libwpd-0.10-10",
+      "Version": "0.10.3-2+b2",
+      "Architecture": "arm64",
+      "Filename": "pool/main/libw/libwpd/libwpd-0.10-10_0.10.3-2+b2_arm64.deb",
+      "Size": "249644",
+      "SHA256": "0bd1399f7ef021718a071c268fde48e6b94bd667eff9bb9af7696f6a6bd808c5"
+    }
+  ],
+  "system_install_performed": false,
+  "rgbpaint": [
+    {
+      "Package": "rgbpaint",
+      "Version": "0.8.7-7",
+      "Architecture": "arm64",
+      "Filename": "pool/main/r/rgbpaint/rgbpaint_0.8.7-7_arm64.deb",
+      "Size": "86764",
+      "SHA256": "409456cd7bbfe76b30a36923ce6439d32a4c58e4af2f2e57c5220e6cafad6fc4"
+    }
+  ]
+}

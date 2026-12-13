@@ -1,0 +1,24 @@
+{
+  "spectrum_removed": true,
+  "orb_microphone_feedback_preserved": true,
+  "gpt_live_1_read_only_desktop_shortcuts": true,
+  "realtime_mini_desktop_info": false,
+  "screenshots_or_system_actions_enabled": false,
+  "board_shortcut_count": 7,
+  "local_and_board_source_hashes_match": true,
+  "board_overlay_running_before_or_after_deployment": false,
+  "live_spoken_query_validated": false,
+  "model_calls": 0,
+  "microphone_opened": false,
+  "local_preview_ports_8874_8875_closed": true,
+  "software_tests": {
+    "full_suite": 650,
+    "optional_skips": 15,
+    "native_and_delegation_on_arm64": 23
+  },
+  "source_sha256": {
+    "main.py": "9b3a2a17ba023d193ab6c1e9a1f11522fba65835befe73d26b3424e1ebfcdcd5",
+    "desktop_info.py": "d54a925cab5a989e9a7729d80760a81d8e1fb458578284c0abd07d501dacf804",
+    "mini_orb.py": "852977c5c69a95dd30067690b4bfebcbc05461e407a607cca9781db950818f6b"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "state": "RECOVERY_REHEARSAL_PASSED",
+  "trial_id": "fb529266fba1a25a",
+  "selected_entry": "3e660e15577e4d88ad85a3673a183368-7.0.0-g122c2c22d838.conf",
+  "one_shot": null,
+  "persistent_default_override": null,
+  "control_marker": null,
+  "direct_efi_writes_available": false,
+  "stored_one_shot": null,
+  "protected_files_unchanged": true,
+  "display_activated": false
+}

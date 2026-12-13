@@ -20,6 +20,8 @@ sys.path[:0] = [str(ROOT / 'packages/session/src'), str(ROOT / 'packages/device/
 from torque import cli, control_cli
 from torque.daemon import Daemon
 from torque.device import Device
+from torque.media_status import standby_clip
+from torque.animations import half_helix
 from torque.models import ModelCatalog, EXPERIMENTAL_BUDGET, NoRedirect, discover, private_json, save_json
 from torque.protocol import encode, LIMIT
 from unoq_control import Frame
@@ -152,14 +154,27 @@ class ResetBoard:
         self.boot = 7
         self.frame = Frame((1,) * 104)
         self.playing = True
+        self.preset = 0
+        self.clips = {}
         self.colors = {str(led): {'red': True, 'green': False, 'blue': False} for led in (3, 4)}
         self.writes = []
-        self.matrix = Mock(draw=self.draw)
+        self.matrix = Mock(draw=self.draw, load=self.load, cache=self.cache, play_cached=self.play_cached)
         self.fail_led = None
         self.invalid_readback = None
     def draw(self, frame):
         self.frame, self.playing = frame, False
+        self.preset = 0
         self.writes.append('matrix')
+    def load(self, frames, durations):
+        self.loaded = (frames, durations)
+        self.writes.append(('load', len(frames), durations))
+    def cache(self, slot):
+        self.clips[slot] = self.loaded
+        self.writes.append(('cache', slot))
+    def play_cached(self, slot, repeat):
+        self.frame = self.clips[slot][0][0]
+        self.playing, self.preset = True, slot
+        self.writes.append(('play', slot, repeat))
     def rgb(self, led):
         def set_color(*values):
             if self.fail_led == led:
@@ -168,7 +183,8 @@ class ResetBoard:
             self.writes.append(led)
         return Mock(set=set_color)
     def snapshot(self):
-        return {'boot_id': self.boot, 'matrix': {'frame_hex': self.frame.to_hex(), 'bits': 1, 'playing': self.playing},
+        return {'boot_id': self.boot, 'matrix': {'frame_hex': self.frame.to_hex(), 'bits': self.frame.bits,
+                                               'playing': self.playing, 'preset': self.preset},
                 'rgb': {led: {'readback_valid': self.invalid_readback != led, 'readback': copy.deepcopy(color)}
                         for led, color in self.colors.items()}}
     def _mutate(self, suffix, *args):
@@ -195,6 +211,60 @@ class DeviceResetTests(unittest.TestCase):
         self.device.set_maintenance(False)
         self.device.set_state('working')
         self.device.render()
+        self.assertEqual(self.board.frame.to_hex(), '00' * 13)
+
+    def test_reset_resumes_heart_pulse_without_another_session_transition(self):
+        # Cover both a warm idle cache and reset following a working cue.
+        for state in ('standby', 'working', 'standby'):
+            self.device.set_maintenance(False)
+            self.device.set_state(state)
+            self.device.render()
+            self.device.set_maintenance(True)
+            result = self.device.reset()
+            self.assertTrue(result['passed'])
+            self.assertFalse(self.board.playing)  # Verified checkpoint during cleanup.
+            checkpoint = list(self.board.writes)
+            self.device.render()
+            self.assertEqual(self.board.writes, checkpoint)  # No writes during maintenance.
+            self.device.set_maintenance(False)
+            self.device.render()  # The coordinator's next ordinary telemetry tick.
+            self.assertTrue(self.board.playing)
+            self.assertEqual(self.board.preset, 1)
+            self.assertEqual(self.board.clips[1], (standby_clip(), 50))
+            self.assertEqual(self.board.clips[2], (half_helix(5), 40))
+            self.assertEqual(self.board.writes[len(checkpoint):], [('play', 1, 0)])
+            self.assertIsNone(self.device.intent)
+            self.assertEqual(self.board.boot, result['boot_id'])
+            self.assertTrue(all(not c for rgb in self.board.colors.values() for c in rgb.values()))
+            after = list(self.board.writes)
+            self.device.render()
+            self.assertEqual(self.board.writes, after)  # Do not restart each tick.
+
+    def test_reset_after_program_cache_replacement_reloads_status_clips(self):
+        self.device.set_maintenance(False)
+        self.device.render()
+        self.device.request('gallery', 'acquire', {})
+        self.board.clips = {slot: ([Frame((1,) * 104)], 25) for slot in range(1, 10)}
+        self.device.set_maintenance(True)
+        self.device.release('gallery')
+        result = self.device.reset()
+        self.assertTrue(result['passed'])
+        self.device.set_maintenance(False)
+        self.device.render()
+        self.assertEqual(self.board.clips[1], (standby_clip(), 50))
+        self.assertEqual(self.board.clips[2], (half_helix(5), 40))
+        self.assertTrue(self.board.playing)
+        self.assertEqual(self.board.preset, 1)
+
+    def test_retained_blank_stays_blank_through_idle_ticks(self):
+        self.assertTrue(self.device.reset(blank=True)['passed'])
+        checkpoint = list(self.board.writes)
+        self.device.set_maintenance(False)
+        for state in ('standby', 'working', 'standby'):
+            self.device.set_state(state)
+            self.device.render()
+        self.assertEqual(self.board.writes, checkpoint)
+        self.assertFalse(self.board.playing)
         self.assertEqual(self.board.frame.to_hex(), '00' * 13)
 
     def test_external_owner_is_preserved_and_writers_are_gated(self):
@@ -225,6 +295,10 @@ class DeviceResetTests(unittest.TestCase):
         self.assertFalse(result['passed'])
         self.assertEqual(self.board.writes[0], ('matrix.abort', (12,)))
         self.assertEqual(result['components']['rgb_4']['status'], 'failed')
+        checkpoint = list(self.board.writes)
+        self.device.set_maintenance(False)
+        self.device.render()
+        self.assertEqual(self.board.writes, checkpoint)
 
 
 class DummyDevice:
@@ -274,6 +348,38 @@ class ControlTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(self.daemon.session_id, 'existing-history')
         self.assertEqual(saved['model_profiles']['new/model']['source'], 'experimental')
         self.assertEqual(self.daemon.device.state, 'standby')
+
+    async def test_voice_control_is_epoch_guarded_and_scoped_to_client(self):
+        self.daemon.device.voice=Mock(return_value={'enabled':True})
+        with self.assertRaisesRegex(RuntimeError,'restarted'):
+            await self.daemon.request('terminal',{'v':1,'op':'voice','action':'claim','expected_epoch':'old'})
+        self.daemon.device.voice.assert_not_called()
+        result=await self.daemon.request('terminal',{'v':1,'op':'voice','action':'claim','expected_epoch':self.daemon.epoch})
+        self.assertTrue(result['enabled'])
+        self.daemon.device.voice.assert_called_once_with('terminal','claim',None)
+
+    async def test_stale_voice_draft_never_starts_an_engine_turn(self):
+        self.daemon.start_engine=AsyncMock()
+        with self.assertRaisesRegex(RuntimeError,'not submitted'):
+            await self.daemon.request('terminal',{'v':1,'op':'prompt','prompt':'draft','expected_epoch':'old'})
+        self.daemon.start_engine.assert_not_called()
+        self.assertFalse(self.daemon.turn_active)
+
+    async def test_socket_disconnect_releases_the_same_voice_client(self):
+        released=asyncio.Event()
+        self.daemon.device.voice=Mock(return_value={'enabled':True})
+        self.daemon.device.release=Mock(side_effect=lambda _:released.set())
+        server=await asyncio.start_unix_server(self.daemon.client,self.config['socket'])
+        try:
+            reader,writer=await asyncio.open_unix_connection(self.config['socket'])
+            writer.write((json.dumps({'v':1,'id':1,'op':'voice','action':'claim',
+                                     'expected_epoch':self.daemon.epoch})+'\n').encode())
+            await writer.drain()
+            self.assertTrue(json.loads(await reader.readline())['result']['enabled'])
+            writer.close();await writer.wait_closed()
+            await asyncio.wait_for(released.wait(),1)
+            self.assertEqual(self.daemon.device.voice.call_args.args[0],self.daemon.device.release.call_args.args[0])
+        finally:server.close();await server.wait_closed()
 
     async def test_busy_selection_and_failed_persistence_leave_model_unchanged(self):
         before = self.config['model']
@@ -406,9 +512,13 @@ class ControlTests(unittest.IsolatedAsyncioTestCase):
         try:
             await until(b'/help for commands')
             self.assertTrue(started.exists())
+            enhanced=b'\xe2\x95\xad' in transcript
             transcript.clear()
             os.write(master, b'\x03')
-            await until('› '.encode())
+            # The enhanced editor stays visible during work. Readiness must
+            # follow confirmed reset, rather than the mere presence of `>`.
+            await until(b'managed outputs reset to standby')
+            await until(b'Ready' if enhanced else b'> ')
             self.assertIn(b'managed outputs reset to standby', transcript)
             self.assertNotIn(b'Traceback', transcript)
             self.assertTrue(task.done())
@@ -416,8 +526,17 @@ class ControlTests(unittest.IsolatedAsyncioTestCase):
             self.assertEqual(self.daemon.outcome, 'cancelled')
             self.assertEqual(board.frame, Frame.from_rows(self.daemon.device.frames['standby']))
             self.assertTrue(all(not channel for color in board.colors.values() for channel in color.values()))
+            # This fixture has no watcher thread; run its normal renderer tick.
+            self.daemon.device.render()
+            self.assertTrue(board.playing)
+            self.assertEqual(board.preset, 1)
+            self.assertEqual(board.clips[1], (standby_clip(), 50))
             os.write(master, b'/exit\n')
             for _ in range(100):
+                # Full-screen teardown can exceed a PTY's small output buffer;
+                # a real terminal keeps consuming it while the process exits.
+                try:transcript.extend(os.read(master,65536))
+                except (BlockingIOError,OSError):pass
                 if process.poll() is not None:
                     self.assertEqual(process.returncode, 0)
                     break

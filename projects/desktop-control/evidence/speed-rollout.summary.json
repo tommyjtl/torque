@@ -1,0 +1,547 @@
+{
+  "local_tests": 781,
+  "local_optional_skips": 16,
+  "board_native_tests": 120,
+  "board_runtime_tests": 66,
+  "board_skips": 0,
+  "model_changed": false,
+  "workflow_comparison": {
+    "before_seconds": 53.869,
+    "after_seconds": 31.537,
+    "reduction_percent": 41.5,
+    "before_model_calls": 15,
+    "after_model_calls": 10,
+    "before_steps": [
+      {
+        "step": "open",
+        "task_id": "0f0f123d4d9e4897a53d985ae3033307",
+        "tools": [
+          "apps_list",
+          "app_open"
+        ],
+        "elapsed_seconds": 8.988,
+        "new_task_receipts_verified": true,
+        "leases_after": 0
+      },
+      {
+        "step": "draw",
+        "task_id": "9452c22169cb40afa1b5ee51630dab50",
+        "tools": [
+          "windows_list",
+          "window_focus",
+          "paint_select",
+          "paint_select",
+          "window_observe",
+          "draw_path",
+          "window_observe",
+          "draw_path"
+        ],
+        "elapsed_seconds": 33.487,
+        "new_task_receipts_verified": true,
+        "leases_after": 0
+      },
+      {
+        "step": "save",
+        "task_id": "9409a4a2d81d458da1d8d877346b88cd",
+        "tools": [
+          "window_observe",
+          "paint_save"
+        ],
+        "elapsed_seconds": 9.436,
+        "new_task_receipts_verified": true,
+        "leases_after": 0
+      }
+    ],
+    "after_steps": [
+      {
+        "step": "open",
+        "task_id": "f507b03ede2241ecb81a5a505563a73e",
+        "tools": [
+          "windows_list",
+          "apps_list",
+          "app_open"
+        ],
+        "elapsed_seconds": 8.152,
+        "new_task_receipts_verified": true,
+        "leases_after": 0
+      },
+      {
+        "step": "draw",
+        "task_id": "d6342bfbf7a54180a8496cab4bc91d0b",
+        "tools": [
+          "windows_list",
+          "window_observe",
+          "paint_select",
+          "draw_path"
+        ],
+        "elapsed_seconds": 12.496,
+        "new_task_receipts_verified": true,
+        "leases_after": 0
+      },
+      {
+        "step": "save",
+        "task_id": "8248a35c1bdc495096277d24fc0f89ae",
+        "tools": [
+          "windows_list",
+          "window_observe",
+          "paint_save"
+        ],
+        "elapsed_seconds": 8.93,
+        "new_task_receipts_verified": true,
+        "leases_after": 0
+      }
+    ],
+    "scope": "individual controlled three-request cloud/GUI runs, not percentile latency"
+  },
+  "canvas_benchmark": {
+    "measured_utc": "2026-11-09T05:44:03.906864+00:00",
+    "fixture": "same synthetic 640x448 frame, 360x240 canvas",
+    "page_equivalence_verified": true,
+    "measurements": {
+      "before": {
+        "samples_ms": [
+          777.601,
+          781.008,
+          779.642
+        ],
+        "median_ms": 779.642
+      },
+      "after": {
+        "samples_ms": [
+          12.699,
+          12.338,
+          12.335,
+          12.3,
+          12.306,
+          12.327,
+          12.317
+        ],
+        "median_ms": 12.327
+      }
+    },
+    "speedup": 63.25,
+    "gui_input_sent": false,
+    "model_calls": 0
+  },
+  "new_action_timings": {
+    "session_log": "20261109T055631Z-99a2765476c140b8b44e0d8056e3be4a.jsonl",
+    "planner_calls": 10,
+    "planner_total_ms": 21733.685,
+    "http_total_ms": 15682.685,
+    "tool_calls": 10,
+    "tool_total_ms": 5929.829,
+    "per_tool": [
+      {
+        "task_id": "f507b03ede2241ecb81a5a505563a73e",
+        "tool": "windows_list",
+        "source": "prefill",
+        "elapsed_ms": 78.667,
+        "permission_ms": 1.0934110000562214,
+        "window_metadata_ms": 73.34134300026562
+      },
+      {
+        "task_id": "f507b03ede2241ecb81a5a505563a73e",
+        "tool": "apps_list",
+        "source": "planner",
+        "call": 1,
+        "elapsed_ms": 457.293,
+        "permission_ms": 2.1922900000390655
+      },
+      {
+        "task_id": "f507b03ede2241ecb81a5a505563a73e",
+        "tool": "app_open",
+        "source": "planner",
+        "call": 2,
+        "elapsed_ms": 1251.428,
+        "capture_ms": 166.098,
+        "decode_ms": 162.157,
+        "paper_ms": 18.79,
+        "input_ms": 17.73,
+        "permission_ms": 2.216770000359247,
+        "window_metadata_ms": 83.58367900018493,
+        "checkpoint_ms": 15.78437100033625
+      },
+      {
+        "task_id": "d6342bfbf7a54180a8496cab4bc91d0b",
+        "tool": "windows_list",
+        "source": "prefill",
+        "elapsed_ms": 75.0,
+        "permission_ms": 1.087316000393912,
+        "window_metadata_ms": 69.78366200019082
+      },
+      {
+        "task_id": "d6342bfbf7a54180a8496cab4bc91d0b",
+        "tool": "window_observe",
+        "source": "planner",
+        "call": 4,
+        "elapsed_ms": 328.057,
+        "capture_ms": 64.764,
+        "decode_ms": 10.358,
+        "paper_ms": 15.011,
+        "permission_ms": 1.1283070002718887,
+        "window_metadata_ms": 155.65214299977015,
+        "checkpoint_ms": 17.526279000321665
+      },
+      {
+        "task_id": "d6342bfbf7a54180a8496cab4bc91d0b",
+        "tool": "paint_select",
+        "source": "planner",
+        "call": 5,
+        "elapsed_ms": 726.608,
+        "capture_ms": 104.474,
+        "decode_ms": 15.843,
+        "paper_ms": 14.343,
+        "input_ms": 85.03,
+        "permission_ms": 1.48472099999708,
+        "window_metadata_ms": 310.21857999985514,
+        "checkpoint_ms": 6.508322000172484
+      },
+      {
+        "task_id": "d6342bfbf7a54180a8496cab4bc91d0b",
+        "tool": "draw_path",
+        "source": "planner",
+        "call": 6,
+        "elapsed_ms": 1710.219,
+        "capture_ms": 119.664,
+        "decode_ms": 19.279,
+        "paper_ms": 17.912,
+        "input_ms": 1173.035,
+        "permission_ms": 2.2901030001776235,
+        "window_metadata_ms": 177.2084790000008,
+        "checkpoint_ms": 16.023320000385866
+      },
+      {
+        "task_id": "8248a35c1bdc495096277d24fc0f89ae",
+        "tool": "windows_list",
+        "source": "prefill",
+        "elapsed_ms": 74.21,
+        "permission_ms": 0.8818420001261984,
+        "window_metadata_ms": 69.28014899995105
+      },
+      {
+        "task_id": "8248a35c1bdc495096277d24fc0f89ae",
+        "tool": "window_observe",
+        "source": "planner",
+        "call": 8,
+        "elapsed_ms": 344.882,
+        "capture_ms": 61.126,
+        "decode_ms": 9.453,
+        "paper_ms": 18.651,
+        "permission_ms": 1.4335719997689012,
+        "window_metadata_ms": 165.56183800003055,
+        "checkpoint_ms": 16.766193999956158
+      },
+      {
+        "task_id": "8248a35c1bdc495096277d24fc0f89ae",
+        "tool": "paint_save",
+        "source": "planner",
+        "call": 9,
+        "elapsed_ms": 883.465,
+        "capture_ms": 109.393,
+        "decode_ms": 18.719,
+        "paper_ms": 17.462,
+        "input_ms": 103.299,
+        "permission_ms": 1.3657580002472969,
+        "window_metadata_ms": 301.5677359999245,
+        "checkpoint_ms": 5.320425999798317
+      }
+    ],
+    "all_three_tasks_finished": true,
+    "journal_closed": true
+  },
+  "voice_smoke_test": {
+    "passed": true,
+    "real_gpt_live_session": true,
+    "real_gpt_live_delegations": 1,
+    "modular_model_calls": 6,
+    "tools": [
+      "windows_list",
+      "apps_list",
+      "app_open",
+      "paint_select",
+      "draw_path",
+      "paint_save"
+    ],
+    "saved_document": {
+      "path": "projects/desktop-control/outputs/drawing-c8ead2b9686b.png",
+      "sha256": "c32720fe70d2df50e9f66295e65e9522769e10a9a90580e24b01c6d23963f9f6",
+      "bytes": 1073,
+      "ink_pixels": 535,
+      "file_verified": true,
+      "semantic_shape_verified": false
+    },
+    "fixture_sha256": "1b6a8657160a4689bf5f41c10327801c3e6375c51b0166266493a4f149ea1aaa",
+    "fixture_terms_recognized": {
+      "paint": true,
+      "triangle": true,
+      "save": true
+    },
+    "fixture_bytes_sent": 217112,
+    "room_audio_bytes_sent": 0,
+    "physical_capture_blocks": 1928,
+    "controlled_paint_processes_created_by_trial_only": true,
+    "physical_capture_nonzero_blocks": 1926,
+    "physical_output_helper_used": true,
+    "audio_output": "bluetooth",
+    "application_playback_gain": 0.08,
+    "returned_audio_bytes": 1742400,
+    "spoken_reply_after_tool_result": true,
+    "voice_reply_text_after_tool_result": true,
+    "voice_completion_text_after_tool_result": true,
+    "generated_path_spoken_without_request": false,
+    "final_usage_confirmed": true,
+    "session_closed_event": true,
+    "audio_helper_restored_and_closed": true,
+    "elapsed_seconds": 45.967,
+    "running_after_cleanup": false,
+    "desktop_leases_after": 0,
+    "pending_approvals_after": 0,
+    "daemon_epoch_unchanged": true,
+    "last_stop": null,
+    "voice_phase": "idle",
+    "voice_error": null,
+    "card_captured_synthetic_speech_only": true,
+    "transcripts_saved": false,
+    "room_recording_saved": false,
+    "timing": {
+      "origin": "native.run start, before voice connection; excludes SSH/CLI import time",
+      "timeline_s": {
+        "voice_session_started": 1.73,
+        "audio_prepare_start": 1.781,
+        "audio_ready": 3.909,
+        "greeting_audio_first": 5.399,
+        "greeting_audio_last": 5.915,
+        "fixture_audio_first_sent": 7.08,
+        "input_transcript_first": 8.114,
+        "input_transcript_last": 12.389,
+        "fixture_audio_last_sent": 11.543,
+        "first_delegation": 12.391,
+        "backend_result_sent": 35.541,
+        "final_reply_audio_first": 35.617,
+        "final_reply_audio_last": 41.226,
+        "audio_close_start": 42.532,
+        "audio_closed": 43.109,
+        "voice_session_closed": 43.871,
+        "native_run_returned": 45.962,
+        "app_window_verified": 24.917,
+        "saved_file_verified": 33.564
+      },
+      "fixture_audio_seconds": 4.523167,
+      "speech_end_to_window_verified_ms": 13374.592,
+      "speech_end_to_saved_file_ms": 22021.117,
+      "speech_end_to_final_reply_audio_ms": 24074.261,
+      "delegation_to_result_ms": 23149.429,
+      "result_to_final_reply_audio_ms": 75.995,
+      "audio_prepare_ms": 2127.586,
+      "audio_restore_ms": 576.621,
+      "close_and_cleanup_ms": 3429.169,
+      "runtime_setup_ms": 1031.669,
+      "model_calls": [
+        {
+          "call": 1,
+          "routing_only": false,
+          "correction_attempt": 0,
+          "source": "planner",
+          "context_bytes": 1860,
+          "image_bytes": 0,
+          "request_bytes": 10241,
+          "build_ms": 7.752,
+          "http_status": 200,
+          "http_ms": 1193.649,
+          "prompt_tokens": 2631,
+          "completion_tokens": 50,
+          "total_tokens": 2681,
+          "reasoning_tokens": 22,
+          "validate_ms": 0.255,
+          "tool": "apps_list",
+          "elapsed_ms": 1863.299,
+          "start_s": 14.133,
+          "end_s": 15.996
+        },
+        {
+          "call": 2,
+          "routing_only": false,
+          "correction_attempt": 0,
+          "source": "planner",
+          "context_bytes": 3328,
+          "image_bytes": 0,
+          "request_bytes": 11883,
+          "build_ms": 7.127,
+          "http_status": 200,
+          "http_ms": 5761.327,
+          "prompt_tokens": 3088,
+          "completion_tokens": 44,
+          "total_tokens": 3132,
+          "reasoning_tokens": 20,
+          "validate_ms": 0.213,
+          "tool": "app_open",
+          "elapsed_ms": 6539.922,
+          "start_s": 16.797,
+          "end_s": 23.337
+        },
+        {
+          "call": 3,
+          "routing_only": false,
+          "correction_attempt": 0,
+          "source": "planner",
+          "context_bytes": 6817,
+          "image_bytes": 22405,
+          "request_bytes": 48824,
+          "build_ms": 9.665,
+          "http_status": 200,
+          "http_ms": 1048.369,
+          "prompt_tokens": 5587,
+          "completion_tokens": 31,
+          "total_tokens": 5618,
+          "reasoning_tokens": 22,
+          "validate_ms": 0.127,
+          "tool": "paint_select",
+          "elapsed_ms": 1796.961,
+          "start_s": 24.922,
+          "end_s": 26.719
+        },
+        {
+          "call": 4,
+          "routing_only": false,
+          "correction_attempt": 0,
+          "source": "planner",
+          "context_bytes": 9774,
+          "image_bytes": 22405,
+          "request_bytes": 52031,
+          "build_ms": 5.221,
+          "http_status": 200,
+          "http_ms": 871.962,
+          "prompt_tokens": 6535,
+          "completion_tokens": 234,
+          "total_tokens": 6769,
+          "reasoning_tokens": 77,
+          "validate_ms": 0.305,
+          "tool": "draw_path",
+          "elapsed_ms": 1649.234,
+          "start_s": 27.74,
+          "end_s": 29.389
+        },
+        {
+          "call": 5,
+          "routing_only": false,
+          "correction_attempt": 0,
+          "source": "planner",
+          "context_bytes": 12534,
+          "image_bytes": 23431,
+          "request_bytes": 56385,
+          "build_ms": 5.227,
+          "http_status": 200,
+          "http_ms": 878.578,
+          "prompt_tokens": 7445,
+          "completion_tokens": 31,
+          "total_tokens": 7476,
+          "reasoning_tokens": 22,
+          "validate_ms": 0.143,
+          "tool": "paint_save",
+          "elapsed_ms": 1577.934,
+          "start_s": 30.754,
+          "end_s": 32.332
+        },
+        {
+          "call": 6,
+          "routing_only": false,
+          "correction_attempt": 0,
+          "source": "planner",
+          "context_bytes": 15630,
+          "image_bytes": 23431,
+          "request_bytes": 59715,
+          "build_ms": 7.793,
+          "http_status": 200,
+          "http_ms": 1243.075,
+          "prompt_tokens": 8563,
+          "completion_tokens": 81,
+          "total_tokens": 8644,
+          "reasoning_tokens": 24,
+          "validate_ms": 0.303,
+          "tool": "finish",
+          "elapsed_ms": 1970.172,
+          "start_s": 33.567,
+          "end_s": 35.538
+        }
+      ],
+      "actions": [
+        {
+          "tool": "windows_list",
+          "model_call": null,
+          "planner_ms": null,
+          "tool_ms": 80.591,
+          "start_s": 14.051,
+          "end_s": 14.132
+        },
+        {
+          "tool": "apps_list",
+          "model_call": 1,
+          "planner_ms": 1863.299,
+          "tool_ms": 797.096,
+          "start_s": 15.997,
+          "end_s": 16.794
+        },
+        {
+          "tool": "app_open",
+          "model_call": 2,
+          "planner_ms": 6539.922,
+          "tool_ms": 1579.036,
+          "start_s": 23.338,
+          "end_s": 24.917
+        },
+        {
+          "tool": "paint_select",
+          "model_call": 3,
+          "planner_ms": 1796.961,
+          "tool_ms": 1015.135,
+          "start_s": 26.72,
+          "end_s": 27.735
+        },
+        {
+          "tool": "draw_path",
+          "model_call": 4,
+          "planner_ms": 1649.234,
+          "tool_ms": 1360.645,
+          "start_s": 29.39,
+          "end_s": 30.751
+        },
+        {
+          "tool": "paint_save",
+          "model_call": 5,
+          "planner_ms": 1577.934,
+          "tool_ms": 1231.185,
+          "start_s": 32.332,
+          "end_s": 33.564
+        }
+      ],
+      "planner_scope": "Subprocess startup + context serialization + network + cloud decision + validation",
+      "tool_scope": "Permission checks + local execution + settling + fresh capture/verification; excludes planner",
+      "reply_scope": "Received non-silent PCM forwarded to output helper; acoustic onset not measured"
+    }
+  },
+  "voice_log_verification": {
+    "session_log": "20261109T062658Z-ffc7afd23ed74ab88583b3fa51c01684.jsonl",
+    "logged_model_calls": 6,
+    "logged_tool_calls": 6,
+    "received_non_silent_audio_bursts": 5,
+    "api_error_count": 0,
+    "known_notice_count": 1,
+    "payload_fields_excluded": true,
+    "journal_closed": true
+  },
+  "verification": {
+    "sdk_release_unchanged": true,
+    "daemon_epoch_unchanged": true,
+    "mcu_boot_unchanged": true,
+    "configuration_files_unchanged": true,
+    "model_unchanged": true,
+    "normal_torque_policy_unchanged": true,
+    "desktop_default": "full",
+    "desktop_session_seconds": 300,
+    "active_tasks": 0,
+    "pending_approvals": 0,
+    "reviewed_project_files_verified": 15
+  },
+  "original_live_api_error_reproduced": false,
+  "remaining_cloud_http_spike_ms": 5761.327
+}

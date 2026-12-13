@@ -1,0 +1,72 @@
+{
+  "phase": "BINDING_NOT_READY",
+  "initial_boot_id": "510e4ab6-848e-426b-ab6d-e476aa05c24d",
+  "recovery_evidence": {
+    "state": "RECOVERY_REHEARSAL_PASSED",
+    "trial_id": "fb529266fba1a25a",
+    "selected_entry": "3e660e15577e4d88ad85a3673a183368-7.0.0-g122c2c22d838.conf",
+    "one_shot": null,
+    "persistent_default_override": null,
+    "control_marker": null,
+    "direct_efi_writes_available": false,
+    "stored_one_shot": null,
+    "protected_files_unchanged": true,
+    "display_activated": false
+  },
+  "initial_health": {
+    "daemon_epoch": "3b56dcf079de443da2139b7170604202",
+    "mcu_boot_id": 922139609,
+    "release_id": "0.2.0-9ed93a142a1d",
+    "device_ready": true,
+    "arduino_boot_default": "/var/lib/torque/device/uno-q/controller"
+  },
+  "helper_sha256": "ad0becf00a50929fc2bdef98498cef3b2599b074d1dea1b94dba148bc7cebf39",
+  "core_sha256": "74731a77a215535b17957b5542c5f3f5fe56981c718ea69d949ce87560f4d5a1",
+  "plan_sha256": "5a55c68175db92de6c2592670981348136088ac771090f5ce548db626a592e5e",
+  "store_before_sha256": "385599b74f4fd1f889bd00ae76fcca2278ff120384eb4cbce05eb35c23a9ba3d",
+  "store_after_sha256": "74876210fc5df7dc02d17e72f07cb622c80bf999c4d1f4ac38c8714776f86069",
+  "load_boot_id": "f6937972-c7b6-4214-9967-513165dc6a59",
+  "load_health": {
+    "daemon_epoch": "d4ec022eadaf4c47b0c286dfa219c9ec",
+    "mcu_boot_id": 1339661862,
+    "release_id": "0.2.0-9ed93a142a1d",
+    "device_ready": true,
+    "arduino_boot_default": "/var/lib/torque/device/uno-q/controller"
+  },
+  "last_state": {
+    "linux_boot_id": "f6937972-c7b6-4214-9967-513165dc6a59",
+    "kernel": "7.0.0-g122c2c22d838",
+    "selected_entry": "torque-dsi-panel-fb529266fba1a25a.conf",
+    "runtime_one_shot": null,
+    "stored_one_shot": null,
+    "trial_marker": "waveshare-2-8-image-v1",
+    "module_loaded": true,
+    "panel_clients": [
+      {
+        "name": "0-0045",
+        "driver": null,
+        "module": null
+      }
+    ],
+    "dsi_connectors": [],
+    "backlights": [],
+    "framebuffers": [],
+    "display_manager": "ActiveState=active\nSubState=running",
+    "physical_image_confirmed": false
+  },
+  "load_continuity": true,
+  "kernel_messages": [
+    "[    0.044538] /soc@0/cci@5c1b000/i2c-bus@0/panel@45: Fixed dependency cycle(s) with /soc@0/display-subsystem@5e00000/dsi@5e94000",
+    "[    0.044675] /soc@0/display-subsystem@5e00000/dsi@5e94000: Fixed dependency cycle(s) with /soc@0/cci@5c1b000/i2c-bus@0/panel@45",
+    "[    0.055863] /soc@0/cci@5c1b000/i2c-bus@0/panel@45: Fixed dependency cycle(s) with /soc@0/display-subsystem@5e00000/dsi@5e94000",
+    "[    0.056527] /soc@0/display-subsystem@5e00000/dsi@5e94000: Fixed dependency cycle(s) with /soc@0/cci@5c1b000/i2c-bus@0/panel@45",
+    "[    4.321892] /soc@0/display-subsystem@5e00000/dsi@5e94000: Fixed dependency cycle(s) with /soc@0/cci@5c1b000/i2c-bus@0/panel@45",
+    "[    4.333974] /soc@0/cci@5c1b000/i2c-bus@0/panel@45: Fixed dependency cycle(s) with /soc@0/display-subsystem@5e00000/dsi@5e94000",
+    "[    4.877978] /soc@0/cci@5c1b000/i2c-bus@0/panel@45: Fixed dependency cycle(s) with /soc@0/display-subsystem@5e00000/dsi@5e94000",
+    "[    4.891131] /soc@0/display-subsystem@5e00000/dsi@5e94000: Fixed dependency cycle(s) with /soc@0/cci@5c1b000/i2c-bus@0/panel@45",
+    "[    4.964429] msm_dsi 5e94000.dsi: supply refgen not found, using dummy regulator",
+    "[   60.956735] panel_waveshare_dsi: loading out-of-tree module taints kernel.",
+    "[   60.965603] ws_touchscreen 0-0045: I2C write failed: -6",
+    "[   60.970943] ws_touchscreen 0-0045: error -ENXIO: panel initialization failed"
+  ]
+}

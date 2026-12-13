@@ -1,0 +1,44 @@
+{
+  "prototype_model_calls": 0,
+  "voice_capture": false,
+  "window_queries": {
+    "min_ms": 64.11,
+    "median_ms": 65.82,
+    "max_ms": 77.77
+  },
+  "capture": {
+    "png": {
+      "min_ms": 137.27,
+      "median_ms": 193.99,
+      "max_ms": 198.8,
+      "image_bytes": [
+        45546,
+        45546,
+        45546
+      ]
+    },
+    "jpeg": {
+      "min_ms": 187.25,
+      "median_ms": 229.55,
+      "max_ms": 233.7,
+      "image_bytes": [
+        35819,
+        35819,
+        35819
+      ]
+    }
+  },
+  "backend_memory": {
+    "Rss_kib": 23780,
+    "Pss_kib": 22354
+  },
+  "backend_memory_after_capture": {
+    "Rss_kib": 51372,
+    "Pss_kib": 49946
+  },
+  "application_memory": {
+    "Rss_kib": 182160,
+    "Pss_kib": 148955
+  },
+  "application_idle_cpu_pct_one_core": 0.0
+}

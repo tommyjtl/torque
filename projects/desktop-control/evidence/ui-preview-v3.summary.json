@@ -1,0 +1,20 @@
+{
+  "date": "2026-11-08",
+  "checks": [
+    "Auto remains default",
+    "user row and speaker labels removed",
+    "dots-only idle preserved",
+    "reply card widened to 480 px",
+    "complete reply has wrapping instead of ellipsis",
+    "old narrow layout migrates without resetting approval choice",
+    "new explicit width choices remain adjustable",
+    "full replies fit both layouts at 320/375/900 px",
+    "Auto task flow still proceeds",
+    "simulated task completes with full reply",
+    "manual approval still blocks drawing",
+    "no script errors"
+  ],
+  "errors": [],
+  "model_calls": 0,
+  "board_actions": 0
+}

@@ -1,0 +1,8 @@
+{
+  "tool": "Built-in image_gen",
+  "selected_direction": "Molded rubber",
+  "source_generation_prompt": "Use case: stylized-concept. Create ONE standalone square Torque app-icon concept. Reference image is a screenshot: use ONLY the central twisted-ribbon object's geometry as a shape reference, discard all screenshot UI, borders, text and dark background. Preserve an open continuous twisting loop with three broad rounded folds and a clearly visible rounded-triangular central aperture. It must remain an open loop, not become stacked slabs, a closed box, or a keycap. Strong compact silhouette readable at 32px; centered object occupying about 72% of canvas, generous clean margins. Bright, legible, refined. No letters, labels, watermarks, surrounding UI, platform icon frame, pedestal or extra objects. Render as one chunky molded soft-touch rubber loop in medium periwinkle lavender. Rounded pillowy folds but preserve the large central open aperture; tangible lightly microtextured silicone surface. Cheerful restrained industrial design, broad diffuse highlights with clear shape contrast, warm pale ivory background and soft grounded shadow. No face, lettering, neon lighting, metallic shine or toy accessories.",
+  "background_extraction_prompt": "Remove only the cream background and external contact shadow, including cream through the central aperture. Preserve the purple rubber object, silhouette, material, texture, lighting, internal shading and composition. Output true transparent PNG with clean antialiased edges and transparent aperture; no redesign or new elements.",
+  "asset": "torque-icon.png",
+  "source": "torque-icon-source.png"
+}

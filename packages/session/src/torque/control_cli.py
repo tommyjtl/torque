@@ -4,6 +4,8 @@ from contextlib import contextmanager
 import json
 import shlex
 import sys
+from .terminal import read_input
+from . import terminal
 
 
 def add_commands(sub):
@@ -72,18 +74,19 @@ def run(connection, args):
         return 0 if result['passed'] else 1
     action = getattr(args, 'model_action', None)
     if action in (None, 'list'):
-        if action is None and not sys.stdin.isatty():
+        if action is None and terminal.frontend() is None and not sys.stdin.isatty():
             raise ValueError('Model picker requires a terminal; use torque model list or torque model use MODEL_ID')
         try:
             with timeout(connection, 35):
                 result = connection.request('model', action='list', refresh=getattr(args, 'refresh', False))
             if as_json:
                 print(json.dumps(result, indent=2))
-            else:
+            elif action is not None or terminal.frontend() is None:
                 print_models(result, numbered=action is None)
             if action == 'list':
                 return 0 if result['ok'] else 1
-            answer = input('Choose a number or exact ID (Enter cancels): ').strip()
+            answer = (terminal.choose_model(result) if terminal.frontend() is not None else
+                      read_input('Choose a number or exact ID (Enter cancels): ',kind='choice')).strip()
         except KeyboardInterrupt:
             connection.reconnect()
             print('\nModel listing/selection cancelled.')
@@ -105,6 +108,7 @@ def run(connection, args):
     if as_json:
         print(json.dumps(result, indent=2))
     elif action == 'use':
+        terminal.model_changed(result['model'])
         print('Selected ' + result['model'] + ' for subsequent turns (' + result['source'] + ').')
         if result.get('stale_discovery'):
             print('Discovery is stale; online availability has not been rechecked.')

@@ -1,0 +1,46 @@
+{
+  "selected_entry": "torque-display.conf",
+  "linux_boot_id": "34ca5bf2-e406-4732-a793-34eebb73e08a",
+  "units": {
+    "torque-display.service": {
+      "Result": "success",
+      "ActiveState": "active",
+      "SubState": "exited",
+      "UnitFileState": "enabled"
+    },
+    "torque-vnc.service": {
+      "Result": "success",
+      "ActiveState": "active",
+      "SubState": "running",
+      "UnitFileState": "enabled"
+    },
+    "torque.service": {
+      "Result": "success",
+      "ActiveState": "active",
+      "SubState": "running",
+      "UnitFileState": "enabled"
+    },
+    "lightdm.service": {
+      "Result": "success",
+      "ActiveState": "active",
+      "SubState": "running",
+      "UnitFileState": "enabled"
+    }
+  },
+  "torque_ready": true,
+  "torque_epoch": "22e026af38374ca08499532f81a379ef",
+  "mcu_boot_id": 361404503,
+  "release": "0.2.0-9ed93a142a1d",
+  "arduino_boot_default": "/var/lib/torque/device/uno-q/controller",
+  "file_hashes": {
+    "/etc/systemd/system/torque.service": "78c105ee13da53cc868841406fd1fa0cca816c28db8376a71162910ca97e6fc4",
+    "/home/arduino/.config/torque/settings.json": "ac7c8b5c4e27bd69872738f6b19cb2b2f4643999be8f3baf089051d69be8920d",
+    "/etc/systemd/system/torque-display.service": "7c53f25d8edd584e5bee1df5ea3f2869dd727c9a66bd3e7c1a734134f65730b8",
+    "/etc/systemd/system/torque-vnc.service": "d2a25aca5d578dc2cc34af71a3dff8e2d640b426ad3e26ddaa69936962f9ddf8",
+    "/boot/efi/loader/loader.conf": "90e4c8688e40f4141689f5ae9cb8c6944024daef9beec8b097a36af003f847bb"
+  },
+  "dsi_modes": [
+    "480x640"
+  ],
+  "listeners": "State  Recv-Q Send-Q Local Address:Port  Peer Address:Port\nLISTEN 0      4096       127.0.0.1:7500       0.0.0.0:*   \nLISTEN 0      128          0.0.0.0:22         0.0.0.0:*   \nLISTEN 0      32         127.0.0.1:5900       0.0.0.0:*   \nLISTEN 0      4096       127.0.0.1:5683       0.0.0.0:*   \nLISTEN 0      4096       127.0.0.1:45251      0.0.0.0:*   \nLISTEN 0      4096       127.0.0.1:8800       0.0.0.0:*   \nLISTEN 0      128             [::]:22            [::]:*   \nLISTEN 0      32             [::1]:5900          [::]:*   \n"
+}

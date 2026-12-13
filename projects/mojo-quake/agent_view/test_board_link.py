@@ -1,3 +1,4 @@
+import argparse
 import json
 from pathlib import Path
 from queue import Queue
@@ -16,12 +17,14 @@ from unoq_bridge import turn_duration
 from unoq_observatory import (
     BoardGuide,
     DecisionStats,
+    ObservatoryServer,
     board_address,
     camera_heading,
     camera_steer,
     choose,
     choose_player,
     guard_correction,
+    lan_interface,
     limit_blind_turns,
     move_choices,
     Pilot,
@@ -30,6 +33,17 @@ from unoq_observatory import (
 
 
 class BoardLinkTests(unittest.TestCase):
+    def test_observatory_lan_requires_a_private_address_and_subnet(self):
+        self.assertEqual(str(lan_interface("10.0.2.22/20").network), "10.0.0.0/20")
+        for value in ("10.0.2.22", "10.0.2.22/7", "0.0.0.0/0", "8.8.8.8/24", "127.0.0.1/8", "fd00::1/64"):
+            with self.subTest(value=value), self.assertRaises(argparse.ArgumentTypeError):
+                lan_interface(value)
+
+    def test_observatory_lan_listener_accepts_peers_in_its_subnet(self):
+        server = Mock(lan=lan_interface("192.168.1.10/24"))
+        self.assertTrue(ObservatoryServer.verify_request(server, None, ("192.168.1.20", 52000)))
+        self.assertFalse(ObservatoryServer.verify_request(server, None, ("192.168.2.20", 52000)))
+
     def test_guard_tracking_aligns_camera_without_authorizing_a_shot(self):
         fire = {"action": "fire", "opponent": "live_ahead"}
         self.assertEqual(guard_correction(fire, {"point": [15, 25]}), (14, -10))

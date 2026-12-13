@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "kernel": "7.0.0-g122c2c22d838",
+  "sources": {
+    "driver/Makefile": "b105c7d8c8d3518176f49bd9fca27393d3164f01cd7cdd46bbe444830987b806",
+    "driver/torque_goodix_trial.c": "f1115ff408771d89fb34f9609e2eb05cee73c2b1f60c98fb8f24f960da5d347a",
+    "driver/gt911_protocol.h": "78312d15b000201770cbca5d5b5a853236ab486e02df192fd6f75c7c762e5ddc",
+    "probe.py": "4f775dbb1c54bf325b4aa36d4f2669790bd18b14ec2fbd577bddd5b877ce6061",
+    "trial.py": "bd34d042eda8296d9a3b796a1fe6e4f547fab8ebecc43f4ee6e6fee765ffaad5",
+    "build_trial.py": "b0653a85e51b7df8cb2bd8372a29e5284aa9df0865b5bd3b09708b298a572689",
+    "visual.py": "e0f4eaed3b9a8a2d61c94777c4017e81e1be3ac5f106c0f9c98d20afe946f789",
+    "visual_bridge.py": "ccc5c8b307d826c84d186caa50369c4c815b63e06d95617cffde1b1f56d1ea30",
+    "desktop_input.py": "d8d8905550a0d45632cc15bdccbb53c6b428a29c9f8ddd098f042df74f881422",
+    "desktop_renderer.py": "c7b281084448ff55db805e1281e044ffe121b2cda2d22ba182dfc689e75cd23b",
+    "desktop_bridge.py": "26128fd3d3bebfda0f7a95b9cd5d3276d470c5aa86586acf66141dce0d1f0d60"
+  },
+  "resources": {
+    "tools/usr/bin/xinput": "4b5a38570075530c3b79f3b55c766af70761c22fc7b3e5da31802a6de8899be7"
+  },
+  "module": "build/torque_goodix_trial.ko",
+  "module_sha256": "0ea1c78201a352d989a675cf3dab2a87176cd78f4a7fad608c9d5f1e40829799",
+  "module_bytes": 79904,
+  "vermagic": "7.0.0-g122c2c22d838 SMP preempt mod_unload aarch64",
+  "aliases": [
+    "i2c:torque_gt911_trial"
+  ],
+  "dependencies": "",
+  "command": [
+    "/home/arduino/torque/projects/waveshare-2-8-dsi/.tools/usr/bin/make",
+    "-C",
+    "/home/arduino/torque/projects/waveshare-2-8-dsi/.tools/usr/src/linux-headers-7.0.0-g122c2c22d838",
+    "M=/home/arduino/torque/projects/waveshare-touch-2026-11-06/build",
+    "ARCH=arm64",
+    "CROSS_COMPILE=/home/arduino/torque/projects/waveshare-2-8-dsi/.tools/usr/bin/aarch64-linux-gnu-",
+    "CC=/home/arduino/torque/projects/waveshare-2-8-dsi/.tools/usr/bin/aarch64-linux-gnu-gcc",
+    "HOSTCC=/home/arduino/torque/projects/waveshare-2-8-dsi/.tools/usr/bin/aarch64-linux-gnu-gcc",
+    "-j1",
+    "modules"
+  ],
+  "loaded": false,
+  "installed": false
+}

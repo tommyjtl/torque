@@ -47,7 +47,8 @@ static int down[SDL_NUM_SCANCODES + 4], held_pads[16], fx_order[16], fx_serial;
 static unsigned notice_until, last_turn, record_since;
 static int notice_bars = -1;
 static int last_direction, encoder_angle[2];
-static char notice[56], audio_error[40];
+static char notice[56];
+static const char offline[] = "LINE OUT OFFLINE";
 static const char *const sounds[] = {"Glass keys", "Sub bass", "Bell tone",  "Wire pluck",
                                      "Soft tine",  "Reed",     "Overtone",   "Pulse",
                                      "Break kit",  "Dust kit", "Metal kit",  "Click kit",
@@ -58,6 +59,14 @@ static const char *const effects[] = {
 static const char *const drums[] = {"KICK", "SNARE", "HAT", "CLAP", "TOM", "RIM", "BELL", "RIDE"};
 static const int initial[16] = {0, -1, 2, -1, 1, -1, 2, 2, 0, -1, 2, 0, 1, -1, 2, 3};
 static int clamp(int n, int lo, int hi) { return n < lo ? lo : n > hi ? hi : n; }
+static void lock_output(void) {
+    if (output)
+        SDL_LockAudioDevice(output);
+}
+static void unlock_output(void) {
+    if (output)
+        SDL_UnlockAudioDevice(output);
+}
 static void say(const char *text) {
     snprintf(notice, sizeof notice, "%s", text);
     notice_until = SDL_GetTicks() + 1200;
@@ -106,7 +115,7 @@ static void reset(void) {
     encoder_angle[0] = encoder_angle[1] = 0;
     mode = -1;
     cancel_take = 1;
-    say("READY");
+    say(output ? "READY" : offline);
 }
 static int free_frames(int slot) {
     int n = RATE * 40;
@@ -159,7 +168,7 @@ static void choose_pad(int pad) {
         s[SLOT] = pad;
         s[NOTE] = 0;
         mode = -1;
-        if (!s[RUN])
+        if (output && !s[RUN])
             note(0);
         notice_until = 0;
         return;
@@ -167,11 +176,15 @@ static void choose_pad(int pad) {
     if (writing) {
         int *step = &steps[(s[PAT] * 16 + s[SLOT]) * 16 + pad];
         *step = (*step >= 0) ? -1 : s[NOTE];
-        if (*step >= 0 && !s[RUN])
+        if (output && *step >= 0 && !s[RUN])
             note(*step);
         return;
     }
     s[NOTE] = pad;
+    if (!output) {
+        say(offline);
+        return;
+    }
     note(pad);
     char text[32];
     if (lengths[s[SLOT]])
@@ -239,7 +252,10 @@ static void press(int control, int handle) {
     notice_until = 0;
     switch (control) {
     case PLAY:
-        transport();
+        if (output)
+            transport();
+        else
+            say(offline);
         break;
     case WRITE:
         mode = -1;
@@ -291,7 +307,8 @@ static const char *device_name(int capture) {
 static SDL_AudioDeviceID open_audio(int capture) {
     const char *name = device_name(capture);
     if (!name) {
-        fprintf(stderr, "Missing %s device\n", capture ? "headset microphone" : "Line Out");
+        if (capture)
+            fprintf(stderr, "Missing headset microphone\n");
         return 0;
     }
     SDL_AudioSpec spec = {0}, got = {0};
@@ -308,6 +325,17 @@ static SDL_AudioDeviceID open_audio(int capture) {
         fprintf(stderr, "Audio open failed: %s\n", SDL_GetError());
     return dev;
 }
+
+static int start_output(void) {
+    if (!SDL_WasInit(SDL_INIT_AUDIO) && SDL_InitSubSystem(SDL_INIT_AUDIO))
+        return 0;
+    output = open_audio(0);
+    if (!output)
+        return 0;
+    SDL_PauseAudioDevice(output, 0);
+    return 1;
+}
+
 // Capture is queued by SDL off the render thread. Swap the take only after success.
 static void capture_pump(void) {
     if (destination < 0)
@@ -336,7 +364,7 @@ static void capture_pump(void) {
         input = 0;
     }
     if (!cancel_take && recorded >= RATE / 20) {
-        SDL_LockAudioDevice(output);
+        lock_output();
         for (int v = 0; v < VOICES; v++)
             if (info[6 * v] == destination + 1)
                 info[6 * v] = 0;
@@ -344,7 +372,7 @@ static void capture_pump(void) {
         lengths[destination] = recorded;
         s[SLOT] = destination;
         s[NOTE] = 0;
-        SDL_UnlockAudioDevice(output);
+        unlock_output();
         say("SAMPLE SAVED");
     } else if (!cancel_take)
         say("MIC NO DATA");
@@ -462,15 +490,15 @@ static void draw(void) {
     }
     live_lamps = 0;
     int v[13];
-    SDL_LockAudioDevice(output);
+    lock_output();
     memcpy(v, s, sizeof v);
-    SDL_UnlockAudioDevice(output);
+    unlock_output();
     const int slot = v[SLOT], bank = v[PAT];
     int used = 0;
     for (int i = 0; i < 16; i++)
         used += lengths[i] > 0;
     char name[42], label[42], value[24];
-    const char *status = "READY";
+    const char *status = output ? "READY" : offline;
     SDL_RenderClear(renderer);
     SDL_RenderCopy(renderer, face, NULL, NULL);
     int frame = (pose + (v[RUN] ? ((v[HEAD] < 0 ? 0 : v[HEAD]) / (v[BPM] > 120 ? 4 : 2)) : 0)) % 8;
@@ -501,8 +529,6 @@ static void draw(void) {
         status = v[FX] >= 0 ? effects[v[FX]] : v[RUN] ? "FX: HOLD PAD" : "FX: PRESS PLAY";
     if (SDL_TICKS_PASSED(notice_until, SDL_GetTicks()) && notice_until)
         status = notice;
-    if (audio_error[0])
-        status = audio_error;
     if (destination >= 0) {
         int remain =
             input ? clamp(limit - (int)((SDL_GetTicks() - record_since) * 48), 0, limit) : limit;
@@ -563,6 +589,7 @@ static void draw(void) {
     } else
         SDL_RenderPresent(renderer);
 }
+
 static const SDL_Scancode laptop[16] = {SDL_SCANCODE_1, SDL_SCANCODE_2, SDL_SCANCODE_3, SDL_SCANCODE_4,
                                         SDL_SCANCODE_Q, SDL_SCANCODE_W, SDL_SCANCODE_E, SDL_SCANCODE_R,
                                         SDL_SCANCODE_A, SDL_SCANCODE_S, SDL_SCANCODE_D, SDL_SCANCODE_F,
@@ -722,7 +749,26 @@ static float energy(const float *p, int n) {
         sum += fabsf(p[i]);
     return sum;
 }
+static void dispatch_event(SDL_Event *e) {
+    if (e->type == SDL_AUDIODEVICEREMOVED && !e->adevice.iscapture && output &&
+        e->adevice.which == output) {
+        SDL_CloseAudioDevice(output);
+        output = 0;
+        silence();
+        say(offline);
+        return;
+    }
+    lock_output();
+    event(e);
+    unlock_output();
+}
+
 static int selftest(void) {
+    reset();
+    press(PLAY, SDL_SCANCODE_KP_PLUS);
+    if (s[RUN] || strcmp(notice, offline) != 0)
+        return 15;
+    release(SDL_SCANCODE_KP_PLUS);
     reset();
     for (dial = 0; dial < 2; dial++) {
         for (int i = 0; i < 49; i++)
@@ -866,20 +912,20 @@ int main(int argc, char **argv) {
     SDL_SetHint(SDL_HINT_MOUSE_TOUCH_EVENTS, "0");
     SDL_SetHint(SDL_HINT_RENDER_SCALE_QUALITY, "1");
     SDL_SetHint(SDL_HINT_VIDEO_X11_FORCE_EGL, "1");
-    if (SDL_Init(SDL_INIT_AUDIO | SDL_INIT_TIMER | (io ? 0 : SDL_INIT_VIDEO))) {
+    if (SDL_Init(SDL_INIT_TIMER | (io ? 0 : SDL_INIT_VIDEO))) {
         fprintf(stderr, "%s\n", SDL_GetError());
         return 2;
     }
     reset();
-    output = open_audio(0);
-    if (!output) {
-        if (!io)
-            SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_ERROR, "B.A.P.", "Carrier Line Out is unavailable.",
-                                     NULL);
-        SDL_Quit();
-        return 3;
+    if (start_output()) {
+        say("READY");
+    } else {
+        fprintf(stderr, "Carrier Line Out is unavailable\n");
+        if (io) {
+            SDL_Quit();
+            return 3;
+        }
     }
-    SDL_PauseAudioDevice(output, 0);
     if (io) {
         input = open_audio(1);
         if (!input) {
@@ -920,20 +966,21 @@ int main(int argc, char **argv) {
     }
     fprintf(stderr, "B.A.P. ready\n");
     unsigned next_draw = 0;
+    unsigned next_output_check = SDL_GetTicks() + 2000;
     while (!quit) {
         SDL_Event e;
         if (SDL_WaitEventTimeout(&e, 4)) {
-            SDL_LockAudioDevice(output);
-            event(&e);
-            SDL_UnlockAudioDevice(output);
-            while (SDL_PollEvent(&e)) {
-                SDL_LockAudioDevice(output);
-                event(&e);
-                SDL_UnlockAudioDevice(output);
-            }
+            dispatch_event(&e);
+            while (SDL_PollEvent(&e))
+                dispatch_event(&e);
         }
         capture_pump();
         unsigned now = SDL_GetTicks();
+        if (!output && !quit && SDL_TICKS_PASSED(now, next_output_check)) {
+            next_output_check = now + 2000;
+            if (start_output())
+                say("LINE OUT READY");
+        }
         if (SDL_TICKS_PASSED(now, next_draw)) {
             draw();
             next_draw = now + 32;
@@ -941,7 +988,8 @@ int main(int argc, char **argv) {
     }
     if (input)
         SDL_CloseAudioDevice(input);
-    SDL_CloseAudioDevice(output);
+    if (output)
+        SDL_CloseAudioDevice(output);
     SDL_ShowCursor(SDL_ENABLE);
     inspect_shutdown();
     SDL_DestroyRenderer(renderer);

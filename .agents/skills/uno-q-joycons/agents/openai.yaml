@@ -1,0 +1,4 @@
+interface:
+  display_name: "UNO Q Joy-Con controls"
+  short_description: "Map and verify Joy-Cons in UNO Q Mojo games"
+  default_prompt: "Use $uno-q-joycons to add local Joy-Con controls to this UNO Q Mojo game."

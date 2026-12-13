@@ -1,0 +1,53 @@
+{
+  "local_tests": 732,
+  "local_optional_skips": 16,
+  "board_native_tests": 102,
+  "board_runtime_tests": 26,
+  "board_skips": 0,
+  "sdk_update_id": "8c01bd9cb25b4d998ed0a35fde438b80",
+  "sdk_changed_files": [
+    "packages/session/src/torque/desktop_contract.py",
+    "packages/session/src/torque/desktop_authority.py"
+  ],
+  "desktop_default": "full",
+  "terminal_trial": {
+    "passed": true,
+    "cloud_model": "MiniMaxAI/MiniMax-M3.1-Flash",
+    "model_calls": 9,
+    "tools": [
+      "windows_list",
+      "window_observe",
+      "terminal_command",
+      "window_observe",
+      "terminal_command",
+      "window_observe",
+      "window_observe",
+      "terminal_command"
+    ],
+    "terminal_cwd_changed_to_home": true,
+    "last_stop": null,
+    "validation_corrections": 0,
+    "synthetic_request": true,
+    "openai_calls": 0,
+    "microphone_opened": false,
+    "fixture_window_only": true,
+    "elapsed_seconds": 26.528,
+    "desktop_tasks_after": 0,
+    "pending_approvals_after": 0
+  },
+  "verification": {
+    "release_id": "0.2.0-d636f5ec077b",
+    "update_committed": true,
+    "new_daemon_epoch": true,
+    "mcu_boot_unchanged": true,
+    "boot_default_preserved": true,
+    "service_configuration_preserved": true,
+    "configuration_files_unchanged": true,
+    "unit_security_and_boot_enablement_unchanged": true,
+    "model_unchanged": true,
+    "normal_torque_policy_unchanged": true,
+    "project_hashes_match": true,
+    "desktop_tasks_after": 0,
+    "pending_approvals_after": 0
+  }
+}

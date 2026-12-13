@@ -1,9 +1,14 @@
 ---
 name: uno-q-input
-description: Use Keychron controls or explicitly requested microphone input in UNO Q projects through Torque's shared Python input and audio APIs.
+description: Choose local UNO Q input for games and menus, including Keychron keypad controls, Joy-Con discovery and explicitly requested microphone input.
 ---
 
 # Project input on UNO Q
+
+For original Switch Joy-Cons, read the `uno-q-joycons` workspace skill when
+available. The `input_capabilities` tool reports Keychron keypad availability
+only. Check gamepads separately with **Joy-Con Test** or SDL2 joystick discovery.
+The validation board exposes each half separately through Linux `hid-generic`.
 
 For microphone/sound-reactive requests, check the read-only `audio_capabilities`
 tool and read [audio-api.md](references/audio-api.md). Capture runs on Linux;
@@ -23,7 +28,12 @@ Keep the game loop local: keypresses do not invoke the model. MCU output still
 uses `from torque import Board, Frame`; no firmware update is needed.
 
 Choose bindings suited to the project and show a short legend when starting it.
-For example, 4/6 move, 8 rotates, 2 drops, Enter confirms and Escape exits.
+For games, reserve **0 (`KP0`) for exit**, show it in the control legend and
+release resources on its press edge. Support ordinary `0` when available and
+retain Escape as an additional exit. Do not assign 0 another gameplay action
+unless the user explicitly overrides this convention. This is local project
+input, not a global keyboard remap or a command to cancel a Torque session.
+For example, 4/6 move, 8 rotates, 2 drops, Enter confirms and 0 exits.
 Knob down/up can adjust a value; knob press can pause. These are application
 bindings, not a keypad remap or universal game layout. Physical Fn/macro labels
 are not established by the available evidence.

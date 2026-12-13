@@ -11,8 +11,9 @@ from pathlib import Path
 import sys
 import subprocess
 import tempfile
+import time
 import unittest
-from unittest.mock import AsyncMock, patch
+from unittest.mock import AsyncMock, Mock, patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / 'packages/device/src'), str(ROOT / 'packages/session/src')]
@@ -58,11 +59,14 @@ class RuntimeTests(unittest.IsolatedAsyncioTestCase):
         self.daemon.worker = type('Worker', (), {'returncode': None})()
 
     async def test_denial_is_effective_and_approval_is_bound_to_session(self):
+        self.daemon.begin_activity(time.monotonic())
         event = {'request_id': 'call-a', 'session_id': 'session-a', 'tool': 'shell',
                  'arguments': {'command': 'touch should-not-exist'}}
         self.daemon.execute = AsyncMock()
         task = asyncio.create_task(self.daemon.tool(event))
         await asyncio.sleep(0)
+        self.assertEqual(self.daemon.activities.rows['tool:call-a'].kind,'approval')
+        self.assertEqual(self.daemon.activities.rows['tool:call-a'].status,'active')
         with self.assertRaisesRegex(ValueError, 'does not match'):
             await self.daemon.request('client', {'v': 1, 'op': 'approve', 'request_id': 'call-a',
                                                'session_id': 'wrong-session', 'allow': True})
@@ -70,12 +74,14 @@ class RuntimeTests(unittest.IsolatedAsyncioTestCase):
                                            'session_id': 'session-a', 'allow': False})
         await task
         self.daemon.execute.assert_not_awaited()
+        self.assertEqual(self.daemon.activities.rows['tool:call-a'].status,'failure')
         self.assertEqual(self.daemon.engine_send.call_args.args[0]['result']['outcome'], 'denied')
         with self.assertRaises(ValueError):
             await self.daemon.request('client', {'v': 1, 'op': 'approve', 'request_id': 'call-a',
                                                'session_id': 'session-a', 'allow': True})
 
     async def test_approval_executes_once_and_disconnect_does_not_answer_it(self):
+        self.daemon.begin_activity(time.monotonic())
         self.daemon.execute = AsyncMock(return_value='done')
         event = {'request_id': 'call-b', 'session_id': 'session-b', 'tool': 'write_file',
                  'arguments': {'path': 'projects/demo.py', 'content': 'print(1)'}}
@@ -87,6 +93,63 @@ class RuntimeTests(unittest.IsolatedAsyncioTestCase):
                                                'session_id': 'session-b', 'allow': True})
         await task
         self.daemon.execute.assert_awaited_once()
+        self.assertEqual(self.daemon.activities.rows['tool:call-b'].status,'success')
+
+    async def test_read_activity_reports_size_without_file_contents(self):
+        self.daemon.begin_activity(time.monotonic())
+        (self.workspace/'projects/read.txt').write_text('fixture-private-content')
+        await self.daemon.tool({'request_id':'read-once','session_id':'session','tool':'read_file',
+            'arguments':{'path':'projects/read.txt'}})
+        row=self.daemon.activities.rows['tool:read-once']
+        self.assertEqual(row.status,'success');self.assertIn('bytes returned',row.detail)
+        self.assertNotIn('fixture-private-content',str(self.daemon.snapshot()['activity']))
+
+    async def test_nonzero_process_result_is_failed_activity_without_stdout(self):
+        self.daemon.begin_activity(time.monotonic());self.daemon.turn_permissions='full'
+        self.daemon.execute=AsyncMock(return_value={'exit_code':7,'output':'fixture-private-output'})
+        await self.daemon.tool({'request_id':'exit-seven','session_id':'session','tool':'shell',
+            'arguments':{'command':'fixture-do-not-run'}})
+        row=self.daemon.activities.rows['tool:exit-seven']
+        self.assertEqual(row.status,'failure');self.assertEqual(row.detail,'exit 7')
+        self.assertNotIn('fixture-private-output',str(self.daemon.snapshot()['activity']))
+
+    async def test_late_old_worker_result_cannot_complete_new_call_or_remove_approval(self):
+        self.daemon.begin_activity(time.monotonic())
+        entered,release=asyncio.Event(),asyncio.Event()
+        async def execute(*args):entered.set();await release.wait();return 'old result'
+        self.daemon.execute=AsyncMock(side_effect=execute)
+        task=asyncio.create_task(self.daemon.tool({'request_id':'reused-id','session_id':'old','tool':'read_file',
+            'arguments':{'path':'projects/a.py'}}))
+        await entered.wait()
+        self.daemon.worker=type('Worker',(),{'returncode':None})()
+        self.daemon.begin_activity(time.monotonic())
+        self.daemon.activities.update({'id':'tool:reused-id','phase':'start','kind':'tool','label':'new call'})
+        pending={'future':self.daemon.loop.create_future(),'public':{'session_id':'new'}}
+        self.daemon.pending['reused-id']=pending
+        release.set();await task
+        self.assertEqual(self.daemon.activities.rows['tool:reused-id'].status,'active')
+        self.assertIs(self.daemon.pending['reused-id'],pending)
+        self.daemon.engine_send.assert_not_awaited()
+
+    async def test_output_limit_preserved_if_child_exits_before_signal_readback(self):
+        process=Mock();process.pid=12345;process.returncode=None
+        process.stdout.read=AsyncMock(return_value=b'x'*70000)
+        async def exited():process.returncode=0;return 0
+        process.wait=AsyncMock(side_effect=exited)
+        with patch('torque.daemon.asyncio.create_subprocess_exec',new=AsyncMock(return_value=process)), \
+             patch('torque.daemon.os.killpg',side_effect=PermissionError('fixture denied')):
+            with self.assertRaisesRegex(ValueError,'64 KiB'):
+                await self.daemon.execute('shell',{'command':'fixture-not-executed'})
+        self.assertEqual(process.returncode,0)
+
+    async def test_denied_signal_is_not_ignored_when_exit_is_unconfirmed(self):
+        process=Mock();process.pid=12345;process.returncode=None
+        process.stdout.read=AsyncMock(return_value=b'x'*70000)
+        process.wait=AsyncMock(side_effect=asyncio.TimeoutError)
+        with patch('torque.daemon.asyncio.create_subprocess_exec',new=AsyncMock(return_value=process)), \
+             patch('torque.daemon.os.killpg',side_effect=PermissionError('fixture denied')):
+            with self.assertRaises(PermissionError):
+                await self.daemon.execute('shell',{'command':'fixture-not-executed'})
 
     async def test_file_tools_reject_symlink_escape_and_extra_arguments(self):
         (self.workspace / 'projects/escape').symlink_to(self.root, target_is_directory=True)

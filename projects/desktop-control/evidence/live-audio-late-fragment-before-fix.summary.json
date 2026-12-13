@@ -1,0 +1,18 @@
+{
+  "passed": false,
+  "historical_before_fix": true,
+  "summary_reconstructed_from_observed_trial_output": true,
+  "elapsed_seconds": 118.103,
+  "real_gpt_live_session": true,
+  "real_gpt_live_delegations": 1,
+  "modular_model_calls": 1,
+  "tools": [],
+  "failure_stage": "waiting_for_followup",
+  "cause": "Late transcript fragment of the same utterance was treated as a new ask",
+  "final_usage_confirmed": true,
+  "audio_helper_restored_and_closed": true,
+  "running_after_cleanup": false,
+  "desktop_leases_after": 0,
+  "pending_approvals_after": 0,
+  "room_audio_bytes_sent": 0
+}

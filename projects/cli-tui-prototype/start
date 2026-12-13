@@ -1,0 +1,9 @@
+#!/bin/bash
+set -eu
+preview_root=$(dirname "$0")
+preview_python="$HOME/.cache/torque/tui-prototype/venv/bin/python"
+if [ ! -x "$preview_python" ]; then
+  printf 'Preview environment is missing; see projects/cli-tui-prototype/README.md\n' >&2
+  exit 1
+fi
+exec "$preview_python" "$preview_root/preview.py" --live --workspace-tools --session activity --color always --attach "$@"

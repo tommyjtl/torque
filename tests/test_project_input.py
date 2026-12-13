@@ -35,6 +35,15 @@ def bitmap(codes):
 
 
 class DecoderTests(unittest.TestCase):
+    def test_remapped_knob_emits_brackets_and_filters_letter_o(self):
+        decoder = inputs._Decoder()
+        raw = event(1, 26, 1) + event(1, 26, 0) + event(1, 24, 1) + event(1, 27, 1)
+        self.assertEqual(decoder.feed(raw, lambda: ()), [
+            inputs.KeyEvent('LEFTBRACKET', 'press', 26),
+            inputs.KeyEvent('LEFTBRACKET', 'release', 26),
+            inputs.KeyEvent('RIGHTBRACKET', 'press', 27),
+        ])
+
     def test_number_row_is_named_and_distinct_from_numpad_digits(self):
         decoder=inputs._Decoder()
         events=decoder.feed(event(1,2,1)+event(1,79,1),lambda:())

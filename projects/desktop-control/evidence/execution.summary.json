@@ -1,0 +1,63 @@
+{
+  "baseline": "operator-guided native Inkscape drawing through XTEST",
+  "computer_use_backend": "v0.7.47",
+  "inkscape_debian_version": "1.4-6",
+  "display": "Xfce/X11 640x480",
+  "stroke": {
+    "elapsed_ms": 1801.7,
+    "motion_events": 109,
+    "requested_ms": 1800.0,
+    "held_input_after": false,
+    "x11_button_state_after": 0,
+    "total_call_ms": 1990.79,
+    "inkscape_cpu_pct_one_core": 47.7,
+    "prototype_model_calls": 0,
+    "points": [
+      [
+        340,
+        340
+      ],
+      [
+        340,
+        250
+      ],
+      [
+        450,
+        180
+      ],
+      [
+        560,
+        250
+      ],
+      [
+        560,
+        340
+      ],
+      [
+        340,
+        340
+      ]
+    ]
+  },
+  "saved_svg_paths": 1,
+  "prototype_model_api_calls": 0,
+  "voice_capture": false,
+  "macpaint_drawing": "deferred at user request; Little Macintosh left closed",
+  "accessibility_tree": "unavailable with existing disabled setting; no setup mutation performed",
+  "scoped_input_checks": [
+    "window focus",
+    "window geometry",
+    "screen bounds",
+    "user-held input",
+    "release on cancellation or failure"
+  ],
+  "limitations": [
+    "normal Torque integration and --desktop flag not implemented",
+    "operator chose coordinates from screenshots",
+    "concurrent human-input detection is incomplete",
+    "Inkscape default minimum window width exceeds physical display"
+  ],
+  "active_bundle_preparation_guard_verified": true,
+  "preparation_guard_test": "simulated live owner identity; no GUI launch",
+  "application_left_open": false
+}

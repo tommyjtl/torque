@@ -1,0 +1,9 @@
+{
+  "state": "READY_FOR_FILE_STORE_REHEARSAL",
+  "before_bytes": 304,
+  "after_bytes": 456,
+  "before_sha256": "385599b74f4fd1f889bd00ae76fcca2278ff120384eb4cbce05eb35c23a9ba3d",
+  "after_sha256": "80417b1d60addc02455664aeec731ec60ba013b7795eb2f571db7e8cd99aaeed",
+  "existing_records_preserved": true,
+  "live_store_written": false
+}

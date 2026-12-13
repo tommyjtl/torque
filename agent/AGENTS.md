@@ -13,6 +13,13 @@ interpreter supplied in the session instructions; no activation is needed.
 For games, menus and interactive projects, check `input_capabilities` and read
 the `uno-q-input` skill even when the user did not name the keypad. Use the
 shared `torque.input` API; preserve explicit autoplay and report chosen controls.
+For generated games, reserve 0 (`KP0`) for exit and show `0 exit` in the legend;
+keep Escape as an additional exit. This is project-local, not a global binding.
+
+For games on the Linux screen, read `uno-q-screen-games`: default to pygame-ce
+for 2D and use its Raylib guidance for simple 3D. Check desktop access and a
+reviewed project environment; screen-only games do not need MCU firmware or a
+Board connection. Preserve normal tool permissions and execution authorization.
 
 For requested microphone or sound-reactive programs, check `audio_capabilities`
 and read the `uno-q-input` skill's audio reference. Use `torque.audio.Microphone`
@@ -50,6 +57,7 @@ operator uses `torque update prepare/apply/status/recover` as the normal account
 Keep user projects, credentials and instructions outside release artifacts.
 
 Report the result briefly. Normal idle uses Heart Pulse and working uses Half
-Helix. Explicit Ctrl-C/reset leaves a stopped, steady standby dot. User frames
-and program ownership take priority. Do not say the matrix is off when another
-pattern is actually displayed.
+Helix. Successful Ctrl-C/normal reset resumes Heart Pulse after verified cleanup;
+`reset --blank` stays blank and a failed reset blocks automatic repainting. User
+frames and program ownership take priority. Do not say the matrix is off when
+another pattern is actually displayed.

@@ -1,0 +1,12 @@
+{
+  "project": "agent-sh/computer-use-linux",
+  "version": "v0.7.47",
+  "architecture": "aarch64-unknown-linux-gnu",
+  "source": "https://github.com/agent-sh/computer-use-linux/releases/download/v0.7.47/computer-use-linux-aarch64-unknown-linux-gnu",
+  "bytes": 9841352,
+  "sha256": "2a2d51a5e004cbe7d38bab81904545935d8c8bae80eca2942d7decd7caf7deeb",
+  "license": "MIT",
+  "license_sha256": "865367984df228c2bbf9df7e790b26c3b083376b705375db36a8a032daa03a25",
+  "license_source": "https://raw.githubusercontent.com/agent-sh/computer-use-linux/v0.7.47/LICENSE",
+  "license_bytes": 1067
+}

@@ -537,12 +537,14 @@ class Updater:
                 raise RuntimeError('Update record escapes the managed release directory')
         return record
 
-    def prepare(self, source, *, scope='application'):
+    def prepare(self, source, *, scope='application', frontend_bundle=None):
         self.configured()
         if scope not in ('application','examples'):raise ValueError('Unknown update scope')
+        if frontend_bundle is not None and scope!='application':
+            raise ValueError('Frontend bundles require application scope')
         source = Path(source).resolve()
         names = APPLICATION if scope=='application' else ('examples',)
-        with self.store.lock():
+        with self.store.lock(),ExitStack() as inputs:
             if self.store.pending():
                 raise RuntimeError('Recover the pending update before preparing another release')
             previous = self.current.resolve()
@@ -554,10 +556,15 @@ class Updater:
             if scope=='application':
                 with (source/'pyproject.toml').open('rb') as stream:
                     project = tomllib.load(stream)
-            if (project['project'].get('dependencies')!=before_project['project'].get('dependencies') or
-                    project.get('build-system')!=before_project.get('build-system')):
+            if (project.get('build-system')!=before_project.get('build-system') or
+                    (frontend_bundle is None and project['project'].get('dependencies')!=before_project['project'].get('dependencies'))):
                 raise RuntimeError('Dependency changes require a separate reviewed bundle')
-            deps = dependencies(previous)
+            seed=previous
+            if frontend_bundle is not None:
+                from .frontend_bundle import seed as frontend_seed
+                seed=inputs.enter_context(frontend_seed(previous,frontend_bundle,
+                    before_project['project'].get('dependencies',[]),project['project'].get('dependencies',[])))
+            deps = dependencies(seed)
             # Hash the resulting application, so a repeated examples-only update
             # is also a no-op when another source scope built the current release.
             combined = input_files(previous,APPLICATION)
@@ -582,10 +589,10 @@ class Updater:
                 if value.get('input_id')!=identity:
                     raise RuntimeError('Release identity collision')
             else:
-                size = sum(p.stat().st_size for p in previous.rglob('*') if p.is_file() and not p.is_symlink())
+                size = sum(p.stat().st_size for p in seed.rglob('*') if p.is_file() and not p.is_symlink())
                 if shutil.disk_usage(self.base).free < size+64*1024*1024:
                     raise RuntimeError('Insufficient disk space while keeping the active rollback release')
-                shutil.copytree(previous,target,symlinks=True,ignore=shutil.ignore_patterns('__pycache__','.cache'))
+                shutil.copytree(seed,target,symlinks=True,ignore=shutil.ignore_patterns('__pycache__','.cache'))
                 (target/'.incomplete').write_text(identity)
                 copy_inputs(source,target,names)
                 if input_files(source,names)!=frozen:
@@ -602,6 +609,7 @@ class Updater:
                 (target/'.incomplete').unlink()
             record = {'id':uuid.uuid4().hex,'phase':'prepared','base':str(previous),'target':str(target),
                       'input_id':identity,'scope':scope,'created':time.time()}
+            if frontend_bundle is not None:record['frontend_bundle']='prompt-toolkit-3.0.53-wcwidth-0.2.13'
             self.store.save(record)
             return record
 
@@ -801,6 +809,7 @@ def add_commands(sub):
     prepare = commands.add_parser('prepare')
     prepare.add_argument('--source',type=Path,required=True)
     prepare.add_argument('--scope',choices=('application','examples'),default='application')
+    prepare.add_argument('--frontend-bundle',type=Path,help='Explicit reviewed prompt_toolkit/wcwidth wheel directory')
     for name in ('apply','status','recover'):
         commands.add_parser(name).add_argument('update_id')
     commands.add_parser('gc')
@@ -809,7 +818,7 @@ def add_commands(sub):
 def dispatch(args):
     updater = Updater()
     if args.update_action=='prepare':
-        result = updater.prepare(args.source,scope=args.scope)
+        result = updater.prepare(args.source,scope=args.scope,frontend_bundle=getattr(args,'frontend_bundle',None))
     elif args.update_action=='status':
         result = updater.store.get(args.update_id)
     elif args.update_action=='gc':

@@ -1,0 +1,9 @@
+make: Entering directory '/home/arduino/torque/projects/waveshare-2-8-dsi/.tools/usr/src/linux-headers-7.0.0-g122c2c22d838'
+make[1]: Entering directory '/home/arduino/torque/projects/waveshare-2-8-dsi/build'
+  CC [M]  panel-waveshare-dsi.o
+  MODPOST Module.symvers
+  CC [M]  panel-waveshare-dsi.mod.o
+  CC [M]  .module-common.o
+  LD [M]  panel-waveshare-dsi.ko
+make[1]: Leaving directory '/home/arduino/torque/projects/waveshare-2-8-dsi/build'
+make: Leaving directory '/home/arduino/torque/projects/waveshare-2-8-dsi/.tools/usr/src/linux-headers-7.0.0-g122c2c22d838'

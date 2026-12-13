@@ -1,0 +1,152 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Desktop conversation context v1",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "request_token": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "latest_ask": {
+      "anyOf": [
+        {
+          "type": "object",
+          "required": [
+            "id",
+            "role",
+            "text",
+            "start_ms",
+            "end_ms",
+            "revision",
+            "truncated",
+            "provisional"
+          ],
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{32}$"
+            },
+            "role": {
+              "enum": [
+                "user",
+                "assistant"
+              ]
+            },
+            "text": {
+              "type": "string",
+              "maxLength": 8192
+            },
+            "start_ms": {
+              "type": "number"
+            },
+            "end_ms": {
+              "type": "number"
+            },
+            "revision": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "truncated": {
+              "type": "boolean"
+            },
+            "provisional": {
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "recent_history": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "role",
+          "text",
+          "start_ms",
+          "end_ms",
+          "revision",
+          "truncated",
+          "provisional"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$"
+          },
+          "role": {
+            "enum": [
+              "user",
+              "assistant"
+            ]
+          },
+          "text": {
+            "type": "string",
+            "maxLength": 8192
+          },
+          "start_ms": {
+            "type": "number"
+          },
+          "end_ms": {
+            "type": "number"
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "truncated": {
+            "type": "boolean"
+          },
+          "provisional": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "maxItems": 6
+    },
+    "history_omitted": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "current_task": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "verified_facts": {
+      "type": "array",
+      "maxItems": 4
+    },
+    "completed_actions": {
+      "type": "array",
+      "maxItems": 8
+    },
+    "uncertain_actions": {
+      "type": "array",
+      "maxItems": 8
+    }
+  },
+  "required": [
+    "schema_version",
+    "request_token",
+    "latest_ask",
+    "recent_history",
+    "history_omitted",
+    "current_task",
+    "verified_facts",
+    "completed_actions",
+    "uncertain_actions"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,22 @@
+{
+  "date": "2026-11-08",
+  "checks": [
+    "tap connects",
+    "approval blocks drawing",
+    "approval rejection hands back",
+    "human interruption cancels late completion",
+    "no saved label before verification",
+    "verified result completes",
+    "hold ends session and preserves drawing",
+    "close hides only overlay",
+    "caption-bar alternative responds",
+    "fits 375 px",
+    "fits 320 px",
+    "reduced motion supported",
+    "no browser script errors"
+  ],
+  "errors": [],
+  "real_microphone": false,
+  "model_calls": 0,
+  "board_actions": 0
+}

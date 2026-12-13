@@ -1,0 +1,181 @@
+{
+  "passed": true,
+  "real_gpt_live_session": true,
+  "real_gpt_live_delegations": 1,
+  "modular_model_calls": 6,
+  "tools": [
+    "apps_list",
+    "app_open",
+    "paint_select",
+    "draw_path",
+    "paint_save"
+  ],
+  "saved_document": {
+    "path": "projects/desktop-control/outputs/drawing-daf16555bc90.png",
+    "sha256": "1f41c37a93e4507a76955720923a6126e2fa02269cc42d286f38371522bd4c71",
+    "bytes": 1085,
+    "ink_pixels": 577,
+    "file_verified": true,
+    "semantic_shape_verified": false
+  },
+  "fixture_sha256": "1b6a8657160a4689bf5f41c10327801c3e6375c51b0166266493a4f149ea1aaa",
+  "fixture_terms_recognized": {
+    "paint": true,
+    "triangle": true,
+    "save": true
+  },
+  "fixture_bytes_sent": 217112,
+  "room_audio_bytes_sent": 0,
+  "physical_capture_blocks": 1668,
+  "physical_capture_nonzero_blocks": 1664,
+  "physical_output_helper_used": true,
+  "audio_output": "headset",
+  "application_playback_gain": 0.08,
+  "returned_audio_bytes": 1536000,
+  "spoken_reply_after_tool_result": true,
+  "voice_completion_text_after_tool_result": true,
+  "generated_path_spoken_without_request": false,
+  "final_usage_confirmed": true,
+  "session_closed_event": true,
+  "audio_helper_restored_and_closed": true,
+  "elapsed_seconds": 41.55,
+  "running_after_cleanup": false,
+  "desktop_leases_after": 0,
+  "pending_approvals_after": 0,
+  "daemon_epoch_unchanged": true,
+  "last_stop": null,
+  "voice_phase": "idle",
+  "voice_error": null,
+  "card_captured_synthetic_speech_only": true,
+  "transcripts_saved": false,
+  "room_recording_saved": false,
+  "timing": {
+    "origin": "native.run start, before voice connection; excludes SSH/CLI import time",
+    "timeline_s": {
+      "voice_session_started": 2.732,
+      "audio_prepare_start": 2.78,
+      "audio_ready": 4.883,
+      "greeting_audio_first": 6.462,
+      "greeting_audio_last": 7.354,
+      "fixture_audio_first_sent": 8.479,
+      "input_transcript_first": 9.61,
+      "input_transcript_last": 13.753,
+      "fixture_audio_last_sent": 13.02,
+      "first_delegation": 13.756,
+      "backend_result_sent": 34.225,
+      "final_reply_audio_first": 34.861,
+      "final_reply_audio_last": 37.07,
+      "audio_close_start": 38.36,
+      "audio_closed": 38.832,
+      "voice_session_closed": 39.562,
+      "native_run_returned": 41.544,
+      "app_window_verified": 21.741,
+      "saved_file_verified": 32.722
+    },
+    "fixture_audio_seconds": 4.523167,
+    "speech_end_to_window_verified_ms": 8721.394,
+    "speech_end_to_saved_file_ms": 19701.771,
+    "speech_end_to_final_reply_audio_ms": 21841.276,
+    "delegation_to_result_ms": 20468.871,
+    "result_to_final_reply_audio_ms": 636.733,
+    "audio_prepare_ms": 2102.988,
+    "audio_restore_ms": 472.15,
+    "close_and_cleanup_ms": 3184.596,
+    "runtime_setup_ms": 952.678,
+    "model_calls": [
+      {
+        "call": 1,
+        "routing_only": false,
+        "tool": "apps_list",
+        "elapsed_ms": 1690.795,
+        "start_s": 14.384,
+        "end_s": 16.075
+      },
+      {
+        "call": 2,
+        "routing_only": false,
+        "tool": "app_open",
+        "elapsed_ms": 1191.723,
+        "start_s": 17.839,
+        "end_s": 19.03
+      },
+      {
+        "call": 3,
+        "routing_only": false,
+        "tool": "paint_select",
+        "elapsed_ms": 1497.775,
+        "start_s": 21.744,
+        "end_s": 23.242
+      },
+      {
+        "call": 4,
+        "routing_only": false,
+        "tool": "draw_path",
+        "elapsed_ms": 1822.735,
+        "start_s": 24.908,
+        "end_s": 26.73
+      },
+      {
+        "call": 5,
+        "routing_only": false,
+        "tool": "paint_save",
+        "elapsed_ms": 1492.18,
+        "start_s": 29.459,
+        "end_s": 30.952
+      },
+      {
+        "call": 6,
+        "routing_only": false,
+        "tool": "finish",
+        "elapsed_ms": 1497.577,
+        "start_s": 32.726,
+        "end_s": 34.224
+      }
+    ],
+    "actions": [
+      {
+        "tool": "apps_list",
+        "model_call": 1,
+        "planner_ms": 1690.795,
+        "tool_ms": 808.332,
+        "start_s": 17.028,
+        "end_s": 17.836
+      },
+      {
+        "tool": "app_open",
+        "model_call": 2,
+        "planner_ms": 1191.723,
+        "tool_ms": 2710.912,
+        "start_s": 19.03,
+        "end_s": 21.741
+      },
+      {
+        "tool": "paint_select",
+        "model_call": 3,
+        "planner_ms": 1497.775,
+        "tool_ms": 1664.016,
+        "start_s": 23.242,
+        "end_s": 24.906
+      },
+      {
+        "tool": "draw_path",
+        "model_call": 4,
+        "planner_ms": 1822.735,
+        "tool_ms": 2725.897,
+        "start_s": 26.73,
+        "end_s": 29.456
+      },
+      {
+        "tool": "paint_save",
+        "model_call": 5,
+        "planner_ms": 1492.18,
+        "tool_ms": 1770.002,
+        "start_s": 30.952,
+        "end_s": 32.722
+      }
+    ],
+    "planner_scope": "Subprocess startup + context serialization + network + cloud decision + validation",
+    "tool_scope": "Permission checks + local execution + settling + fresh capture/verification; excludes planner",
+    "reply_scope": "Received non-silent PCM forwarded to output helper; acoustic onset not measured"
+  }
+}

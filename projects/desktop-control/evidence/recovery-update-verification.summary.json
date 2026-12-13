@@ -1,0 +1,15 @@
+{
+  "release_id": "0.2.0-e4a848485e37",
+  "update_phase": "committed",
+  "mcu_boot_unchanged": true,
+  "boot_default_preserved": true,
+  "service_configuration_preserved": true,
+  "desktop_default": "full",
+  "normal_torque_default": "auto",
+  "active_tasks": 0,
+  "pending_approvals": 0,
+  "overlay_closed": true,
+  "installed_contract_sha256": "3cde83427359ee0f80ce73080f792c002e2feb6e216344896079d69ab7785aeb",
+  "earlier_paint_process_running_at_final_check": false,
+  "earlier_paint_exit_cause_confirmed": false
+}

@@ -1,0 +1,724 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#18232a" />
+    <meta
+      name="description"
+      content="Rotate three screw families and learn their parts in a hands-on workshop guide."
+    />
+    <title>Screw Atlas · Torque</title>
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="assets/icon-192.png" />
+    <link rel="stylesheet" href="atlas.css" />
+    <link rel="stylesheet" href="guide.css" />
+    <script defer src="choices.js"></script>
+    <script defer src="lessons.js"></script>
+    <script defer src="assets/viewer.js"></script>
+    <script defer src="atlas.js"></script>
+    <script defer src="guide.js"></script>
+  </head>
+  <body>
+    <header class="mast">
+      <div class="wrap mast-inner">
+        <a href="#model-view" class="brand"
+          ><svg aria-hidden="true" viewBox="0 0 28 28">
+            <path d="m14 2 10.5 6v12L14 26 3.5 20V8Z" />
+            <circle cx="14" cy="14" r="4.6" /></svg
+          >Torque</a
+        ><span class="mast-sub">Workshop tools</span
+        ><a class="reference" href="#dimensions"
+          ><span>Measurement guide</span> <i data-i="book"></i
+        ></a>
+      </div>
+    </header>
+    <main class="wrap">
+      <div id="model-view">
+        <div class="heading">
+          <h1>Screw Atlas</h1>
+          <div
+            id="families"
+            class="families"
+            role="group"
+            aria-label="Compare screw families"
+          ></div>
+        </div>
+        <div class="workspace">
+          <section class="viewer" aria-label="Interactive screw specimen">
+            <div class="stage" id="stage">
+              <canvas
+                id="model"
+                tabindex="0"
+                aria-label="Rotate screw with the arrow keys, zoom with plus and minus, or choose a feature from the lesson menu."
+              ></canvas
+              ><canvas
+                id="flat"
+                hidden
+                aria-label="Side profile of the selected screw"
+              ></canvas>
+              <div class="spec">
+                <span class="spec-dot"></span><span id="spec-name"></span>
+              </div>
+              <button
+                class="view-reset"
+                id="reset"
+                aria-label="Reset view"
+                title="Reset view"
+              >
+                <i data-i="reset"></i>
+              </button>
+              <svg id="overlay" aria-hidden="true">
+                <path id="leader" />
+                <circle id="pin" r="3.4" />
+                <path id="measure" /></svg
+              ><span id="tag" class="tag" aria-hidden="true"></span>
+              <div class="viewer-bottom">
+                <span class="gesture" id="gesture"
+                  ><i data-i="orbit"></i
+                  ><span id="hint">Drag to rotate · Tap a part</span></span
+                ><button id="turn" hidden>
+                  <i data-i="play"></i><span>Turn once</span>
+                </button>
+                <div class="zoom">
+                  <button id="out" aria-label="Zoom out" title="Zoom out">
+                    <i data-i="minus"></i></button
+                  ><button id="in" aria-label="Zoom in" title="Zoom in">
+                    <i data-i="plus"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <details id="size-panel">
+              <summary>
+                <span class="adjust-label"
+                  ><i data-i="sliders"></i>Adjust size</span
+                ><span id="size-summary"></span><i data-i="chev"></i>
+              </summary>
+              <div class="size-content">
+                <div id="size-choices"></div>
+                <dl id="head-values"></dl>
+              </div>
+            </details>
+          </section>
+          <section class="lesson" aria-label="Guided lesson">
+            <div class="lesson-top">
+              <button
+                class="topic"
+                id="topic"
+                aria-expanded="false"
+                aria-controls="topic-cards"
+                aria-label="Choose lesson"
+              >
+                <i data-i="book"></i><span id="topic-text"></span
+                ><i data-i="chev"></i></button
+              ><span class="count" id="count"></span>
+            </div>
+            <div id="topic-cards" hidden></div>
+            <div class="progress" aria-hidden="true"></div>
+            <div class="lesson-body" aria-live="polite" aria-atomic="true">
+              <h2 id="title"></h2>
+              <p class="explain" id="copy"></p>
+            </div>
+            <div class="example">
+              <canvas id="diagram" aria-hidden="true"></canvas>
+              <div>
+                <h3 id="detail"></h3>
+                <p id="note"></p>
+              </div>
+            </div>
+            <div id="actions"></div>
+            <div class="lesson-nav">
+              <button id="prev" class="prev" aria-label="Previous lesson">
+                <i data-i="left"></i></button
+              ><button class="next" id="next">
+                <span></span><i data-i="right"></i>
+              </button>
+            </div>
+          </section>
+        </div>
+        <div class="under">
+          <span id="material"></span
+          ><span><i data-i="layers"></i> Illustrative models</span>
+        </div>
+      </div>
+      <article id="guide-view" hidden aria-labelledby="page-title">
+        <div class="wrap">
+          <section class="intro" aria-labelledby="page-title">
+            <h1 id="page-title">Measurement guide</h1>
+            <p>
+              Start with the <strong>thread diameter</strong>, then measure the
+              length and head. The little ridges have their own measurement,
+              too: <strong>pitch</strong>.
+            </p>
+            <nav class="guide-nav" aria-label="Guide sections">
+              <a href="#anatomy">Thread anatomy</a
+              ><a href="#variations">Variations</a><a href="#fit">Fit</a
+              ><a href="#describe">Describe yours</a>
+            </nav>
+          </section>
+          <section id="dimensions" aria-label="Explore your screw dimensions">
+            <div class="explorer">
+              <div class="drawing-panel">
+                <div class="drawing-toolbar">
+                  <div class="pills" aria-label="Choose one of your screws">
+                    <button
+                      type="button"
+                      data-preset="waveshare"
+                      aria-pressed="true"
+                    >
+                      Waveshare · likely M2
+                    </button>
+                    <button
+                      type="button"
+                      data-preset="frame"
+                      aria-pressed="false"
+                    >
+                      Frame · likely M3
+                    </button>
+                  </div>
+                  <span class="unit">All measurements in mm</span>
+                </div>
+                <svg
+                  id="main-drawing"
+                  viewBox="0 0 760 420"
+                  role="img"
+                  aria-labelledby="main-svg-title main-svg-desc"
+                ></svg>
+                <p class="drawing-note">
+                  Enlarged side view. Head profile and thread pattern are
+                  illustrative; their exact form is still unconfirmed.
+                </p>
+              </div>
+              <div class="dimension-panel">
+                <h2 style="font-size: 1.25rem">What are you measuring?</h2>
+                <p>Select a dimension to see where it starts and ends.</p>
+                <div
+                  class="measurement-list"
+                  aria-label="Dimensions to highlight"
+                >
+                  <button
+                    type="button"
+                    class="measure"
+                    data-measure="diameter"
+                    aria-pressed="true"
+                  >
+                    <span class="symbol">d</span
+                    ><span class="measure-name">Thread diameter</span
+                    ><strong id="value-diameter">2 mm</strong>
+                  </button>
+                  <button
+                    type="button"
+                    class="measure"
+                    data-measure="length"
+                    aria-pressed="false"
+                  >
+                    <span class="symbol">L</span
+                    ><span class="measure-name">Length under head</span
+                    ><strong id="value-length">≈ 6 mm</strong>
+                  </button>
+                  <button
+                    type="button"
+                    class="measure"
+                    data-measure="head"
+                    aria-pressed="false"
+                  >
+                    <span class="symbol">dₖ</span
+                    ><span class="measure-name">Head diameter</span
+                    ><strong id="value-head">4 mm</strong>
+                  </button>
+                  <button
+                    type="button"
+                    class="measure"
+                    data-measure="height"
+                    aria-pressed="false"
+                  >
+                    <span class="symbol">k</span
+                    ><span class="measure-name">Head height</span
+                    ><strong id="value-height">2 mm</strong>
+                  </button>
+                  <button
+                    type="button"
+                    class="measure"
+                    data-measure="pitch"
+                    aria-pressed="false"
+                  >
+                    <span class="symbol">P</span
+                    ><span class="measure-name">Thread pitch</span
+                    ><strong id="value-pitch">Unknown</strong>
+                  </button>
+                </div>
+                <div
+                  class="measure-explanation"
+                  aria-live="polite"
+                  aria-atomic="true"
+                >
+                  <h3 id="measure-title">Thread diameter · d</h3>
+                  <p id="measure-copy">
+                    Measure across the outer tips of the threads with calipers.
+                    A reading near 2 mm suggests M2. The wider head is measured
+                    separately.
+                  </p>
+                </div>
+              </div>
+            </div>
+            <p class="source-note">
+              Your measurements are copied from the hardware notes. M2 and M3
+              are inferred sizes; both pitches and head underside shapes are
+              still unverified. ≈ means approximate.
+            </p>
+          </section>
+          <section class="name-reader" aria-labelledby="read-name">
+            <div>
+              <h2 id="read-name">Read the screw’s name.</h2>
+              <p>
+                <strong>M2 × 0.4 × 6</strong> spells out diameter, pitch, and
+                length. You may also see <strong>M2 × 6</strong>, with the usual
+                coarse pitch omitted.
+              </p>
+              <p>
+                This is a naming example. The 0.4 mm pitch has not been measured
+                on your screw.
+              </p>
+            </div>
+            <div
+              class="notation"
+              aria-label="M2 by 0.4 by 6: 2 millimeter nominal thread diameter, 0.4 millimeter pitch, 6 millimeter length"
+            >
+              <div>
+                <span class="value" style="color: var(--blue)">M2</span
+                ><span class="term">Thread diameter</span
+                ><small>M = metric · 2 mm</small>
+              </div>
+              <span class="times" aria-hidden="true">×</span>
+              <div>
+                <span class="value" style="color: var(--orange)">0.4</span
+                ><span class="term">Thread pitch</span
+                ><small>0.4 mm between ridges</small>
+              </div>
+              <span class="times" aria-hidden="true">×</span>
+              <div>
+                <span class="value" style="color: var(--green)">6</span
+                ><span class="term">Screw length</span
+                ><small>6 mm under a raised head</small>
+              </div>
+            </div>
+          </section>
+          <section class="section" id="anatomy" aria-labelledby="anatomy-title">
+            <div class="section-head">
+              <div>
+                <h2 id="anatomy-title">A closer look at the thread.</h2>
+                <p>
+                  Those diagrams are showing several different measurements of
+                  the same ridges. Select a term to isolate it.
+                </p>
+              </div>
+              <span class="section-index">Enlarged thread section</span>
+            </div>
+            <div class="anatomy-grid">
+              <figure class="thread-canvas">
+                <svg
+                  id="thread-drawing"
+                  viewBox="0 0 720 390"
+                  role="img"
+                  aria-labelledby="thread-svg-title thread-svg-desc"
+                ></svg>
+                <figcaption id="thread-caption">
+                  Major diameter runs from the outer crests on one side to the
+                  outer crests on the other side, across the screw axis.
+                </figcaption>
+              </figure>
+              <div>
+                <div class="terms" aria-label="Explore thread terms">
+                  <button type="button" data-term="major" aria-pressed="true">
+                    Major diameter</button
+                  ><button type="button" data-term="minor" aria-pressed="false">
+                    Minor diameter
+                  </button>
+                  <button
+                    type="button"
+                    data-term="pitchDiameter"
+                    aria-pressed="false"
+                  >
+                    Pitch diameter</button
+                  ><button type="button" data-term="pitch" aria-pressed="false">
+                    Pitch
+                  </button>
+                  <button type="button" data-term="crest" aria-pressed="false">
+                    Crest &amp; root</button
+                  ><button type="button" data-term="flank" aria-pressed="false">
+                    Flank &amp; angle
+                  </button>
+                </div>
+                <div class="term-detail" aria-live="polite" aria-atomic="true">
+                  <h3 id="term-title">Major diameter</h3>
+                  <p id="term-copy">
+                    The largest diameter of the threaded part, measured over the
+                    crests. This is the diameter behind a metric name such as M2
+                    or M3. An actual screw can measure slightly below its
+                    nominal size.
+                  </p>
+                </div>
+                <div class="distinction">
+                  <strong>Pitch and pitch diameter are different.</strong>Pitch
+                  is spacing <em>along</em> the screw. Pitch diameter is an
+                  imaginary diameter <em>across</em> it, used to control thread
+                  fit.
+                </div>
+              </div>
+            </div>
+          </section>
+          <section
+            class="section"
+            id="variations"
+            aria-labelledby="variations-title"
+          >
+            <div class="section-head">
+              <div>
+                <h2 id="variations-title">Same idea. Different screws.</h2>
+                <p>
+                  Change the diameter, length, pitch, and head to see what each
+                  one affects. These are learning examples, separate from your
+                  hardware measurements.
+                </p>
+              </div>
+            </div>
+            <div class="variation-layout">
+              <div class="variation-controls" id="guide-choices"></div>
+              <div class="variation-display">
+                <div class="variation-label">
+                  <strong id="variation-name">M3 × 0.5 × 10</strong
+                  ><span id="variation-kind">Pan head · coarse pitch</span>
+                </div>
+                <svg
+                  id="variation-drawing"
+                  viewBox="0 0 780 310"
+                  role="img"
+                  aria-labelledby="variation-svg-title variation-svg-desc"
+                ></svg>
+                <div class="variation-note">
+                  <div>
+                    <h3 id="head-rule-title">Measure under the head.</h3>
+                    <p id="head-rule-copy">
+                      For a pan head, the nominal length runs from the flat
+                      underside to the tip. The head sits above the surface.
+                    </p>
+                  </div>
+                  <div>
+                    <h3 id="pitch-rule-title">0.5 mm between ridges.</h3>
+                    <p id="pitch-rule-copy">
+                      Coarse is the usual pitch for M3. Fine pitch packs more
+                      ridges into the same length. The mating hole must match.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="head-gallery" aria-label="Compare head shapes">
+              <button
+                class="head-example"
+                type="button"
+                data-head="pan"
+                aria-pressed="true"
+              >
+                <svg viewBox="0 0 170 100" aria-hidden="true"></svg
+                ><strong>Pan</strong><span>Under-head length</span>
+              </button>
+              <button
+                class="head-example"
+                type="button"
+                data-head="button"
+                aria-pressed="false"
+              >
+                <svg viewBox="0 0 170 100" aria-hidden="true"></svg
+                ><strong>Button</strong><span>Under-head length</span>
+              </button>
+              <button
+                class="head-example"
+                type="button"
+                data-head="cap"
+                aria-pressed="false"
+              >
+                <svg viewBox="0 0 170 100" aria-hidden="true"></svg
+                ><strong>Socket cap</strong><span>Under-head length</span>
+              </button>
+              <button
+                class="head-example"
+                type="button"
+                data-head="countersunk"
+                aria-pressed="false"
+              >
+                <svg viewBox="0 0 170 100" aria-hidden="true"></svg
+                ><strong>Countersunk</strong
+                ><span>Head included in length</span>
+              </button>
+              <button
+                class="head-example"
+                type="button"
+                data-head="hex"
+                aria-pressed="false"
+              >
+                <svg viewBox="0 0 170 100" aria-hidden="true"></svg
+                ><strong>Hex</strong><span>Under-head length</span>
+              </button>
+            </div>
+            <p class="small-help" style="margin-top: 14px">
+              Profiles are schematic. Head widths and heights vary with the
+              screw standard and manufacturer. A raised countersunk (oval) head
+              is a further variation: its domed top is excluded from nominal
+              length. On partially threaded screws, record the threaded length
+              separately from the nominal screw length.
+            </p>
+            <div class="drive-row">
+              <div>
+                <h3>The drive is another choice.</h3>
+                <p>
+                  Head <strong>shape</strong> describes the outside. The
+                  <strong>drive</strong> is the recess for your tool. A pan
+                  head, for example, can have a Phillips, slot, or Torx drive.
+                  Tool size is a separate measurement from M2 or M3.
+                </p>
+              </div>
+              <div class="drives" aria-label="Common drive recesses">
+                <div>
+                  <svg viewBox="0 0 64 64" aria-hidden="true">
+                    <circle cx="32" cy="32" r="28" class="metal" />
+                    <path
+                      d="M27 15h10v12h12v10H37v12H27V37H15V27h12Z"
+                      fill="#66788d"
+                    /></svg
+                  ><span>Phillips</span>
+                </div>
+                <div>
+                  <svg viewBox="0 0 64 64" aria-hidden="true">
+                    <circle cx="32" cy="32" r="28" class="metal" />
+                    <path d="M13 28h38v8H13Z" fill="#66788d" /></svg
+                  ><span>Slotted</span>
+                </div>
+                <div>
+                  <svg viewBox="0 0 64 64" aria-hidden="true">
+                    <circle cx="32" cy="32" r="28" class="metal" />
+                    <path
+                      d="m32 14 16 9v18l-16 9-16-9V23Z"
+                      fill="#66788d"
+                    /></svg
+                  ><span>Hex socket</span>
+                </div>
+                <div>
+                  <svg viewBox="0 0 64 64" aria-hidden="true">
+                    <circle cx="32" cy="32" r="28" class="metal" />
+                    <path
+                      d="M27 17Q32 8 37 17Q38 23 45 23Q56 24 49 33Q44 37 45 43Q46 54 36 49Q32 44 27 49Q17 54 18 43Q19 37 14 33Q7 24 18 23Q25 23 27 17Z"
+                      fill="#66788d"
+                    /></svg
+                  ><span>Torx</span>
+                </div>
+              </div>
+            </div>
+          </section>
+          <section class="section" id="fit" aria-labelledby="fit-title">
+            <div class="section-head">
+              <div>
+                <h2 id="fit-title">“Fits through” and “threads into.”</h2>
+                <p>
+                  A screw passing through a board’s hole does not identify the
+                  thread inside the standoff below it.
+                </p>
+              </div>
+            </div>
+            <div class="fit-grid">
+              <figure class="fit-figure">
+                <svg
+                  viewBox="0 0 620 320"
+                  role="img"
+                  aria-labelledby="fit-svg-title fit-svg-desc"
+                >
+                  <title id="fit-svg-title">
+                    A clearance hole and a threaded standoff do different jobs
+                  </title>
+                  <desc id="fit-svg-desc">
+                    A screw passes through a smooth hole in a board and engages
+                    matching internal threads in a standoff. The head clamps the
+                    board down.
+                  </desc>
+                  <defs>
+                    <pattern
+                      id="section-hatch"
+                      width="10"
+                      height="10"
+                      patternUnits="userSpaceOnUse"
+                    >
+                      <path
+                        d="m-2 2 4-4M0 10 10 0M8 12l4-4"
+                        stroke="#bec8d3"
+                        stroke-width="1"
+                      />
+                    </pattern>
+                  </defs>
+                  <path
+                    d="M105 110h90v30h-90Zm150 0h90v30h-90Z"
+                    fill="#c4d9d0"
+                    stroke="#618374"
+                    stroke-width="1.5"
+                  />
+                  <path
+                    d="M168 75Q168 55 188 55h74q20 0 20 20v29H168Z"
+                    class="metal"
+                  />
+                  <path d="M202 104h46v140h-46Z" class="metal" />
+                  <path
+                    d="M140 150h55v110h-55Zm115 0h55v110h-55Z"
+                    fill="url(#section-hatch)"
+                    stroke="#7f91a3"
+                    stroke-width="1.8"
+                  />
+                  <path
+                    d="m195 150 11 8-11 8 11 8-11 8 11 8-11 8 11 8-11 8 11 8-11 8 11 8-11 8M255 150l-11 8 11 8-11 8 11 8-11 8 11 8-11 8 11 8-11 8 11 8-11 8 11 8"
+                    fill="none"
+                    stroke="#66788d"
+                    stroke-width="1.5"
+                  />
+                  <path
+                    d="M350 125h28l18-30h161"
+                    fill="none"
+                    stroke="#618374"
+                    stroke-width="1.5"
+                  />
+                  <text x="398" y="84" class="svg-text">Clearance hole</text>
+                  <text
+                    x="398"
+                    y="111"
+                    class="svg-text"
+                    style="font-size: 15px; fill: var(--muted)"
+                  >
+                    Screw slides through
+                  </text>
+                  <path
+                    d="M312 210h63l22-20h160"
+                    fill="none"
+                    stroke="#66788d"
+                    stroke-width="1.5"
+                  />
+                  <text x="398" y="179" class="svg-text">
+                    Threaded standoff
+                  </text>
+                  <text
+                    x="398"
+                    y="214"
+                    class="svg-text"
+                    style="font-size: 15px; fill: var(--muted)"
+                  >
+                    Threads must match
+                  </text>
+                  <text
+                    x="142"
+                    y="298"
+                    class="svg-text"
+                    style="font-size: 15px; fill: var(--muted)"
+                  >
+                    Section view · schematic assembly
+                  </text>
+                </svg>
+                <figcaption>
+                  Illustration of the two functions. This does not confirm your
+                  Waveshare standoff size.
+                </figcaption>
+              </figure>
+              <div class="fit-copy">
+                <h3>Diameter + pitch identify the thread.</h3>
+                <p>
+                  M2, M2.5, and M3 are different nominal thread diameters. Their
+                  usual coarse pitches are 0.4, 0.45, and 0.5 mm respectively.
+                  They do not interchange.
+                </p>
+                <p>
+                  A clearance hole is deliberately larger than the screw. A
+                  threaded standoff needs a matching screw thread, plus the
+                  right length so the screw can clamp the parts without
+                  bottoming out.
+                </p>
+                <div class="fit-statement">
+                  <strong>For your Waveshare screws:</strong> a measured
+                  diameter near 2 mm suggests M2, while the CAD’s M2.5 label is
+                  a separate piece of evidence. Checking whether the screw
+                  actually tightens in the metal standoff resolves more than
+                  simply checking whether it goes through the board.
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+        <section
+          class="section record-section"
+          id="describe"
+          aria-labelledby="record-title"
+        >
+          <div class="wrap record-grid">
+            <div>
+              <h2 id="record-title">Describe it clearly.</h2>
+              <p>
+                Give the thread diameter, length, head diameter, and head
+                height. Add pitch, head shape, and drive when you know them. Say
+                which measurements are approximate.
+              </p>
+              <p>
+                The note here follows the screw selected at the top of the page.
+              </p>
+              <button type="button" class="copy-button" id="copy-note">
+                Copy screw description
+              </button>
+              <div class="copy-status" id="copy-status" role="status"></div>
+            </div>
+            <div class="record">
+              <h3 id="record-name">Waveshare screw · likely M2</h3>
+              <dl id="record-dimensions"></dl>
+              <p class="plain-description" id="plain-description"></p>
+            </div>
+          </div>
+        </section>
+        <footer class="wrap">
+          <p>
+            This guide is for identification and measurement. Diagrams are
+            enlarged, schematic views—not machining drawings or printable
+            rulers. Hardware examples reflect your recorded measurements; exact
+            thread specifications still need checking.
+          </p>
+          <div class="references">
+            <span>Further reading:</span
+            ><a href="https://www.accu.co.uk/p/123-how-to-measure-a-screw"
+              >Accu: how to measure a screw</a
+            ><a
+              href="https://www.parktool.com/en-int/blog/repair-help/basic-thread-concepts"
+              >Park Tool: thread basics</a
+            ><a
+              href="https://www.portlandbolt.com/technical/faqs/external-thread-summary/"
+              >Portland Bolt: thread terms</a
+            ><a
+              href="https://optimas.com/en_gb/technical-resources/metric-thread-dimensions/"
+              >Optimas: metric pitch tables</a
+            >
+          </div>
+        </footer>
+      </article>
+    </main>
+    <div id="announce" class="sr" role="status"></div>
+    <noscript
+      ><style>
+        #model-view,
+        .reference {
+          display: none !important;
+        }
+        #guide-view[hidden] {
+          display: block !important;
+        }
+      </style>
+      <p class="wrap">
+        Enable JavaScript to rotate the screw and change its dimensions.
+      </p></noscript
+    >
+  </body>
+</html>

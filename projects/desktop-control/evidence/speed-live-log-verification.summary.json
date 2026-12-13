@@ -1,0 +1,10 @@
+{
+  "session_log": "20261109T062658Z-ffc7afd23ed74ab88583b3fa51c01684.jsonl",
+  "logged_model_calls": 6,
+  "logged_tool_calls": 6,
+  "received_non_silent_audio_bursts": 5,
+  "api_error_count": 0,
+  "known_notice_count": 1,
+  "payload_fields_excluded": true,
+  "journal_closed": true
+}

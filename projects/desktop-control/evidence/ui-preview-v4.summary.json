@@ -1,0 +1,16 @@
+{
+  "date": "2026-11-08",
+  "checks": [
+    "Auto remains the default",
+    "empty idle stays dots-only",
+    "both messages retained in full",
+    "480 px width retained",
+    "both long messages wrap without clipping at 320/375/900 px",
+    "speaker labels do not overlap text",
+    "Auto flow still completes",
+    "no browser script errors"
+  ],
+  "errors": [],
+  "model_calls": 0,
+  "board_actions": 0
+}

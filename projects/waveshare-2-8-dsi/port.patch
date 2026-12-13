@@ -1,0 +1,147 @@
+--- upstream/panel-waveshare-dsi.c
++++ panel-waveshare-dsi.c
+@@ -3,6 +3,9 @@
+  * Copyright © 2023 Raspberry Pi Ltd
+  *
+  * Based on panel-raspberrypi-touchscreen by Broadcom
++ *
++ * Torque compile-stage port: propagate failures and leave unknown physical
++ * dimensions unset. See README.md; this module has not been activated.
+  */
+ 
+ #include <linux/backlight.h>
+@@ -329,44 +332,42 @@
+ 	return container_of(panel, struct ws_panel, base);
+ }
+ 
+-static void ws_panel_i2c_write(struct ws_panel *ts, u8 reg, u8 val)
++static int ws_panel_i2c_write(struct ws_panel *ts, u8 reg, u8 val)
+ {
+ 	int ret;
+ 
+ 	ret = i2c_smbus_write_byte_data(ts->i2c, reg, val);
+ 	if (ret)
+ 		dev_err(&ts->i2c->dev, "I2C write failed: %d\n", ret);
++
++	return ret;
+ }
+ 
+ static int ws_panel_disable(struct drm_panel *panel)
+ {
+ 	struct ws_panel *ts = panel_to_ts(panel);
+ 
+-	ws_panel_i2c_write(ts, 0xad, 0x00);
+-
++	return ws_panel_i2c_write(ts, 0xad, 0x00);
++}
++
++static int ws_panel_unprepare(struct drm_panel *panel)
++{
+ 	return 0;
+ }
+ 
+-static int ws_panel_unprepare(struct drm_panel *panel)
++static int ws_panel_prepare(struct drm_panel *panel)
+ {
+ 	return 0;
+ }
+ 
+-static int ws_panel_prepare(struct drm_panel *panel)
+-{
+-	return 0;
+-}
+-
+ static int ws_panel_enable(struct drm_panel *panel)
+ {
+ 	struct ws_panel *ts = panel_to_ts(panel);
+ 
+ 	if (ts->mode == &ws_panel_13_3_2lane_mode)
+-		ws_panel_i2c_write(ts, 0xad, 0x02);
+-	else
+-		ws_panel_i2c_write(ts, 0xad, 0x01);
+-
+-	return 0;
++		return ws_panel_i2c_write(ts, 0xad, 0x02);
++
++	return ws_panel_i2c_write(ts, 0xad, 0x01);
+ }
+ 
+ static int ws_panel_get_modes(struct drm_panel *panel,
+@@ -382,6 +383,7 @@
+ 			ts->mode->hdisplay,
+ 			ts->mode->vdisplay,
+ 			drm_mode_vrefresh(ts->mode));
++		return -ENOMEM;
+ 	}
+ 
+ 	mode->type |= DRM_MODE_TYPE_DRIVER | DRM_MODE_TYPE_PREFERRED;
+@@ -391,8 +393,6 @@
+ 	drm_mode_probed_add(connector, mode);
+ 
+ 	connector->display_info.bpc = 8;
+-	connector->display_info.width_mm = 154;
+-	connector->display_info.height_mm = 86;
+ 	drm_display_info_set_bus_formats(&connector->display_info,
+ 					 &bus_format, 1);
+ 
+@@ -424,11 +424,13 @@
+ static int ws_panel_bl_update_status(struct backlight_device *bl)
+ {
+ 	struct ws_panel *ts = bl_get_data(bl);
+-
+-	ws_panel_i2c_write(ts, 0xab, 0xff - backlight_get_brightness(bl));
+-	ws_panel_i2c_write(ts, 0xaa, 0x01);
+-
+-	return 0;
++	int ret;
++
++	ret = ws_panel_i2c_write(ts, 0xab, 0xff - backlight_get_brightness(bl));
++	if (ret)
++		return ret;
++
++	return ws_panel_i2c_write(ts, 0xaa, 0x01);
+ }
+ 
+ static const struct backlight_ops ws_panel_bl_ops = {
+@@ -479,10 +481,6 @@
+ 
+ 	ts->i2c = i2c;
+ 
+-	ws_panel_i2c_write(ts, 0xc0, 0x01);
+-	ws_panel_i2c_write(ts, 0xc2, 0x01);
+-	ws_panel_i2c_write(ts, 0xac, 0x01);
+-
+ 	ret = of_drm_get_panel_orientation(dev->of_node, &ts->orientation);
+ 	if (ret) {
+ 		dev_err(dev, "%pOF: failed to get orientation %d\n", dev->of_node, ret);
+@@ -511,6 +509,17 @@
+ 
+ 	of_node_put(endpoint);
+ 
++	/* Do not reset the panel on every deferred host probe. */
++	ret = ws_panel_i2c_write(ts, 0xc0, 0x01);
++	if (!ret)
++		ret = ws_panel_i2c_write(ts, 0xc2, 0x01);
++	if (!ret)
++		ret = ws_panel_i2c_write(ts, 0xac, 0x01);
++	if (ret) {
++		of_node_put(info.node);
++		return dev_err_probe(dev, ret, "panel initialization failed\n");
++	}
++
+ 	ts->dsi = devm_mipi_dsi_device_register_full(dev, host, &info);
+ 	if (IS_ERR(ts->dsi)) {
+ 		dev_err(dev, "DSI device registration failed: %ld\n",
+@@ -539,8 +548,10 @@
+ 
+ 	ret = devm_mipi_dsi_attach(dev, ts->dsi);
+ 
+-	if (ret)
+-		dev_err(dev, "failed to attach dsi to host: %d\n", ret);
++	if (ret) {
++		drm_panel_remove(&ts->base);
++		return dev_err_probe(dev, ret, "failed to attach dsi to host\n");
++	}
+ 
+ 	return 0;
+ 

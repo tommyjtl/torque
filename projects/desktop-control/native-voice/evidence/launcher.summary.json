@@ -1,0 +1,11 @@
+{
+  "installed": [
+    "/home/arduino/Desktop/Torque-Voice.desktop",
+    "/home/arduino/.local/share/applications/torque-voice-overlay.desktop"
+  ],
+  "trusted_metadata_set": false,
+  "optional_gio_available": false,
+  "old_orb_launcher_preserved": true,
+  "services_changed": false,
+  "boot_defaults_changed": false
+}

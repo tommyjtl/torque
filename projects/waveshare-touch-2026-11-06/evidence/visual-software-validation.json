@@ -1,0 +1,9 @@
+{
+  "command": "python3 -m unittest discover -s tests -v",
+  "tests": 522,
+  "skipped": 15,
+  "result": "OK",
+  "physical_alignment_tested": false,
+  "preview": "visual-preview.png",
+  "fullscreen_and_runuser_path_tested": false
+}

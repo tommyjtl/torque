@@ -1,0 +1,42 @@
+{
+  "passed": true,
+  "model": "MiniMaxAI/MiniMax-M3.1-Flash",
+  "model_calls": 7,
+  "elapsed_seconds": 26.642,
+  "synthetic_live_events": true,
+  "openai_model_calls": 0,
+  "microphone_opened": false,
+  "playback_started": false,
+  "last_stop": null,
+  "permissions": "full",
+  "validation_corrections": 0,
+  "cleanup_completed": true,
+  "result": {
+    "runtime_records": {
+      "saved_document": {
+        "path": "projects/desktop-control/outputs/drawing-ba006b6591d6.png",
+        "file_verified": true,
+        "semantic_shape_verified": false
+      }
+    },
+    "planner_observation": "Rocket drawing completed in a fresh rgbPaint document, visibly shown in the canvas. The drawing was saved and the output file independently verified at projects"
+  },
+  "tools": [
+    "apps_list",
+    "app_open",
+    "paint_select",
+    "draw_path",
+    "paint_save",
+    "window_observe"
+  ],
+  "saved_document": {
+    "path": "projects/desktop-control/outputs/drawing-ba006b6591d6.png",
+    "sha256": "96e14b0e435f171db4e3ba6199f3a1af132eb21a1f6a183251f51d89c4fecc96",
+    "bytes": 1586,
+    "ink_pixels": 783,
+    "file_verified": true,
+    "semantic_shape_verified": false
+  },
+  "desktop_leases_after": 0,
+  "daemon_epoch_unchanged": true
+}

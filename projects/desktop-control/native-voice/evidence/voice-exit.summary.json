@@ -1,0 +1,29 @@
+{
+  "gpt_live_1_voice_exit": true,
+  "scope": "self_close_only",
+  "user_confirmed_spoken_shortcut_count": true,
+  "opens_or_controls_other_apps": false,
+  "spoken_command_tested_with_real_microphone": false,
+  "heard_goodbye_validated": false,
+  "synthetic_native_exit": {
+    "passed": true,
+    "elapsed_seconds": 4.68,
+    "running_after_cleanup": false,
+    "frames": 66
+  },
+  "correction_window_seconds": 0.9,
+  "goodbye_failure_deadline_seconds": 15,
+  "ordinary_stop_does_not_exit": true,
+  "model_calls_in_software_checks": 0,
+  "microphone_or_playback_started_in_software_checks": false,
+  "software_tests": {
+    "native_on_arm64": 34,
+    "full_suite": 661,
+    "optional_skips": 15
+  },
+  "source_sha256": {
+    "main.py": "2733b1bb2c9c5d4e9c944cf9f79f30266806a35c02290f96dc0b7d70f1dcd4ea",
+    "desktop_info.py": "9aeaab96e34ae89efe2ba18e113dcab7f8eee1f56b1183a9fd9225b5fd6b80a6",
+    "voice_exit.py": "816b65e68fbd3f27d1755ebe42371b5c10417f5cec44cbe6696122220bf3c0d9"
+  }
+}

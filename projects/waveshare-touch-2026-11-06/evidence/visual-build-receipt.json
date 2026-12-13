@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "kernel": "7.0.0-g122c2c22d838",
+  "sources": {
+    "driver/Makefile": "b105c7d8c8d3518176f49bd9fca27393d3164f01cd7cdd46bbe444830987b806",
+    "driver/torque_goodix_trial.c": "f1115ff408771d89fb34f9609e2eb05cee73c2b1f60c98fb8f24f960da5d347a",
+    "driver/gt911_protocol.h": "78312d15b000201770cbca5d5b5a853236ab486e02df192fd6f75c7c762e5ddc",
+    "probe.py": "4f775dbb1c54bf325b4aa36d4f2669790bd18b14ec2fbd577bddd5b877ce6061",
+    "trial.py": "090ed8f65e1f97b8524579670f5556a490674fc9267ff9120a12c55776c8b229",
+    "build_trial.py": "6ddcfce1f738bf5ecce9fc87cd9864abae1732a69c42a8ba24f586cb4c888bd5",
+    "visual.py": "cc8cdfca889977bba9baaf1bfb27d4cdcce8b188a30dcf7d68eefc3320a56c5d",
+    "visual_bridge.py": "8a5b72fd9a7445d5af3ce790b4ae5e0f79d237b074c879c51ea596dc2d236788"
+  },
+  "module": "build/torque_goodix_trial.ko",
+  "module_sha256": "0ea1c78201a352d989a675cf3dab2a87176cd78f4a7fad608c9d5f1e40829799",
+  "module_bytes": 79904,
+  "vermagic": "7.0.0-g122c2c22d838 SMP preempt mod_unload aarch64",
+  "aliases": [
+    "i2c:torque_gt911_trial"
+  ],
+  "dependencies": "",
+  "command": [
+    "/home/arduino/torque/projects/waveshare-2-8-dsi/.tools/usr/bin/make",
+    "-C",
+    "/home/arduino/torque/projects/waveshare-2-8-dsi/.tools/usr/src/linux-headers-7.0.0-g122c2c22d838",
+    "M=/home/arduino/torque/projects/waveshare-touch-2026-11-06/build",
+    "ARCH=arm64",
+    "CROSS_COMPILE=/home/arduino/torque/projects/waveshare-2-8-dsi/.tools/usr/bin/aarch64-linux-gnu-",
+    "CC=/home/arduino/torque/projects/waveshare-2-8-dsi/.tools/usr/bin/aarch64-linux-gnu-gcc",
+    "HOSTCC=/home/arduino/torque/projects/waveshare-2-8-dsi/.tools/usr/bin/aarch64-linux-gnu-gcc",
+    "-j1",
+    "modules"
+  ],
+  "loaded": false,
+  "installed": false
+}

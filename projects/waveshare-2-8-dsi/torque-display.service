@@ -1,0 +1,16 @@
+[Unit]
+Description=Torque Waveshare display initialization
+After=systemd-udev-trigger.service
+Before=display-manager.service
+ConditionPathExists=/sys/firmware/devicetree/base/chosen/torque,dsi-trial
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 -I /usr/local/libexec/torque-display-start.py
+RemainAfterExit=yes
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+
+[Install]
+WantedBy=multi-user.target

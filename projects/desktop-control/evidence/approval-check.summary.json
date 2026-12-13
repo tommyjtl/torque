@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "simulated_human_tapped_native_allow": true,
+  "simulated_human_tapped_native_deny": false,
+  "scoped_pending_cancellation_confirmed": false,
+  "authorized_click_received_by_fixture": true,
+  "result_has_operation_receipt": true,
+  "denied_before_dispatch": false,
+  "model_calls": 0,
+  "microphone_opened": false,
+  "synthetic_only": true,
+  "owned_fixture_closed": true,
+  "pending_approvals_after": 0,
+  "desktop_leases_after": 0
+}

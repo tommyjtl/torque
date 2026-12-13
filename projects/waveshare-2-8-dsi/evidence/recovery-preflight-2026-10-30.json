@@ -1,0 +1,10 @@
+{
+  "state": "READY_FOR_CONTROL_REHEARSAL",
+  "trial_id": "fb529266fba1a25a",
+  "selected_entry": "3e660e15577e4d88ad85a3673a183368-7.0.0-g122c2c22d838.conf",
+  "one_shot": null,
+  "persistent_default_override": null,
+  "control_marker": null,
+  "protected_files_unchanged": true,
+  "display_activated": false
+}

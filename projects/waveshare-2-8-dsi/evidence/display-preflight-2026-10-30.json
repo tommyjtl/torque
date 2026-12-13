@@ -1,0 +1,19 @@
+{
+  "phase": "READY_FOR_DISPLAY_BOOT",
+  "live": {
+    "linux_boot_id": "4f115950-d5c9-4b3d-9304-c417c6d3e69e",
+    "kernel": "7.0.0-g122c2c22d838",
+    "selected_entry": "3e660e15577e4d88ad85a3673a183368-7.0.0-g122c2c22d838.conf",
+    "runtime_one_shot": null,
+    "stored_one_shot": null,
+    "trial_marker": null,
+    "module_loaded": false,
+    "panel_clients": [],
+    "dsi_connectors": [],
+    "backlights": [],
+    "framebuffers": [],
+    "display_manager": "ActiveState=active\nSubState=running",
+    "physical_image_confirmed": false
+  },
+  "protected_files_unchanged": true
+}

@@ -46,7 +46,8 @@ The daemon owns execution and serialization. CLI and interactive forms call the
 same operations and expose the same outcomes.
 
 The user subsequently chose revised interruption behavior: Ctrl-C during active
-chat cancels the turn and managed programs, then returns to the prompt. Ctrl-C
+chat cancels the turn and managed programs, resets managed outputs, then returns
+to the prompt. Ctrl-C
 at the prompt clears input; `/exit` and Ctrl-D leave chat. SSH disconnection still
 detaches. Cancellation preserves completed effects; reset additionally restores
 managed hardware defaults. One-shot ask/attach cancel and exit on Ctrl-C.
@@ -201,6 +202,13 @@ reset, uninstall and deployment recovery.
    and report results. Leave the reset phase only after writes and verification
    have settled or the bounded operation has failed.
 
+With animated session cues, the binary standby frame is the verified cleanup
+checkpoint. A successful default reset clears the renderer's completed-state
+marker; the next tick after maintenance ends resumes Heart Pulse. Retained blank
+and reset failures keep their rendering gates. See the
+[status reset contract](2026-10-25-status-animations.md#explicit-reset) and
+[2026-10-29 correction](../journal/2026-10-29-reset-resumes-idle-animation.md).
+
 Both variants are repeatable and converge on the requested output state. Reset
 does not reset command counters or invent a new MCU boot. Standby means local
 readiness, not successful cloud authentication. Software readback does not prove
@@ -210,7 +218,7 @@ the physical LEDs were observed.
 
 | Component | Default action | Verification |
 |---|---|---|
-| Matrix playback and retained scene | Stop playback; clear retained intent; restore standby, or retain blank with `--blank` | Playback stopped and framebuffer matches the selected target |
+| Matrix playback and retained scene | Stop playback; clear retained intent; verify standby checkpoint and resume idle status, or retain blank with `--blank` | Checkpoint stopped and matching; live idle acceptance checks changing Heart Pulse frames |
 | MCU RGB LEDs 3 and 4 | All channels off | Valid GPIO readback for both LEDs |
 | Torque-managed output programs | Cancel/stop and release ownership | Task/process completion and coordinator ownership state |
 | Linux user RGB LED | Include only after Torque has an ownership/restoration adapter; restore saved brightness/triggers if claimed | Sysfs state; otherwise report unmanaged/skipped |

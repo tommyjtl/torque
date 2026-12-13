@@ -1,0 +1,79 @@
+{
+  "date": "2026-11-07",
+  "app": "rgbPaint",
+  "package_version": "0.8.7-7",
+  "runs": [
+    {
+      "run_id": "5a1573f8635d43a9a21b1b57ea14a8f1",
+      "status": "passed",
+      "elapsed_seconds": 7.839,
+      "detected_canvas": [
+        177,
+        134,
+        360,
+        240
+      ],
+      "saved_pixels": {
+        "ink_pixels": 616,
+        "path_sample_coverage": 1.0,
+        "width": 360,
+        "height": 240
+      },
+      "saved_sha256": "32e82eb512e585cad474f72ccda5063fb6fa1b69663d5a1759b003b3974289f2",
+      "closed": true,
+      "input_released": true
+    },
+    {
+      "run_id": "d01a8b62d8e049a381ee9237c9ea57d3",
+      "status": "passed",
+      "elapsed_seconds": 7.64,
+      "detected_canvas": [
+        177,
+        134,
+        360,
+        240
+      ],
+      "saved_pixels": {
+        "ink_pixels": 616,
+        "path_sample_coverage": 1.0,
+        "width": 360,
+        "height": 240
+      },
+      "saved_sha256": "32e82eb512e585cad474f72ccda5063fb6fa1b69663d5a1759b003b3974289f2",
+      "closed": true,
+      "input_released": true
+    },
+    {
+      "run_id": "de2068ddb4ed4a95ada91dc73d94c2e8",
+      "status": "passed",
+      "elapsed_seconds": 7.407,
+      "detected_canvas": [
+        177,
+        134,
+        360,
+        240
+      ],
+      "saved_pixels": {
+        "ink_pixels": 616,
+        "path_sample_coverage": 1.0,
+        "width": 360,
+        "height": 240
+      },
+      "saved_sha256": "32e82eb512e585cad474f72ccda5063fb6fa1b69663d5a1759b003b3974289f2",
+      "closed": true,
+      "input_released": true
+    }
+  ],
+  "median_seconds": 7.64,
+  "identical_saved_images": true,
+  "registry_entries": 52,
+  "prototype_model_calls": 0,
+  "manual_coordinate_selection": false,
+  "system_package_installed": false,
+  "remaining_experiment_windows": [],
+  "torque_active": false,
+  "pending_approvals": 0,
+  "device_ready": true,
+  "daemon_epoch": "4e3a831b2c5e45f585b6c0f878515e78",
+  "release_id": "0.2.0-fb7e73a14acb"
+}

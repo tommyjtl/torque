@@ -1,0 +1,15 @@
+{
+  "release_id": "0.2.0-d636f5ec077b",
+  "update_committed": true,
+  "new_daemon_epoch": true,
+  "mcu_boot_unchanged": true,
+  "boot_default_preserved": true,
+  "service_configuration_preserved": true,
+  "configuration_files_unchanged": true,
+  "unit_security_and_boot_enablement_unchanged": true,
+  "model_unchanged": true,
+  "normal_torque_policy_unchanged": true,
+  "project_hashes_match": true,
+  "desktop_tasks_after": 0,
+  "pending_approvals_after": 0
+}

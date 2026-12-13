@@ -8,7 +8,8 @@ from unittest.mock import Mock
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT/'packages/device/src'), str(ROOT/'packages/session/src')]
 from torque import Frame
-from torque.animations import heart_pulse, half_helix
+from torque.media_status import standby_clip
+from torque.animations import heart_pulse, half_helix, error_pulse
 from torque.device import Device
 from torque.status_display import StatusDisplay
 
@@ -71,20 +72,37 @@ class StatusDisplayTests(unittest.TestCase):
         self.assertGreater(inner[18], inner[14])
         self.assertEqual(inner[14], inner[0])
 
-    def test_warm_transitions_send_one_command_and_warnings_stop_playback(self):
+    def test_error_block_is_uniform_three_by_three_with_the_idle_beat_timing(self):
+        expected = {(x, y) for y in range(2, 5) for x in range(5, 8)}
+        for peak in (1, 3, 5, 7):
+            frames = error_pulse(peak)
+            self.assertEqual(len(frames), 28)
+            for frame, heart in zip(frames, heart_pulse(peak)):
+                self.assertEqual(frame.bits, 3)
+                self.assertEqual({(i % 13, i // 13) for i, value in enumerate(frame.pixels) if value}, expected)
+                self.assertEqual({value for value in frame.pixels if value}, {heart.pixels[45]})
+        levels = [frame.pixels[45] for frame in error_pulse(5)]
+        self.assertGreater(levels[5], levels[18])
+        self.assertGreater(levels[18], levels[14])
+
+    def test_warm_transitions_use_cached_clips_and_waiting_stops_playback(self):
         self.display.show('standby')
         matrix = self.board.matrix
         self.assertEqual(matrix.calls[:4], [('load',28,50),('cache',1),('load',24,40),('cache',2)])
-        self.assertEqual(matrix.clips[1], (heart_pulse(5),50))
+        self.assertEqual(matrix.clips[1], (standby_clip(),50))
         self.assertEqual(matrix.clips[2], (half_helix(5),40))
+        self.assertEqual(matrix.clips[3], (error_pulse(5),50))
         self.assertEqual(matrix.calls[-1], ('play',1,0))
         matrix.calls.clear()
         self.display.show('working')
         self.assertEqual(matrix.calls, [('play',2,0)])
-        for state in ('waiting', 'error'):
-            self.display.show(state)
-            self.assertFalse(matrix.playing)
-            self.assertEqual(matrix.frame, Frame.from_rows(self.frames[state]))
+        matrix.calls.clear()
+        self.display.show('error')
+        self.assertEqual(matrix.calls, [('play',3,0)])
+        self.assertTrue(matrix.playing)
+        self.display.show('waiting')
+        self.assertFalse(matrix.playing)
+        self.assertEqual(matrix.frame, Frame.from_rows(self.frames['waiting']))
         matrix.calls.clear()
         self.display.show('standby')
         self.assertEqual(matrix.calls, [('play',1,0)])
@@ -105,18 +123,18 @@ class DeviceStatusTests(unittest.TestCase):
 
     def test_program_can_replace_all_slots_and_status_reloads_after_release(self):
         self.device.render()
-        self.assertEqual(len(self.board.matrix.calls), 5)
+        self.assertEqual(len(self.board.matrix.calls), 7)
         self.device.render()
-        self.assertEqual(len(self.board.matrix.calls), 5)  # No work on repeated telemetry.
+        self.assertEqual(len(self.board.matrix.calls), 7)  # No work on repeated telemetry.
         self.device.request('gallery', 'acquire', {})
         self.board.matrix.clips = {i:('foreground',25) for i in range(1,10)}
         self.device.set_state('working')
         self.device.render()
-        self.assertEqual(len(self.board.matrix.calls), 5)
+        self.assertEqual(len(self.board.matrix.calls), 7)
         self.device.request('gallery', 'release', {})
         self.assertEqual(self.board.matrix.calls[-1], ('play',2,0))
         self.assertEqual(self.board.matrix.clips[2], (half_helix(5),40))
-        self.assertEqual(len([c for c in self.board.matrix.calls if c[0]=='load']), 4)
+        self.assertEqual(len([c for c in self.board.matrix.calls if c[0]=='load']), 6)
 
     def test_retained_scene_maintenance_and_reset_fault_block_every_status_write(self):
         for gate, value in (('intent', {'retained':True}), ('maintenance', True), ('reset_fault', True)):
@@ -137,19 +155,6 @@ class DeviceStatusTests(unittest.TestCase):
         self.device.render()
         self.assertEqual(replacement.matrix.calls[:2], [('load',28,50),('cache',1)])
         self.assertEqual(replacement.matrix.calls[-1], ('play',1,0))
-
-    def test_reset_standby_remains_stopped_until_normal_status_changes(self):
-        self.device.render()
-        self.board.matrix.draw(Frame.from_rows(self.device.frames['standby']))
-        self.device.state = self.device.rendered = 'standby'  # Successful reset contract.
-        self.board.matrix.calls.clear()
-        self.device.render()
-        self.assertFalse(self.board.matrix.calls)
-        self.assertFalse(self.board.matrix.playing)
-        self.device.set_state('working')
-        self.device.render()
-        self.assertEqual(self.board.matrix.calls, [('play',2,0)])
-
 
 if __name__ == '__main__':
     unittest.main()

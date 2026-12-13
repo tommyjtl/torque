@@ -1,0 +1,21 @@
+schema_version = 1
+slug = "speech-recognition"
+title = "Local Speech Recognition"
+description = "One local CPU transcription with matching CLI and matrix cues; Enter finishes speaking."
+entrypoint = "main.py"
+
+[modes.run]
+args = ["--live", "--runtime-dir", "{workspace}/projects/zipformer-cpu"]
+requires = ["daemon", "matrix-grayscale"]
+
+[modes.preview]
+args = []
+requires = []
+
+[modes.check]
+args = ["--check", "--runtime-dir", "{workspace}/projects/zipformer-cpu"]
+requires = []
+
+[modes.replay]
+args = ["--runtime-dir", "{workspace}/projects/zipformer-cpu", "--replay"]
+requires = []

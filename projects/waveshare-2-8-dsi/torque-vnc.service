@@ -1,0 +1,21 @@
+[Unit]
+Description=Torque password-protected LAN screen sharing
+After=network-online.target display-manager.service torque-display.service
+Wants=network-online.target
+Requires=display-manager.service
+ConditionPathExists=/sys/firmware/devicetree/base/chosen/torque,dsi-trial
+ConditionPathExists=/var/lib/torque-display/vnc.passwd
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 -I /usr/local/libexec/torque-vnc-lan.py
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+UMask=0077
+
+[Install]
+WantedBy=graphical.target

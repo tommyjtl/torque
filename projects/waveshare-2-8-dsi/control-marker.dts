@@ -1,0 +1,11 @@
+// An inert boot marker. This changes no device or hardware configuration.
+/dts-v1/;
+/plugin/;
+/ {
+	fragment@0 {
+		target-path = "/chosen";
+		__overlay__ {
+			torque,dsi-control = "waveshare-2-8-control-v1";
+		};
+	};
+};

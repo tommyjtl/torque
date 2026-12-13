@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Screen Orientation
+Comment=Choose the Waveshare screen orientation for the next desktop login
+Exec=/usr/bin/python3 /home/arduino/.local/bin/screen-orientation --gui
+Icon=preferences-desktop-display
+Terminal=false
+Categories=Settings;HardwareSettings;

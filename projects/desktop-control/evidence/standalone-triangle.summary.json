@@ -1,0 +1,40 @@
+{
+  "passed": true,
+  "model": "MiniMaxAI/MiniMax-M3.1-Flash",
+  "model_calls": 7,
+  "elapsed_seconds": 21.38,
+  "synthetic_live_events": true,
+  "openai_model_calls": 0,
+  "microphone_opened": false,
+  "playback_started": false,
+  "last_stop": null,
+  "cleanup_completed": true,
+  "result": {
+    "runtime_records": {
+      "saved_document": {
+        "path": "projects/desktop-control/outputs/drawing-2fb9797d5281.png",
+        "file_verified": true,
+        "semantic_shape_verified": false
+      }
+    },
+    "planner_observation": "rgbPaint was opened, a centered triangle was drawn, and the drawing was saved and file-verified at projects/desktop-control/outputs/drawing-2fb9797d5281.png. Th"
+  },
+  "tools": [
+    "apps_list",
+    "app_open",
+    "paint_select",
+    "window_observe",
+    "draw_path",
+    "paint_save"
+  ],
+  "saved_document": {
+    "path": "projects/desktop-control/outputs/drawing-2fb9797d5281.png",
+    "sha256": "c513fbb2c2e91ea013c5b1ac60c4e630bb361ede254aad080a8d89426f8e4fae",
+    "bytes": 1132,
+    "ink_pixels": 594,
+    "file_verified": true,
+    "semantic_shape_verified": false
+  },
+  "desktop_leases_after": 0,
+  "daemon_epoch_unchanged": true
+}

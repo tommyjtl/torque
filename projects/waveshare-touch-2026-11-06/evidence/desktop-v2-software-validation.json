@@ -1,0 +1,8 @@
+{
+  "tests": 536,
+  "skipped": 15,
+  "result": "OK",
+  "on_board_synthetic_cases": 3,
+  "actual_desktop_touch_tested": false,
+  "kernel_module_changed": false
+}

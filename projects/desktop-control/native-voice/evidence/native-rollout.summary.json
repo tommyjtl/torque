@@ -1,0 +1,48 @@
+{
+  "date": "2026-11-08",
+  "display": [
+    640,
+    480
+  ],
+  "native_window_running": true,
+  "left_idle": true,
+  "selected_output_at_idle": "bluetooth",
+  "native_manual_acceptance": "deferred_by_user",
+  "synthetic_hold_returned_idle": true,
+  "synthetic_tap_started_demo": true,
+  "synthetic_cross_closed_demo": true,
+  "focus_preserved_through_synthetic_controls": true,
+  "short_caption_input_regions": [
+    [
+      10,
+      18,
+      44,
+      44
+    ],
+    [
+      432,
+      18,
+      44,
+      44
+    ]
+  ],
+  "idle_cpu_pct_one_core": 4.5,
+  "audio_and_transcripts_saved": false,
+  "model_sessions_started_by_agent": 0,
+  "torque_epoch": "c576272fb4494a37b85038f91ead0f89",
+  "torque_release": "0.2.0-fb7e73a14acb",
+  "device_ready": true,
+  "services_changed": false,
+  "firmware_commands_issued": false,
+  "source_sha256": {
+    "main.py": "14dfcb8f0a3ab4a008e3ae760d089264e085019d99e8633f9e66bfd9a3358791",
+    "overlay_state.py": "d1ee33d57c1b9f706b5d5e342bfe3d8e589f7627be32e456b6fd26de64044dd3",
+    "install_launcher.py": "1f2de8b126dddadca2c5175a205fe892e811eca5337e91040bad2f1dbb259280"
+  },
+  "software_tests": {
+    "native_mac": 11,
+    "native_arm64": 11,
+    "full_suite": 638,
+    "optional_skips": 15
+  }
+}

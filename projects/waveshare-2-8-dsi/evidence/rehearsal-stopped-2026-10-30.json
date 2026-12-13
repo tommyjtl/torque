@@ -1,0 +1,12 @@
+{
+  "phase": "CONTROL_STAGED",
+  "initial_boot_id": "4d569868-9569-4946-a124-f5b084f3d347",
+  "initial_health": {
+    "daemon_epoch": "d3c59a6356f049049e0e356f6b16b6f4",
+    "mcu_boot_id": 1728290906,
+    "release_id": "0.2.0-9ed93a142a1d",
+    "device_ready": true,
+    "arduino_boot_default": "/var/lib/torque/device/uno-q/controller"
+  },
+  "helper_sha256": "9936f7b50a2939944e01d3a05ff0d0e665c59fc62a02e402d486fa060431ec67"
+}

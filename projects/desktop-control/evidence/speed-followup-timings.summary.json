@@ -1,0 +1,126 @@
+{
+  "session_log": "20261109T055631Z-99a2765476c140b8b44e0d8056e3be4a.jsonl",
+  "planner_calls": 10,
+  "planner_total_ms": 21733.685,
+  "http_total_ms": 15682.685,
+  "tool_calls": 10,
+  "tool_total_ms": 5929.829,
+  "per_tool": [
+    {
+      "task_id": "f507b03ede2241ecb81a5a505563a73e",
+      "tool": "windows_list",
+      "source": "prefill",
+      "elapsed_ms": 78.667,
+      "permission_ms": 1.0934110000562214,
+      "window_metadata_ms": 73.34134300026562
+    },
+    {
+      "task_id": "f507b03ede2241ecb81a5a505563a73e",
+      "tool": "apps_list",
+      "source": "planner",
+      "call": 1,
+      "elapsed_ms": 457.293,
+      "permission_ms": 2.1922900000390655
+    },
+    {
+      "task_id": "f507b03ede2241ecb81a5a505563a73e",
+      "tool": "app_open",
+      "source": "planner",
+      "call": 2,
+      "elapsed_ms": 1251.428,
+      "capture_ms": 166.098,
+      "decode_ms": 162.157,
+      "paper_ms": 18.79,
+      "input_ms": 17.73,
+      "permission_ms": 2.216770000359247,
+      "window_metadata_ms": 83.58367900018493,
+      "checkpoint_ms": 15.78437100033625
+    },
+    {
+      "task_id": "d6342bfbf7a54180a8496cab4bc91d0b",
+      "tool": "windows_list",
+      "source": "prefill",
+      "elapsed_ms": 75.0,
+      "permission_ms": 1.087316000393912,
+      "window_metadata_ms": 69.78366200019082
+    },
+    {
+      "task_id": "d6342bfbf7a54180a8496cab4bc91d0b",
+      "tool": "window_observe",
+      "source": "planner",
+      "call": 4,
+      "elapsed_ms": 328.057,
+      "capture_ms": 64.764,
+      "decode_ms": 10.358,
+      "paper_ms": 15.011,
+      "permission_ms": 1.1283070002718887,
+      "window_metadata_ms": 155.65214299977015,
+      "checkpoint_ms": 17.526279000321665
+    },
+    {
+      "task_id": "d6342bfbf7a54180a8496cab4bc91d0b",
+      "tool": "paint_select",
+      "source": "planner",
+      "call": 5,
+      "elapsed_ms": 726.608,
+      "capture_ms": 104.474,
+      "decode_ms": 15.843,
+      "paper_ms": 14.343,
+      "input_ms": 85.03,
+      "permission_ms": 1.48472099999708,
+      "window_metadata_ms": 310.21857999985514,
+      "checkpoint_ms": 6.508322000172484
+    },
+    {
+      "task_id": "d6342bfbf7a54180a8496cab4bc91d0b",
+      "tool": "draw_path",
+      "source": "planner",
+      "call": 6,
+      "elapsed_ms": 1710.219,
+      "capture_ms": 119.664,
+      "decode_ms": 19.279,
+      "paper_ms": 17.912,
+      "input_ms": 1173.035,
+      "permission_ms": 2.2901030001776235,
+      "window_metadata_ms": 177.2084790000008,
+      "checkpoint_ms": 16.023320000385866
+    },
+    {
+      "task_id": "8248a35c1bdc495096277d24fc0f89ae",
+      "tool": "windows_list",
+      "source": "prefill",
+      "elapsed_ms": 74.21,
+      "permission_ms": 0.8818420001261984,
+      "window_metadata_ms": 69.28014899995105
+    },
+    {
+      "task_id": "8248a35c1bdc495096277d24fc0f89ae",
+      "tool": "window_observe",
+      "source": "planner",
+      "call": 8,
+      "elapsed_ms": 344.882,
+      "capture_ms": 61.126,
+      "decode_ms": 9.453,
+      "paper_ms": 18.651,
+      "permission_ms": 1.4335719997689012,
+      "window_metadata_ms": 165.56183800003055,
+      "checkpoint_ms": 16.766193999956158
+    },
+    {
+      "task_id": "8248a35c1bdc495096277d24fc0f89ae",
+      "tool": "paint_save",
+      "source": "planner",
+      "call": 9,
+      "elapsed_ms": 883.465,
+      "capture_ms": 109.393,
+      "decode_ms": 18.719,
+      "paper_ms": 17.462,
+      "input_ms": 103.299,
+      "permission_ms": 1.3657580002472969,
+      "window_metadata_ms": 301.5677359999245,
+      "checkpoint_ms": 5.320425999798317
+    }
+  ],
+  "all_three_tasks_finished": true,
+  "journal_closed": true
+}

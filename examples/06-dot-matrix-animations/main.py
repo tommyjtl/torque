@@ -10,7 +10,7 @@ import sys
 import time
 from xml.sax.saxutils import escape
 from torque import Board, Frame
-from torque.animations import half_helix, heart_pulse
+from torque.animations import half_helix, heart_pulse, echo_ring
 from torque.input import Keypad, KeypadUnavailable, KeypadBusy, KeypadDisconnected, input_capabilities
 
 
@@ -62,17 +62,6 @@ def field_frames(peak, count, field):
 
 def pulse(distance, radius, width=1):
     return max(0, 1 - abs(distance - radius) / width)
-
-
-def echo_ring(peak):
-    """A centered diamond ripple followed by a weaker echo."""
-    def field(step, x, y):
-        distance = abs(x - 2) + abs(y - 2)
-        radius = 7 * step / 32
-        lead = pulse(distance, radius)
-        echo = 0.45 * pulse(distance, radius - 1.75) if radius >= 1.75 else 0
-        return max(lead, echo) * (1 - 0.06 * distance)
-    return field_frames(peak, 32, field)
 
 
 def origin_wave(peak):

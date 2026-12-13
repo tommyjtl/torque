@@ -2,8 +2,31 @@
 
 **Date:** 2026-10-30, America/Los_Angeles
 
-**Status:** Draft for review. No CLI behavior, runtime or firmware is changed by
-this document.
+**Status:** Normalized model/tool activity and bounded daemon snapshots are
+implemented in the enhanced frontend, deployed in `0.2.0-a9d389589d8d`.
+The original presenter retains the purple spinner. Live managed-program output
+remains proposed. See the [terminal guide](../terminal-ui.md) and
+[verified rollout](../journal/2026-11-01-conversation-ui-uno-q-rollout.md).
+
+The user narrowed the immediate scope to a simple spinner and selected purple
+styling. V1 uses existing output/tool boundaries, keeps assistant deltas and
+approval authority intact, and adds no daemon activity contract. Its timer is
+the frontend's observed wait duration; total daemon turn timing on attach still
+belongs to the broader activity contract described here.
+V1 adds no new activity flags. Options such as `--quiet` and explicit plain
+phase logging remain proposals in the later rendering design below.
+
+The separate [terminal polish proposal](2026-10-31-cli-tui-polish.md) covers
+framework choice, the editor/status layout and integration with voice input.
+
+On 2026-11-01 the user requested verbose activity again in the separate local
+conversation-layout experiment, including actual calls. That prototype now
+renders bounded native model lifecycle and host read-only tool events with
+paths, result counts, timing and available usage. It does not implement the
+production daemon snapshot/attach contract below and does not enable writes,
+shell execution or board actions. This local experiment preceded the production
+integration recorded above. See the
+[local activity verification](../journal/2026-11-01-local-activity-preview.md).
 
 ## Intended experience
 

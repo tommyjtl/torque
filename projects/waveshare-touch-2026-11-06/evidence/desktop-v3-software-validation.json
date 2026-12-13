@@ -1,0 +1,9 @@
+{
+  "tests": 544,
+  "skipped": 15,
+  "result": "OK",
+  "headless_cases": 3,
+  "actual_v3_first_touch_tested": false,
+  "strict_count_gate_preserved": true,
+  "kernel_module_changed": false
+}

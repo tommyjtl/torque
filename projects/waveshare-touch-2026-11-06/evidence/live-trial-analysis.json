@@ -1,0 +1,268 @@
+{
+  "evidence_source": "Copied complete original JSON from the board after the user-run trial",
+  "source_file": "live-trial.json",
+  "source_sha256": "4d211d84699b56c35a2903642d7267c7c6a8f7a00c1263c262e461280f2b3223",
+  "capture_summary": {
+    "frames": 42,
+    "downs_seen": 8,
+    "releases_seen": 8,
+    "dropped_reports": 0,
+    "max_contacts": 1,
+    "active_at_end": 0,
+    "native_bounds_xyxy": [
+      11,
+      0,
+      476,
+      595
+    ],
+    "partial_bytes_at_end": 0,
+    "elapsed_seconds": 30.80756466899993,
+    "driver_stats": "polls=1240 reports=147 errors=0 ack_errors=0 halted=0"
+  },
+  "physical_target_native_medians_xy": {
+    "top-left": [
+      474,
+      552
+    ],
+    "top-right": [
+      11,
+      595
+    ],
+    "bottom-right": [
+      14.0,
+      22.5
+    ],
+    "bottom-left": [
+      471.0,
+      27.5
+    ],
+    "center": [
+      233,
+      337
+    ]
+  },
+  "current_xrandr_observation": {
+    "output": "DSI-1",
+    "screen_size": [
+      640,
+      480
+    ],
+    "mode": [
+      480,
+      640
+    ],
+    "rotation": "left"
+  },
+  "candidate_transforms_ranked": [
+    {
+      "swap_axes": false,
+      "invert_x": true,
+      "invert_y": true,
+      "mean_squared_normalized_corner_distance": 0.007034925582979339,
+      "mapped_corner_medians": {
+        "top-left": [
+          0.010438,
+          0.13615
+        ],
+        "top-right": [
+          0.977035,
+          0.068858
+        ],
+        "bottom-right": [
+          0.970772,
+          0.964789
+        ],
+        "bottom-left": [
+          0.016701,
+          0.956964
+        ]
+      }
+    },
+    {
+      "swap_axes": false,
+      "invert_x": true,
+      "invert_y": false,
+      "mean_squared_normalized_corner_distance": 0.8654073825469857,
+      "mapped_corner_medians": {
+        "top-left": [
+          0.010438,
+          0.86385
+        ],
+        "top-right": [
+          0.977035,
+          0.931142
+        ],
+        "bottom-right": [
+          0.970772,
+          0.035211
+        ],
+        "bottom-left": [
+          0.016701,
+          0.043036
+        ]
+      }
+    },
+    {
+      "swap_axes": true,
+      "invert_x": false,
+      "invert_y": false,
+      "mean_squared_normalized_corner_distance": 0.9015211890230491,
+      "mapped_corner_medians": {
+        "top-left": [
+          0.86385,
+          0.989562
+        ],
+        "top-right": [
+          0.931142,
+          0.022965
+        ],
+        "bottom-right": [
+          0.035211,
+          0.029228
+        ],
+        "bottom-left": [
+          0.043036,
+          0.983299
+        ]
+      }
+    },
+    {
+      "swap_axes": true,
+      "invert_x": false,
+      "invert_y": true,
+      "mean_squared_normalized_corner_distance": 0.9015211890230491,
+      "mapped_corner_medians": {
+        "top-left": [
+          0.86385,
+          0.010438
+        ],
+        "top-right": [
+          0.931142,
+          0.977035
+        ],
+        "bottom-right": [
+          0.035211,
+          0.970772
+        ],
+        "bottom-left": [
+          0.043036,
+          0.016701
+        ]
+      }
+    },
+    {
+      "swap_axes": true,
+      "invert_x": true,
+      "invert_y": false,
+      "mean_squared_normalized_corner_distance": 0.9312551483344732,
+      "mapped_corner_medians": {
+        "top-left": [
+          0.13615,
+          0.989562
+        ],
+        "top-right": [
+          0.068858,
+          0.022965
+        ],
+        "bottom-right": [
+          0.964789,
+          0.029228
+        ],
+        "bottom-left": [
+          0.956964,
+          0.983299
+        ]
+      }
+    },
+    {
+      "swap_axes": true,
+      "invert_x": true,
+      "invert_y": true,
+      "mean_squared_normalized_corner_distance": 0.9312551483344733,
+      "mapped_corner_medians": {
+        "top-left": [
+          0.13615,
+          0.010438
+        ],
+        "top-right": [
+          0.068858,
+          0.977035
+        ],
+        "bottom-right": [
+          0.964789,
+          0.970772
+        ],
+        "bottom-left": [
+          0.956964,
+          0.016701
+        ]
+      }
+    },
+    {
+      "swap_axes": false,
+      "invert_x": false,
+      "invert_y": true,
+      "mean_squared_normalized_corner_distance": 0.9673689548105368,
+      "mapped_corner_medians": {
+        "top-left": [
+          0.989562,
+          0.13615
+        ],
+        "top-right": [
+          0.022965,
+          0.068858
+        ],
+        "bottom-right": [
+          0.029228,
+          0.964789
+        ],
+        "bottom-left": [
+          0.983299,
+          0.956964
+        ]
+      }
+    },
+    {
+      "swap_axes": false,
+      "invert_x": false,
+      "invert_y": false,
+      "mean_squared_normalized_corner_distance": 1.8257414117745432,
+      "mapped_corner_medians": {
+        "top-left": [
+          0.989562,
+          0.86385
+        ],
+        "top-right": [
+          0.022965,
+          0.931142
+        ],
+        "bottom-right": [
+          0.029228,
+          0.035211
+        ],
+        "bottom-left": [
+          0.983299,
+          0.043036
+        ]
+      }
+    }
+  ],
+  "candidate_normalized_matrix": [
+    -1,
+    0,
+    1,
+    0,
+    -1,
+    1,
+    0,
+    0,
+    1
+  ],
+  "mapping_status": "Inferred from timed target labels, not visually calibrated or applied",
+  "physical_multitouch_tested": false,
+  "persistent_activation_performed": false,
+  "protected_baseline_preserved": true,
+  "trial_removed": true,
+  "kernel_taint_before": "4096",
+  "kernel_taint_after": "4096"
+}

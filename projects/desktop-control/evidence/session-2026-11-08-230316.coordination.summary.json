@@ -1,0 +1,31 @@
+{
+  "source_log": "20261109T070316Z-f812f555150349a0a622d28c1e743789.jsonl",
+  "spoken_text_retained": false,
+  "program_changes": false,
+  "live_error_count": 0,
+  "drawing": {
+    "dispatched_at_s": 42.71,
+    "cancellation_report_at_s": 54.475,
+    "fact": "Drawing input completed before later cancellation; cancellation does not undo it."
+  },
+  "terminal": {
+    "task_started_at_s": 228.854,
+    "voice_started_at_s": 233.389,
+    "input_operation_completed_at_s": 235.613,
+    "final_result_sent_at_s": 238.526,
+    "final_result_accepted_at_s": 239.137,
+    "fact": "Voice output began before command input completed and before final result was delivered."
+  },
+  "later_terminal": {
+    "at_s": 266.69,
+    "outcome": "failed after entering input stage",
+    "input_stage_ms": 365.224,
+    "effect_verification": "uncertain; not evidence that no input occurred"
+  },
+  "implementation_gaps": [
+    "Voice can speak before authoritative desktop results arrive.",
+    "Cancellation reports do not include earlier completed action facts.",
+    "A read-only follow-up can overwrite last_result with window metadata.",
+    "Dispatch confirmation and verified command success need distinct spoken meanings."
+  ]
+}

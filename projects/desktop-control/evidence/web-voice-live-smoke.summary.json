@@ -1,0 +1,15 @@
+{
+  "synthetic_microphone": true,
+  "physical_playback_muted": true,
+  "model": "gpt-live-1",
+  "session_started": false,
+  "model_session_attempts": 0,
+  "status": "failed",
+  "error": "page.waitForFunction: Timeout 30000ms exceeded.",
+  "running": false,
+  "finalized": false,
+  "usage": null,
+  "microphone_tracks": 0,
+  "compaction_disabled": false,
+  "browser_errors": []
+}

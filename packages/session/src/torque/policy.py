@@ -1,12 +1,13 @@
 """Host authorization policy. The worker can request effects, not grant them."""
 MODES = ('auto', 'ask', 'full')
 READS = {'read_file', 'list_directory', 'search_files', 'device_snapshot', 'device_capabilities', 'input_capabilities', 'audio_capabilities'}
-ROUTINE = {'write_file', 'run_program', 'matrix_fill', 'matrix_draw', 'matrix_clear', 'matrix_release', 'rgb_set'}
+ROUTINE = {'write_file', 'run_program', 'matrix_fill', 'matrix_draw', 'matrix_clear', 'matrix_release', 'rgb_set','desktop_project'}
 FIELDS = {'read_file': {'path'}, 'list_directory': {'path'}, 'search_files': {'path', 'query'},
           'device_snapshot': set(), 'device_capabilities': set(), 'input_capabilities': set(), 'audio_capabilities': set(), 'write_file': {'path', 'content'},
           'run_program': {'path', 'arguments'}, 'shell': {'command'},
           'matrix_fill': {'on'}, 'matrix_draw': {'rows'}, 'matrix_clear': set(), 'matrix_release': set(),
           'rgb_set': {'led', 'red', 'green', 'blue'}}
+FIELDS.update({name:{'app_id','purpose','seconds'} for name in ('desktop_control','desktop_project')})
 
 
 def mode(value):
@@ -25,6 +26,12 @@ def needs_approval(name, permissions):
 def validate(name, arguments):
     if name not in FIELDS or not isinstance(arguments, dict) or set(arguments) != FIELDS[name]:
         raise ValueError('Invalid tool arguments')
+    if name in ('desktop_control','desktop_project'):
+        if (not isinstance(arguments['app_id'],str) or not 0<len(arguments['app_id'])<=256 or
+                any(ord(c)<32 for c in arguments['app_id']) or not isinstance(arguments['purpose'],str) or
+                not 0<len(arguments['purpose'])<=240 or any(ord(c)<32 for c in arguments['purpose']) or
+                type(arguments['seconds']) is not int or not 1<=arguments['seconds']<=180):raise ValueError('Invalid desktop task scope')
+        if name=='desktop_project' and arguments['app_id']!='project:rgbpaint':raise ValueError('Unknown routine desktop project')
     if name == 'matrix_fill' and type(arguments['on']) is not bool:
         raise ValueError('Matrix on must be boolean')
     if name == 'matrix_draw':

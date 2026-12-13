@@ -1,0 +1,1176 @@
+{
+  "phase": "temporary-input-trial",
+  "before": {
+    "kernel": "7.0.0-g122c2c22d838",
+    "linux_boot_id": "aee47fa3-7ef5-49fd-bd70-3c55e30c2328",
+    "bus": 2,
+    "bus_node": "soc@0/cci@5c1b000/i2c-bus@0",
+    "touch_status": "disabled",
+    "touch_compatible": "goodix,gt911",
+    "touch_clients_present": [],
+    "panel_driver": "ws_touchscreen",
+    "goodix_module_sha256": "4ea464546479a779ef7af57a9fc7e3643812e62c34b06d81f24470ac8b41f1e0",
+    "polling_symbols": {
+      "input_setup_polling": true,
+      "input_set_poll_interval": true,
+      "goodix_ts_work_i2c_poll": true
+    },
+    "protected_hashes": {
+      "/etc/systemd/system/torque.service": "78c105ee13da53cc868841406fd1fa0cca816c28db8376a71162910ca97e6fc4",
+      "/etc/systemd/system/torque-display.service": "7c53f25d8edd584e5bee1df5ea3f2869dd727c9a66bd3e7c1a734134f65730b8",
+      "/etc/systemd/system/torque-vnc.service": "5196c66655506a4a254fc65b251953b8378facf0b619ab294b3b6672d61c3a6d",
+      "/etc/lightdm/lightdm.conf": "8854ea582e8110db8f54c9e677df3c7def319167a385ad42cfe112682c2e503b",
+      "/boot/efi/loader/loader.conf": "90e4c8688e40f4141689f5ae9cb8c6944024daef9beec8b097a36af003f847bb",
+      "/home/arduino/.config/torque/settings.json": "851f6c8c5077caa6ed4828ebf903d7501c14fc0f16e1780cb250ebcdc8ccb209",
+      "/boot/efi/loader/entries/3e660e15577e4d88ad85a3673a183368-6.16.7-g0dd6551ae96b.conf": "39c329c82dd203c086e6b46e21cd81821dde04125cb8b3052a8e8c093190e8c0",
+      "/boot/efi/loader/entries/3e660e15577e4d88ad85a3673a183368-7.0.0-g122c2c22d838.conf": "9375654032f1d42d680be1af5c4a55811ff80b49b081ab8cdf0f7481d2c7cefc",
+      "/boot/efi/loader/entries/torque-display.conf": "8f9224c8664f1a72b8cdef26716136a75a4162f19a62c7afcd1e5ae4ee7a6fca",
+      "/boot/efi/loader/entries/torque-dsi-control-fb529266fba1a25a.conf": "b8efbf7bad14e6317eec28dd930ed91cf40af434e2b67877a656fa5e5f52391e",
+      "/boot/efi/loader/entries/torque-dsi-panel-fb529266fba1a25a.conf": "81e42d88b222de171c04b6841ded0a97ce5144929906b9907c8defee8e86f60c",
+      "/boot/efi/dtb/qcom/qrb2210-arduino-imola-base.dtb": "a72833de0be6166f9ef96485f62c950891269ad7ba844a6d48fda9d42fcccf9b",
+      "/boot/efi/dtb/qcom/qrb2210-arduino-imola-camera-rpiv2.dtb": "0edf5882c3bb6054aaba6256b71d1674af1a92db109bf067030337b153aa9fdd",
+      "/boot/efi/dtb/qcom/qrb2210-arduino-imola-carrier-media-camera-imx219-csi0-2lanes.dtbo": "f8471537daac397ae93ccf5299e1f1cec0499f2182ab43d3607ad4a1bced27c8",
+      "/boot/efi/dtb/qcom/qrb2210-arduino-imola-carrier-media-camera-imx219-csi0-4lanes.dtbo": "d83b93243a25128cbb44f383c8b9928158ab5aaa309a208c0289b269cf2c42f3",
+      "/boot/efi/dtb/qcom/qrb2210-arduino-imola-carrier-media-camera-imx219-csi1-2lanes.dtbo": "c08399c7449b581f802c18e07d8c0e36bb6938369b21ee24028f46f9a73d342b",
+      "/boot/efi/dtb/qcom/qrb2210-arduino-imola-carrier-media-camera-imx219-csi1-4lanes.dtbo": "df2d5f2c4de2941a97b063584b1b981763ea276bcbc4effdae9ca73fececb86a",
+      "/boot/efi/dtb/qcom/qrb2210-arduino-imola-carrier-media-full-2lanes.dtb": "efff22e1a368aa0e2628ea048f3472b9ad4b886624ef3eadd2767a04fd38007c",
+      "/boot/efi/dtb/qcom/qrb2210-arduino-imola-carrier-media-full-4lanes.dtb": "747a065abb605e71d72b37c083334e7e1e518bc9323a0bb966abadd92588739b",
+      "/boot/efi/dtb/qcom/qrb2210-arduino-imola-carrier-media-panel-10in_touch_a-dsi.dtbo": "fd4ec9738f2b60db197de3cbcdee289a167ec079da53904b4d3040c3a7b2c369",
+      "/boot/efi/dtb/qcom/qrb2210-arduino-imola-carrier-media-panel-5in_touch_a-dsi.dtbo": "6ae2508ea1e7ee29666110430d60840a27a39ed1ca25b9c63538d295382e9575",
+      "/boot/efi/dtb/qcom/qrb2210-arduino-imola-carrier-media-panel-8in_touch_a-dsi.dtbo": "ba6dd524c5e3509644eed3ce5560650621a481227bf5fc854d40c27d65163cf3",
+      "/boot/efi/dtb/qcom/qrb2210-arduino-imola-carrier-media.dtbo": "dd734121adf8b177d888fc699da4a09193a477dd906bb8ffcb791c360ea62c0e",
+      "/boot/efi/dtb/qcom/qrb2210-arduino-imola-gigadisplay.dtb": "56d4d1503ee05a8b69012c4b9b9c8e0a9c50d1eb4080add10b18cc6dd8424033",
+      "/boot/efi/dtb/qcom/qrb2210-arduino-imola-odd.dtb": "6790986a58aacbde5f86459f1ba51c7a1ae3194b9d4e1a75e805d3642d8361b7",
+      "/boot/efi/dtb/qcom/qrb2210-arduino-imola-video_sound-usbc.dtbo": "23a54fb55fb7c389f04e908fc4d8e1630f50f5a5c305eacda9e536d058c38105",
+      "/boot/efi/dtb/qcom/qrb2210-arduino-imola.dtb": "e6c798b76d0be6993ad01b9c383449416e5b9946a0763e893b492db5689fd5c5"
+    },
+    "torque": {
+      "release": "0.2.0-fb7e73a14acb",
+      "daemon_epoch": "db5d7fbc4e4b4fa1a8258dcfaf9eb941",
+      "active": false,
+      "pending": 0,
+      "maintenance": null,
+      "owner": null,
+      "ready": true,
+      "mcu_boot_id": 1424473646
+    },
+    "i2c_accessible": true,
+    "cci_module_sha256": "287ac01694f5c56b1a5bc7ac167495fe288922cb8230386cddf89e5b6eabee93",
+    "trial_loaded": false,
+    "stock_goodix_loaded": false,
+    "kernel_tainted": "4096"
+  },
+  "module_sha256": "0ea1c78201a352d989a675cf3dab2a87176cd78f4a7fad608c9d5f1e40829799",
+  "module_loaded_by_this_command": true,
+  "event_device": "event3",
+  "capture": {
+    "frames": 90,
+    "downs_seen": 6,
+    "releases_seen": 6,
+    "dropped_reports": 0,
+    "max_contacts": 1,
+    "active_at_end": 0,
+    "native_bounds_xyxy": [
+      66,
+      150,
+      411,
+      482
+    ],
+    "samples": [
+      {
+        "phase": "top-left",
+        "points": [
+          {
+            "slot": 0,
+            "id": 1,
+            "x": 401,
+            "y": 482
+          }
+        ]
+      },
+      {
+        "phase": "top-right",
+        "points": [
+          {
+            "slot": 0,
+            "id": 2,
+            "x": 66,
+            "y": 469
+          }
+        ]
+      },
+      {
+        "phase": "bottom-right",
+        "points": [
+          {
+            "slot": 0,
+            "id": 3,
+            "x": 72,
+            "y": 150
+          }
+        ]
+      },
+      {
+        "phase": "bottom-left",
+        "points": [
+          {
+            "slot": 0,
+            "id": 4,
+            "x": 411,
+            "y": 153
+          }
+        ]
+      },
+      {
+        "phase": "center",
+        "points": [
+          {
+            "slot": 0,
+            "id": 5,
+            "x": 232,
+            "y": 314
+          }
+        ]
+      },
+      {
+        "phase": "drag-and-lift",
+        "points": [
+          {
+            "slot": 0,
+            "id": 6,
+            "x": 385,
+            "y": 313
+          }
+        ]
+      },
+      {
+        "phase": "drag-and-lift",
+        "points": [
+          {
+            "slot": 0,
+            "id": 6,
+            "x": 384,
+            "y": 313
+          }
+        ]
+      },
+      {
+        "phase": "drag-and-lift",
+        "points": [
+          {
+            "slot": 0,
+            "id": 6,
+            "x": 376,
+            "y": 313
+          }
+        ]
+      },
+      {
+        "phase": "drag-and-lift",
+        "points": [
+          {
+            "slot": 0,
+            "id": 6,
+            "x": 359,
+            "y": 313
+          }
+        ]
+      },
+      {
+        "phase": "drag-and-lift",
+        "points": [
+          {
+            "slot": 0,
+            "id": 6,
+            "x": 351,
+            "y": 313
+          }
+        ]
+      },
+      {
+        "phase": "drag-and-lift",
+        "points": [
+          {
+            "slot": 0,
+            "id": 6,
+            "x": 343,
+            "y": 313
+          }
+        ]
+      },
+      {
+        "phase": "drag-and-lift",
+        "points": [
+          {
+            "slot": 0,
+            "id": 6,
+            "x": 331,
+            "y": 316
+          }
+        ]
+      },
+      {
+        "phase": "drag-and-lift",
+        "points": [
+          {
+            "slot": 0,
+            "id": 6,
+            "x": 323,
+            "y": 317
+          }
+        ]
+      },
+      {
+        "phase": "drag-and-lift",
+        "points": [
+          {
+            "slot": 0,
+            "id": 6,
+            "x": 314,
+            "y": 320
+          }
+        ]
+      },
+      {
+        "phase": "drag-and-lift",
+        "points": [
+          {
+            "slot": 0,
+            "id": 6,
+            "x": 301,
+            "y": 324
+          }
+        ]
+      },
+      {
+        "phase": "drag-and-lift",
+        "points": [
+          {
+            "slot": 0,
+            "id": 6,
+            "x": 294,
+            "y": 325
+          }
+        ]
+      },
+      {
+        "phase": "drag-and-lift",
+        "points": [
+          {
+            "slot": 0,
+            "id": 6,
+            "x": 288,
+            "y": 326
+          }
+        ]
+      },
+      {
+        "phase": "drag-and-lift",
+        "points": [
+          {
+            "slot": 0,
+            "id": 6,
+            "x": 282,
+            "y": 326
+          }
+        ]
+      },
+      {
+        "phase": "drag-and-lift",
+        "points": [
+          {
+            "slot": 0,
+            "id": 6,
+            "x": 275,
+            "y": 327
+          }
+        ]
+      },
+      {
+        "phase": "drag-and-lift",
+        "points": [
+          {
+            "slot": 0,
+            "id": 6,
+            "x": 272,
+            "y": 328
+          }
+        ]
+      },
+      {
+        "phase": "drag-and-lift",
+        "points": [
+          {
+            "slot": 0,
+            "id": 6,
+            "x": 271,
+            "y": 328
+          }
+        ]
+      },
+      {
+        "phase": "drag-and-lift",
+        "points": [
+          {
+            "slot": 0,
+            "id": 6,
+            "x": 265,
+            "y": 328
+          }
+        ]
+      },
+      {
+        "phase": "drag-and-lift",
+        "points": [
+          {
+            "slot": 0,
+            "id": 6,
+            "x": 260,
+            "y": 328
+          }
+        ]
+      },
+      {
+        "phase": "drag-and-lift",
+        "points": [
+          {
+            "slot": 0,
+            "id": 6,
+            "x": 256,
+            "y": 328
+          }
+        ]
+      },
+      {
+        "phase": "drag-and-lift",
+        "points": [
+          {
+            "slot": 0,
+            "id": 6,
+            "x": 248,
+            "y": 328
+          }
+        ]
+      },
+      {
+        "phase": "drag-and-lift",
+        "points": [
+          {
+            "slot": 0,
+            "id": 6,
+            "x": 242,
+            "y": 328
+          }
+        ]
+      },
+      {
+        "phase": "drag-and-lift",
+        "points": [
+          {
+            "slot": 0,
+            "id": 6,
+            "x": 234,
+            "y": 328
+          }
+        ]
+      },
+      {
+        "phase": "drag-and-lift",
+        "points": [
+          {
+            "slot": 0,
+            "id": 6,
+            "x": 228,
+            "y": 328
+          }
+        ]
+      },
+      {
+        "phase": "drag-and-lift",
+        "points": [
+          {
+            "slot": 0,
+            "id": 6,
+            "x": 223,
+            "y": 328
+          }
+        ]
+      },
+      {
+        "phase": "drag-and-lift",
+        "points": [
+          {
+            "slot": 0,
+            "id": 6,
+            "x": 216,
+            "y": 328
+          }
+        ]
+      },
+      {
+        "phase": "drag-and-lift",
+        "points": [
+          {
+            "slot": 0,
+            "id": 6,
+            "x": 211,
+            "y": 328
+          }
+        ]
+      },
+      {
+        "phase": "drag-and-lift",
+        "points": [
+          {
+            "slot": 0,
+            "id": 6,
+            "x": 206,
+            "y": 328
+          }
+        ]
+      },
+      {
+        "phase": "drag-and-lift",
+        "points": [
+          {
+            "slot": 0,
+            "id": 6,
+            "x": 199,
+            "y": 328
+          }
+        ]
+      },
+      {
+        "phase": "drag-and-lift",
+        "points": [
+          {
+            "slot": 0,
+            "id": 6,
+            "x": 194,
+            "y": 328
+          }
+        ]
+      },
+      {
+        "phase": "drag-and-lift",
+        "points": [
+          {
+            "slot": 0,
+            "id": 6,
+            "x": 186,
+            "y": 328
+          }
+        ]
+      },
+      {
+        "phase": "drag-and-lift",
+        "points": [
+          {
+            "slot": 0,
+            "id": 6,
+            "x": 182,
+            "y": 328
+          }
+        ]
+      },
+      {
+        "phase": "drag-and-lift",
+        "points": [
+          {
+            "slot": 0,
+            "id": 6,
+            "x": 178,
+            "y": 328
+          }
+        ]
+      },
+      {
+        "phase": "drag-and-lift",
+        "points": [
+          {
+            "slot": 0,
+            "id": 6,
+            "x": 172,
+            "y": 328
+          }
+        ]
+      },
+      {
+        "phase": "drag-and-lift",
+        "points": [
+          {
+            "slot": 0,
+            "id": 6,
+            "x": 168,
+            "y": 328
+          }
+        ]
+      },
+      {
+        "phase": "drag-and-lift",
+        "points": [
+          {
+            "slot": 0,
+            "id": 6,
+            "x": 163,
+            "y": 329
+          }
+        ]
+      },
+      {
+        "phase": "drag-and-lift",
+        "points": [
+          {
+            "slot": 0,
+            "id": 6,
+            "x": 160,
+            "y": 329
+          }
+        ]
+      },
+      {
+        "phase": "drag-and-lift",
+        "points": [
+          {
+            "slot": 0,
+            "id": 6,
+            "x": 156,
+            "y": 329
+          }
+        ]
+      },
+      {
+        "phase": "drag-and-lift",
+        "points": [
+          {
+            "slot": 0,
+            "id": 6,
+            "x": 152,
+            "y": 329
+          }
+        ]
+      },
+      {
+        "phase": "drag-and-lift",
+        "points": [
+          {
+            "slot": 0,
+            "id": 6,
+            "x": 148,
+            "y": 329
+          }
+        ]
+      },
+      {
+        "phase": "drag-and-lift",
+        "points": [
+          {
+            "slot": 0,
+            "id": 6,
+            "x": 147,
+            "y": 329
+          }
+        ]
+      }
+    ],
+    "partial_bytes_at_end": 0,
+    "contact_events": [
+      {
+        "event": "down",
+        "id": 1,
+        "slot": 0,
+        "phase": "top-left",
+        "kernel_event_seconds": 1794071729.791274,
+        "received_monotonic": 1236.242563723
+      },
+      {
+        "event": "up",
+        "id": 1,
+        "slot": 0,
+        "phase": "top-left",
+        "kernel_event_seconds": 1794071730.082524,
+        "received_monotonic": 1236.533854765
+      },
+      {
+        "event": "down",
+        "id": 2,
+        "slot": 0,
+        "phase": "top-right",
+        "kernel_event_seconds": 1794071731.163327,
+        "received_monotonic": 1237.614715993
+      },
+      {
+        "event": "up",
+        "id": 2,
+        "slot": 0,
+        "phase": "top-right",
+        "kernel_event_seconds": 1794071731.414468,
+        "received_monotonic": 1237.865733188
+      },
+      {
+        "event": "down",
+        "id": 3,
+        "slot": 0,
+        "phase": "bottom-right",
+        "kernel_event_seconds": 1794071732.30338,
+        "received_monotonic": 1238.754700301
+      },
+      {
+        "event": "up",
+        "id": 3,
+        "slot": 0,
+        "phase": "bottom-right",
+        "kernel_event_seconds": 1794071732.514531,
+        "received_monotonic": 1238.965770834
+      },
+      {
+        "event": "down",
+        "id": 4,
+        "slot": 0,
+        "phase": "bottom-left",
+        "kernel_event_seconds": 1794071733.383292,
+        "received_monotonic": 1239.834747904
+      },
+      {
+        "event": "up",
+        "id": 4,
+        "slot": 0,
+        "phase": "bottom-left",
+        "kernel_event_seconds": 1794071733.555385,
+        "received_monotonic": 1240.006815782
+      },
+      {
+        "event": "down",
+        "id": 5,
+        "slot": 0,
+        "phase": "center",
+        "kernel_event_seconds": 1794071734.395268,
+        "received_monotonic": 1240.846559447
+      },
+      {
+        "event": "up",
+        "id": 5,
+        "slot": 0,
+        "phase": "center",
+        "kernel_event_seconds": 1794071734.614467,
+        "received_monotonic": 1241.065924545
+      },
+      {
+        "event": "down",
+        "id": 6,
+        "slot": 0,
+        "phase": "drag-and-lift",
+        "kernel_event_seconds": 1794071735.623229,
+        "received_monotonic": 1242.07450371
+      },
+      {
+        "event": "up",
+        "id": 6,
+        "slot": 0,
+        "phase": "drag-and-lift",
+        "kernel_event_seconds": 1794071738.138579,
+        "received_monotonic": 1244.589953783
+      }
+    ],
+    "contact_events_truncated": false,
+    "elapsed_seconds": 13.179741672999853,
+    "driver_stats": "polls=577 reports=168 errors=0 ack_errors=0 halted=0",
+    "driver_health_passed": true,
+    "visual": {
+      "mapping_passed": true,
+      "tap_results": [
+        {
+          "target": "top-left",
+          "target_xy": [
+            96,
+            120
+          ],
+          "median_xy": [
+            105.34149017930031,
+            118.50550681352615
+          ],
+          "error_pixels": 9.460282694210616,
+          "samples": 2
+        },
+        {
+          "target": "top-right",
+          "target_xy": [
+            544,
+            120
+          ],
+          "median_xy": [
+            552.0013291239738,
+            128.2553738951683
+          ],
+          "error_pixels": 11.496628457907926,
+          "samples": 2
+        },
+        {
+          "target": "bottom-right",
+          "target_xy": [
+            544,
+            360
+          ],
+          "median_xy": [
+            544.0014583468437,
+            367.50170159339905
+          ],
+          "error_pixels": 7.50170173515192,
+          "samples": 2
+        },
+        {
+          "target": "bottom-left",
+          "target_xy": [
+            96,
+            360
+          ],
+          "median_xy": [
+            92.00835952162743,
+            365.2517410516739
+          ],
+          "error_pixels": 6.5965125469765615,
+          "samples": 2
+        },
+        {
+          "target": "center",
+          "target_xy": [
+            320,
+            240
+          ],
+          "median_xy": [
+            330.6713678240776,
+            244.50361120700836
+          ],
+          "error_pixels": 11.582771910930912,
+          "samples": 2
+        }
+      ],
+      "missed_taps": [],
+      "drag_result": {
+        "samples": 80,
+        "path_bins": 9,
+        "max_step_pixels": 22.6663259267807,
+        "start_error_pixels": 5.418213705941278,
+        "end_error_pixels": 12.371923085595089,
+        "released": true,
+        "passed": true
+      },
+      "active_at_end": false,
+      "normalized_matrix": [
+        -1,
+        0,
+        1,
+        0,
+        -1,
+        1,
+        0,
+        0,
+        1
+      ],
+      "tap_tolerance_pixels": 28,
+      "desktop_calibration_changed": false
+    },
+    "desktop_events": {
+      "input_path": "X11/libinput -> SDL FINGER events",
+      "finger_downs": 6,
+      "finger_ups": 6,
+      "finger_motions": 78,
+      "active_fingers": 0,
+      "ordinary_mouse_events_score": false,
+      "expected_touch_id": 9,
+      "contact_events": [
+        {
+          "event": "down",
+          "touch_id": 9,
+          "finger_id": 1,
+          "received_monotonic": 1236.247744021,
+          "display_xy": [
+            105.34149017930031,
+            118.50550681352615
+          ]
+        },
+        {
+          "event": "up",
+          "touch_id": 9,
+          "finger_id": 1,
+          "received_monotonic": 1236.547721239,
+          "display_xy": [
+            105.34149017930031,
+            118.50550681352615
+          ]
+        },
+        {
+          "event": "down",
+          "touch_id": 9,
+          "finger_id": 2,
+          "received_monotonic": 1237.641469359,
+          "display_xy": [
+            552.0013291239738,
+            128.2553738951683
+          ]
+        },
+        {
+          "event": "up",
+          "touch_id": 9,
+          "finger_id": 2,
+          "received_monotonic": 1237.87388874,
+          "display_xy": [
+            552.0013291239738,
+            128.2553738951683
+          ]
+        },
+        {
+          "event": "down",
+          "touch_id": 9,
+          "finger_id": 3,
+          "received_monotonic": 1238.768589431,
+          "display_xy": [
+            544.0014583468437,
+            367.50170159339905
+          ]
+        },
+        {
+          "event": "up",
+          "touch_id": 9,
+          "finger_id": 3,
+          "received_monotonic": 1238.966971092,
+          "display_xy": [
+            544.0014583468437,
+            367.50170159339905
+          ]
+        },
+        {
+          "event": "down",
+          "touch_id": 9,
+          "finger_id": 4,
+          "received_monotonic": 1239.863704182,
+          "display_xy": [
+            92.00835952162743,
+            365.2517410516739
+          ]
+        },
+        {
+          "event": "up",
+          "touch_id": 9,
+          "finger_id": 4,
+          "received_monotonic": 1240.028831557,
+          "display_xy": [
+            92.00835952162743,
+            365.2517410516739
+          ]
+        },
+        {
+          "event": "down",
+          "touch_id": 9,
+          "finger_id": 5,
+          "received_monotonic": 1240.857716032,
+          "display_xy": [
+            330.6713678240776,
+            244.50361120700836
+          ]
+        },
+        {
+          "event": "up",
+          "touch_id": 9,
+          "finger_id": 5,
+          "received_monotonic": 1241.089450003,
+          "display_xy": [
+            330.6713678240776,
+            244.50361120700836
+          ]
+        },
+        {
+          "event": "down",
+          "touch_id": 9,
+          "finger_id": 6,
+          "received_monotonic": 1242.082343533,
+          "display_xy": [
+            126.67450113594532,
+            245.25357902050018
+          ]
+        },
+        {
+          "event": "up",
+          "touch_id": 9,
+          "finger_id": 6,
+          "received_monotonic": 1244.600601724,
+          "display_xy": [
+            524.0017814040184,
+            243.00361847877502
+          ]
+        }
+      ],
+      "contact_events_truncated": false
+    },
+    "xinput_configuration": {
+      "before": {
+        "device_id": "9",
+        "node": "/dev/input/event3",
+        "enabled": 1,
+        "ctm": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "libinput_calibration": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "configured": {
+        "device_id": "9",
+        "node": "/dev/input/event3",
+        "enabled": 0,
+        "ctm": [
+          -1.0,
+          0.0,
+          1.0,
+          0.0,
+          -1.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "libinput_calibration": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      }
+    },
+    "sdl_readiness": {
+      "touch_id": 9,
+      "registered_ids_before": [],
+      "registered_ids_after": [
+        9
+      ],
+      "refreshed_by_finger_count_query": true,
+      "active_fingers": 0,
+      "idle_probe": "registered ID + get_finger(id,0) is None",
+      "synthetic_touch_sent": false,
+      "unknown_id_query_exception": "error: Unknown touch id 9, resetting"
+    },
+    "raw_before_activation": {
+      "frames": 1,
+      "downs_seen": 0,
+      "releases_seen": 0,
+      "dropped_reports": 0,
+      "max_contacts": 0,
+      "active_at_end": 0,
+      "native_bounds_xyxy": null,
+      "samples": [],
+      "partial_bytes_at_end": 0,
+      "contact_events": [
+        {
+          "event": "up",
+          "id": null,
+          "slot": 0,
+          "phase": "setup",
+          "kernel_event_seconds": 1794071725.942153,
+          "received_monotonic": 1233.467311083
+        }
+      ],
+      "contact_events_truncated": false
+    },
+    "visual_process": {
+      "ready": true,
+      "uid": 1000,
+      "size": [
+        640,
+        480
+      ],
+      "video_driver": "x11",
+      "input_mode": "desktop-sdl-finger"
+    },
+    "stop_reason": "desktop-targets-and-drag-passed",
+    "raw_sdl_contact_counts_match": true,
+    "desktop_input_passed": true,
+    "raw_coordinates_fed_to_ui": false
+  },
+  "desktop_setup": {
+    "configuration": {
+      "before": {
+        "device_id": "9",
+        "node": "/dev/input/event3",
+        "enabled": 1,
+        "ctm": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "libinput_calibration": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "configured": {
+        "device_id": "9",
+        "node": "/dev/input/event3",
+        "enabled": 0,
+        "ctm": [
+          -1.0,
+          0.0,
+          1.0,
+          0.0,
+          -1.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "libinput_calibration": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      }
+    },
+    "error": null,
+    "sdl_readiness": {
+      "touch_id": 9,
+      "registered_ids_before": [],
+      "registered_ids_after": [
+        9
+      ],
+      "refreshed_by_finger_count_query": true,
+      "active_fingers": 0,
+      "idle_probe": "registered ID + get_finger(id,0) is None",
+      "synthetic_touch_sent": false,
+      "unknown_id_query_exception": "error: Unknown touch id 9, resetting"
+    }
+  },
+  "desktop_restoration": {
+    "restored": true,
+    "disabled_for_client_removal": true,
+    "properties": {
+      "device_id": "9",
+      "node": "/dev/input/event3",
+      "enabled": 0,
+      "ctm": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "libinput_calibration": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  },
+  "cleanup_errors": [],
+  "after": {
+    "kernel": "7.0.0-g122c2c22d838",
+    "linux_boot_id": "aee47fa3-7ef5-49fd-bd70-3c55e30c2328",
+    "bus": 2,
+    "bus_node": "soc@0/cci@5c1b000/i2c-bus@0",
+    "touch_status": "disabled",
+    "touch_compatible": "goodix,gt911",
+    "touch_clients_present": [],
+    "panel_driver": "ws_touchscreen",
+    "goodix_module_sha256": "4ea464546479a779ef7af57a9fc7e3643812e62c34b06d81f24470ac8b41f1e0",
+    "polling_symbols": {
+      "input_setup_polling": true,
+      "input_set_poll_interval": true,
+      "goodix_ts_work_i2c_poll": true
+    },
+    "protected_hashes": {
+      "/etc/systemd/system/torque.service": "78c105ee13da53cc868841406fd1fa0cca816c28db8376a71162910ca97e6fc4",
+      "/etc/systemd/system/torque-display.service": "7c53f25d8edd584e5bee1df5ea3f2869dd727c9a66bd3e7c1a734134f65730b8",
+      "/etc/systemd/system/torque-vnc.service": "5196c66655506a4a254fc65b251953b8378facf0b619ab294b3b6672d61c3a6d",
+      "/etc/lightdm/lightdm.conf": "8854ea582e8110db8f54c9e677df3c7def319167a385ad42cfe112682c2e503b",
+      "/boot/efi/loader/loader.conf": "90e4c8688e40f4141689f5ae9cb8c6944024daef9beec8b097a36af003f847bb",
+      "/home/arduino/.config/torque/settings.json": "851f6c8c5077caa6ed4828ebf903d7501c14fc0f16e1780cb250ebcdc8ccb209",
+      "/boot/efi/loader/entries/3e660e15577e4d88ad85a3673a183368-6.16.7-g0dd6551ae96b.conf": "39c329c82dd203c086e6b46e21cd81821dde04125cb8b3052a8e8c093190e8c0",
+      "/boot/efi/loader/entries/3e660e15577e4d88ad85a3673a183368-7.0.0-g122c2c22d838.conf": "9375654032f1d42d680be1af5c4a55811ff80b49b081ab8cdf0f7481d2c7cefc",
+      "/boot/efi/loader/entries/torque-display.conf": "8f9224c8664f1a72b8cdef26716136a75a4162f19a62c7afcd1e5ae4ee7a6fca",
+      "/boot/efi/loader/entries/torque-dsi-control-fb529266fba1a25a.conf": "b8efbf7bad14e6317eec28dd930ed91cf40af434e2b67877a656fa5e5f52391e",
+      "/boot/efi/loader/entries/torque-dsi-panel-fb529266fba1a25a.conf": "81e42d88b222de171c04b6841ded0a97ce5144929906b9907c8defee8e86f60c",
+      "/boot/efi/dtb/qcom/qrb2210-arduino-imola-base.dtb": "a72833de0be6166f9ef96485f62c950891269ad7ba844a6d48fda9d42fcccf9b",
+      "/boot/efi/dtb/qcom/qrb2210-arduino-imola-camera-rpiv2.dtb": "0edf5882c3bb6054aaba6256b71d1674af1a92db109bf067030337b153aa9fdd",
+      "/boot/efi/dtb/qcom/qrb2210-arduino-imola-carrier-media-camera-imx219-csi0-2lanes.dtbo": "f8471537daac397ae93ccf5299e1f1cec0499f2182ab43d3607ad4a1bced27c8",
+      "/boot/efi/dtb/qcom/qrb2210-arduino-imola-carrier-media-camera-imx219-csi0-4lanes.dtbo": "d83b93243a25128cbb44f383c8b9928158ab5aaa309a208c0289b269cf2c42f3",
+      "/boot/efi/dtb/qcom/qrb2210-arduino-imola-carrier-media-camera-imx219-csi1-2lanes.dtbo": "c08399c7449b581f802c18e07d8c0e36bb6938369b21ee24028f46f9a73d342b",
+      "/boot/efi/dtb/qcom/qrb2210-arduino-imola-carrier-media-camera-imx219-csi1-4lanes.dtbo": "df2d5f2c4de2941a97b063584b1b981763ea276bcbc4effdae9ca73fececb86a",
+      "/boot/efi/dtb/qcom/qrb2210-arduino-imola-carrier-media-full-2lanes.dtb": "efff22e1a368aa0e2628ea048f3472b9ad4b886624ef3eadd2767a04fd38007c",
+      "/boot/efi/dtb/qcom/qrb2210-arduino-imola-carrier-media-full-4lanes.dtb": "747a065abb605e71d72b37c083334e7e1e518bc9323a0bb966abadd92588739b",
+      "/boot/efi/dtb/qcom/qrb2210-arduino-imola-carrier-media-panel-10in_touch_a-dsi.dtbo": "fd4ec9738f2b60db197de3cbcdee289a167ec079da53904b4d3040c3a7b2c369",
+      "/boot/efi/dtb/qcom/qrb2210-arduino-imola-carrier-media-panel-5in_touch_a-dsi.dtbo": "6ae2508ea1e7ee29666110430d60840a27a39ed1ca25b9c63538d295382e9575",
+      "/boot/efi/dtb/qcom/qrb2210-arduino-imola-carrier-media-panel-8in_touch_a-dsi.dtbo": "ba6dd524c5e3509644eed3ce5560650621a481227bf5fc854d40c27d65163cf3",
+      "/boot/efi/dtb/qcom/qrb2210-arduino-imola-carrier-media.dtbo": "dd734121adf8b177d888fc699da4a09193a477dd906bb8ffcb791c360ea62c0e",
+      "/boot/efi/dtb/qcom/qrb2210-arduino-imola-gigadisplay.dtb": "56d4d1503ee05a8b69012c4b9b9c8e0a9c50d1eb4080add10b18cc6dd8424033",
+      "/boot/efi/dtb/qcom/qrb2210-arduino-imola-odd.dtb": "6790986a58aacbde5f86459f1ba51c7a1ae3194b9d4e1a75e805d3642d8361b7",
+      "/boot/efi/dtb/qcom/qrb2210-arduino-imola-video_sound-usbc.dtbo": "23a54fb55fb7c389f04e908fc4d8e1630f50f5a5c305eacda9e536d058c38105",
+      "/boot/efi/dtb/qcom/qrb2210-arduino-imola.dtb": "e6c798b76d0be6993ad01b9c383449416e5b9946a0763e893b492db5689fd5c5"
+    },
+    "torque": {
+      "release": "0.2.0-fb7e73a14acb",
+      "daemon_epoch": "db5d7fbc4e4b4fa1a8258dcfaf9eb941",
+      "active": false,
+      "pending": 0,
+      "maintenance": null,
+      "owner": null,
+      "ready": true,
+      "mcu_boot_id": 1424473646
+    },
+    "i2c_accessible": true,
+    "cci_module_sha256": "287ac01694f5c56b1a5bc7ac167495fe288922cb8230386cddf89e5b6eabee93",
+    "trial_loaded": false,
+    "stock_goodix_loaded": false,
+    "kernel_tainted": "4096"
+  },
+  "protected_baseline_preserved": true,
+  "kernel_taint_changed": false,
+  "trial_removed": true
+}

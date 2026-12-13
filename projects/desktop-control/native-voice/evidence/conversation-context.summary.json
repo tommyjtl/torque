@@ -1,0 +1,33 @@
+{
+  "latest_exchange_captions": true,
+  "bounded_session_history_in_memory": true,
+  "latest_words_separate_from_task_interpretation": true,
+  "semantic_task_refinement_requires_explicit_backend_call": true,
+  "request_versions_checked_under_write_lock": true,
+  "superseded_results_are_quiet_reference_only": true,
+  "complete_partial_shortcut_lists_distinguished": true,
+  "desktop_executor_connected": false,
+  "synthetic_native_card": {
+    "passed": true,
+    "latest_exchange_only": true,
+    "prior_ask_preserved": true,
+    "frames": 156,
+    "running_after_cleanup": false
+  },
+  "new_live_conversation_validated": false,
+  "model_calls_in_software_checks": 0,
+  "microphone_opened": false,
+  "playback_started": false,
+  "software_tests": {
+    "full_suite": 675,
+    "optional_skips": 15,
+    "native_on_arm64": 48
+  },
+  "source_sha256": {
+    "main.py": "0fa028835767b81dbef7665000cdbdcbd168714aced833fe293ad5e48d09f94e",
+    "overlay_state.py": "2730c49d7921a0bc3cad564779357be1736d3a3065de75845354154a2b95a494",
+    "desktop_info.py": "ab17748a0d41c236d2feea19a9803a991af401a76b55c6ff2f180a783a9dea62",
+    "conversation_context.py": "68793456dbc70bef01c56b2822113989e7e844b6626b369eefac57bca15981c8",
+    "voice_exit.py": "816b65e68fbd3f27d1755ebe42371b5c10417f5cec44cbe6696122220bf3c0d9"
+  }
+}

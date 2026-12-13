@@ -1,0 +1,30 @@
+{
+  "phase": "AWAITING_NORMAL_BOOT",
+  "initial_boot_id": "4d569868-9569-4946-a124-f5b084f3d347",
+  "initial_health": {
+    "daemon_epoch": "d3c59a6356f049049e0e356f6b16b6f4",
+    "mcu_boot_id": 1728290906,
+    "release_id": "0.2.0-9ed93a142a1d",
+    "device_ready": true,
+    "arduino_boot_default": "/var/lib/torque/device/uno-q/controller"
+  },
+  "helper_sha256": "9936f7b50a2939944e01d3a05ff0d0e665c59fc62a02e402d486fa060431ec67",
+  "file_helper_sha256": "6784d7bf427b771fd8cc2a6f949ab744484f73293b27785967e5e1c878818aa4",
+  "variable_store_before_sha256": "385599b74f4fd1f889bd00ae76fcca2278ff120384eb4cbce05eb35c23a9ba3d",
+  "variable_store_after_sha256": "80417b1d60addc02455664aeec731ec60ba013b7795eb2f571db7e8cd99aaeed",
+  "file_store_health": {
+    "daemon_epoch": "d3c59a6356f049049e0e356f6b16b6f4",
+    "mcu_boot_id": 1728290906,
+    "release_id": "0.2.0-9ed93a142a1d",
+    "device_ready": true,
+    "arduino_boot_default": "/var/lib/torque/device/uno-q/controller"
+  },
+  "control_boot_id": "27a4af6b-7a09-4755-ae0a-f7c772626b80",
+  "control_health": {
+    "daemon_epoch": "737435f1404d4692b43558815f376aa9",
+    "mcu_boot_id": 1026894333,
+    "release_id": "0.2.0-9ed93a142a1d",
+    "device_ready": true,
+    "arduino_boot_default": "/var/lib/torque/device/uno-q/controller"
+  }
+}

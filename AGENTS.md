@@ -21,6 +21,16 @@ remains a separate prototype/diagnostic application.
 - Distinguish software checks, successful upload, and a person's observation of
   the physical LED. A successful command does not prove the LED was seen.
 
+## Mojo games on the UNO Q
+
+For new manual Mojo screen games or Joy-Con work, read
+[uno-q-joycons](.agents/skills/uno-q-joycons/SKILL.md) and the
+[screen-game conventions](agent/skills/uno-q-screen-games/SKILL.md).
+Use the two original Joy-Cons as one player's controls when available, unless
+the user chooses other inputs. Read SDL2 joystick events locally on Linux and
+pass the resulting state to Mojo at simulation ticks. The tested generic HID
+path reports eight-way sticks. See the [board trials and pairing sequence](docs/journal/2026-12-12-uno-q-joycon-bluetooth.md).
+
 ## Linux runtime updates
 
 The validation UNO Q has the unattended updater enabled and verified as of

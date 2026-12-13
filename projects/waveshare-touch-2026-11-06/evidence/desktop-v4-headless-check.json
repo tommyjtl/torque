@@ -1,0 +1,299 @@
+{
+  "synthetic_input": true,
+  "real_display_opened": false,
+  "real_xinput_used": false,
+  "physical_touch_tested": false,
+  "cases": [
+    {
+      "case": "targets-and-drag",
+      "passed": true,
+      "result": {
+        "kind": "result",
+        "reason": "desktop-targets-and-drag-passed",
+        "visual": {
+          "mapping_passed": true,
+          "tap_results": [
+            {
+              "target": "top-left",
+              "target_xy": [
+                96,
+                120
+              ],
+              "median_xy": [
+                96.0,
+                120.0
+              ],
+              "error_pixels": 0.0,
+              "samples": 2
+            },
+            {
+              "target": "top-right",
+              "target_xy": [
+                544,
+                120
+              ],
+              "median_xy": [
+                544.0,
+                120.0
+              ],
+              "error_pixels": 0.0,
+              "samples": 2
+            },
+            {
+              "target": "bottom-right",
+              "target_xy": [
+                544,
+                360
+              ],
+              "median_xy": [
+                544.0,
+                360.0
+              ],
+              "error_pixels": 0.0,
+              "samples": 2
+            },
+            {
+              "target": "bottom-left",
+              "target_xy": [
+                96,
+                360
+              ],
+              "median_xy": [
+                96.0,
+                360.0
+              ],
+              "error_pixels": 0.0,
+              "samples": 2
+            },
+            {
+              "target": "center",
+              "target_xy": [
+                320,
+                240
+              ],
+              "median_xy": [
+                320.0,
+                240.0
+              ],
+              "error_pixels": 0.0,
+              "samples": 2
+            }
+          ],
+          "missed_taps": [],
+          "drag_result": {
+            "samples": 18,
+            "path_bins": 9,
+            "max_step_pixels": 24.000000000000057,
+            "start_error_pixels": 0.0,
+            "end_error_pixels": 0.0,
+            "released": true,
+            "passed": true
+          },
+          "active_at_end": false,
+          "normalized_matrix": [
+            -1,
+            0,
+            1,
+            0,
+            -1,
+            1,
+            0,
+            0,
+            1
+          ],
+          "tap_tolerance_pixels": 28,
+          "desktop_calibration_changed": false
+        },
+        "desktop_events": {
+          "input_path": "X11/libinput -> SDL FINGER events",
+          "finger_downs": 6,
+          "finger_ups": 6,
+          "finger_motions": 16,
+          "active_fingers": 0,
+          "ordinary_mouse_events_score": false,
+          "expected_touch_id": 7,
+          "contact_events": [
+            {
+              "event": "down",
+              "touch_id": 7,
+              "finger_id": 0,
+              "received_monotonic": 443.428694462,
+              "display_xy": [
+                96.0,
+                120.0
+              ]
+            },
+            {
+              "event": "up",
+              "touch_id": 7,
+              "finger_id": 0,
+              "received_monotonic": 443.428895139,
+              "display_xy": [
+                96.0,
+                120.0
+              ]
+            },
+            {
+              "event": "down",
+              "touch_id": 7,
+              "finger_id": 1,
+              "received_monotonic": 443.429488576,
+              "display_xy": [
+                544.0,
+                120.0
+              ]
+            },
+            {
+              "event": "up",
+              "touch_id": 7,
+              "finger_id": 1,
+              "received_monotonic": 443.429583263,
+              "display_xy": [
+                544.0,
+                120.0
+              ]
+            },
+            {
+              "event": "down",
+              "touch_id": 7,
+              "finger_id": 2,
+              "received_monotonic": 443.429703211,
+              "display_xy": [
+                544.0,
+                360.0
+              ]
+            },
+            {
+              "event": "up",
+              "touch_id": 7,
+              "finger_id": 2,
+              "received_monotonic": 443.429731961,
+              "display_xy": [
+                544.0,
+                360.0
+              ]
+            },
+            {
+              "event": "down",
+              "touch_id": 7,
+              "finger_id": 3,
+              "received_monotonic": 443.42983118,
+              "display_xy": [
+                96.0,
+                360.0
+              ]
+            },
+            {
+              "event": "up",
+              "touch_id": 7,
+              "finger_id": 3,
+              "received_monotonic": 443.429861597,
+              "display_xy": [
+                96.0,
+                360.0
+              ]
+            },
+            {
+              "event": "down",
+              "touch_id": 7,
+              "finger_id": 4,
+              "received_monotonic": 443.429954878,
+              "display_xy": [
+                320.0,
+                240.0
+              ]
+            },
+            {
+              "event": "up",
+              "touch_id": 7,
+              "finger_id": 4,
+              "received_monotonic": 443.42998394,
+              "display_xy": [
+                320.0,
+                240.0
+              ]
+            },
+            {
+              "event": "down",
+              "touch_id": 7,
+              "finger_id": 99,
+              "received_monotonic": 443.430083576,
+              "display_xy": [
+                128.0,
+                240.0
+              ]
+            },
+            {
+              "event": "up",
+              "touch_id": 7,
+              "finger_id": 99,
+              "received_monotonic": 443.43042368,
+              "display_xy": [
+                512.0,
+                240.0
+              ]
+            }
+          ],
+          "contact_events_truncated": false
+        }
+      }
+    },
+    {
+      "case": "zero-exit",
+      "passed": true,
+      "result": {
+        "kind": "result",
+        "reason": "exit-key-or-close",
+        "visual": {
+          "mapping_passed": false,
+          "tap_results": [],
+          "missed_taps": [],
+          "drag_result": null,
+          "active_at_end": false,
+          "normalized_matrix": [
+            -1,
+            0,
+            1,
+            0,
+            -1,
+            1,
+            0,
+            0,
+            1
+          ],
+          "tap_tolerance_pixels": 28,
+          "desktop_calibration_changed": false
+        },
+        "desktop_events": {
+          "input_path": "X11/libinput -> SDL FINGER events",
+          "finger_downs": 0,
+          "finger_ups": 0,
+          "finger_motions": 0,
+          "active_fingers": 0,
+          "ordinary_mouse_events_score": false,
+          "expected_touch_id": 7,
+          "contact_events": [],
+          "contact_events_truncated": false
+        }
+      }
+    },
+    {
+      "case": "setup-error-cleanup",
+      "passed": true,
+      "result": {
+        "kind": "error",
+        "operation": "configure",
+        "error": "Synthetic setup refusal",
+        "error_type": "builtins.RuntimeError",
+        "sdl_error": "",
+        "xinput_before": {
+          "node": "/dev/input/event7",
+          "device_id": "7",
+          "enabled": 1,
+          "simulated": true
+        },
+        "disable_error": null
+      }
+    }
+  ]
+}

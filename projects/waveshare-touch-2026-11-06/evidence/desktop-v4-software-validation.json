@@ -1,0 +1,10 @@
+{
+  "tests": 546,
+  "skipped": 15,
+  "result": "OK",
+  "headless_cases": 3,
+  "real_pygame_unknown_id_refused": true,
+  "actual_physical_v4_trial_tested": false,
+  "strict_count_gate_preserved": true,
+  "kernel_module_changed": false
+}

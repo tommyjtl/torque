@@ -1,0 +1,120 @@
+{
+  "command": [
+    "/home/arduino/torque/projects/waveshare-2-8-dsi/.tools/usr/bin/make",
+    "-C",
+    "/home/arduino/torque/projects/waveshare-2-8-dsi/.tools/usr/src/linux-headers-7.0.0-g122c2c22d838",
+    "M=/home/arduino/torque/projects/waveshare-2-8-dsi/build",
+    "ARCH=arm64",
+    "CROSS_COMPILE=/home/arduino/torque/projects/waveshare-2-8-dsi/.tools/usr/bin/aarch64-linux-gnu-",
+    "CC=/home/arduino/torque/projects/waveshare-2-8-dsi/.tools/usr/bin/aarch64-linux-gnu-gcc",
+    "HOSTCC=/home/arduino/torque/projects/waveshare-2-8-dsi/.tools/usr/bin/aarch64-linux-gnu-gcc",
+    "-j1",
+    "modules"
+  ],
+  "source_sha256": "602900f3beb2fad88001b2a42d4dbc72e53d6a305fac5d02e4087f92714d57a7",
+  "module_sha256": "06ea129efa2f1d7ff4ae0772a389434cb0ca24e1680621ad61f2f71835a7c2c6",
+  "module_bytes": 96112,
+  "vermagic": "7.0.0-g122c2c22d838 SMP preempt mod_unload aarch64",
+  "elf_header": "ELF Header:\n  Magic:   7f 45 4c 46 02 01 01 00 00 00 00 00 00 00 00 00 \n  Class:                             ELF64\n  Data:                              2's complement, little endian\n  Version:                           1 (current)\n  OS/ABI:                            UNIX - System V\n  ABI Version:                       0\n  Type:                              REL (Relocatable file)\n  Machine:                           AArch64\n  Version:                           0x1\n  Entry point address:               0x0\n  Start of program headers:          0 (bytes into file)\n  Start of section headers:          93296 (bytes into file)\n  Flags:                             0x0\n  Size of this header:               64 (bytes)\n  Size of program headers:           0 (bytes)\n  Number of program headers:         0\n  Size of section headers:           64 (bytes)\n  Number of section headers:         44\n  Section header string table index: 43",
+  "installed_cpp_backend": {
+    "version": "14.2.0-19",
+    "sha256": "8b4cebfca2ac1ac9edbdac9b335830d8ad27372e930e3c816ea3018b4fdb9fbc"
+  },
+  "baseline_unchanged": {
+    "kernel": true,
+    "release": true,
+    "daemon_epoch": true,
+    "active": true,
+    "device_ready": true,
+    "device_owner": true,
+    "mcu_boot_id": true,
+    "display_mode": true,
+    "retained_matrix": true,
+    "service": true,
+    "hardware_configuration": true,
+    "panel_module_loaded": true,
+    "protected_file_hashes": true
+  },
+  "after": {
+    "kernel": "7.0.0-g122c2c22d838",
+    "release": "/opt/torque/releases/0.2.0-9ed93a142a1d",
+    "daemon_epoch": "d3c59a6356f049049e0e356f6b16b6f4",
+    "active": false,
+    "device_ready": true,
+    "device_owner": null,
+    "mcu_boot_id": 1728290906,
+    "display_mode": "status",
+    "retained_matrix": null,
+    "service": "MainPID=1003\nUser=arduino\nNoNewPrivileges=yes\nActiveState=active\nSubState=running\nUnitFileState=enabled",
+    "hardware_configuration": {
+      "mounts": [
+        {
+          "name": "media-carrier",
+          "kind": "carrier",
+          "current_enabled": false,
+          "next_enabled": false,
+          "current": [
+            {
+              "device": "camera0",
+              "option": "none",
+              "device_type": "camera"
+            },
+            {
+              "device": "camera1",
+              "option": "none",
+              "device_type": "camera"
+            },
+            {
+              "device": "display",
+              "option": "none",
+              "device_type": "display"
+            }
+          ],
+          "next": [
+            {
+              "device": "camera0",
+              "option": "none",
+              "device_type": "camera"
+            },
+            {
+              "device": "camera1",
+              "option": "none",
+              "device_type": "camera"
+            },
+            {
+              "device": "display",
+              "option": "none",
+              "device_type": "display"
+            }
+          ]
+        }
+      ]
+    },
+    "panel_module_loaded": false,
+    "protected_file_hashes": {
+      "/etc/systemd/system/torque.service": "78c105ee13da53cc868841406fd1fa0cca816c28db8376a71162910ca97e6fc4",
+      "/var/lib/dpkg/status": "d92b146dc4ef56abc0876fc928106591a1a7c89d834fe0c25aec598949a804e8",
+      "/home/arduino/.config/torque/settings.json": "ac7c8b5c4e27bd69872738f6b19cb2b2f4643999be8f3baf089051d69be8920d",
+      "/boot/efi/loader/loader.conf": "8c91943843df2c44f225fad846286c88fe43c1727e55f6766a5de0db8c31567b",
+      "/boot/efi/loader/entries/3e660e15577e4d88ad85a3673a183368-6.16.7-g0dd6551ae96b.conf": "39c329c82dd203c086e6b46e21cd81821dde04125cb8b3052a8e8c093190e8c0",
+      "/boot/efi/loader/entries/3e660e15577e4d88ad85a3673a183368-7.0.0-g122c2c22d838.conf": "9375654032f1d42d680be1af5c4a55811ff80b49b081ab8cdf0f7481d2c7cefc",
+      "/boot/efi/dtb/qcom/qrb2210-arduino-imola-base.dtb": "a72833de0be6166f9ef96485f62c950891269ad7ba844a6d48fda9d42fcccf9b",
+      "/boot/efi/dtb/qcom/qrb2210-arduino-imola-camera-rpiv2.dtb": "0edf5882c3bb6054aaba6256b71d1674af1a92db109bf067030337b153aa9fdd",
+      "/boot/efi/dtb/qcom/qrb2210-arduino-imola-carrier-media-camera-imx219-csi0-2lanes.dtbo": "f8471537daac397ae93ccf5299e1f1cec0499f2182ab43d3607ad4a1bced27c8",
+      "/boot/efi/dtb/qcom/qrb2210-arduino-imola-carrier-media-camera-imx219-csi0-4lanes.dtbo": "d83b93243a25128cbb44f383c8b9928158ab5aaa309a208c0289b269cf2c42f3",
+      "/boot/efi/dtb/qcom/qrb2210-arduino-imola-carrier-media-camera-imx219-csi1-2lanes.dtbo": "c08399c7449b581f802c18e07d8c0e36bb6938369b21ee24028f46f9a73d342b",
+      "/boot/efi/dtb/qcom/qrb2210-arduino-imola-carrier-media-camera-imx219-csi1-4lanes.dtbo": "df2d5f2c4de2941a97b063584b1b981763ea276bcbc4effdae9ca73fececb86a",
+      "/boot/efi/dtb/qcom/qrb2210-arduino-imola-carrier-media-full-2lanes.dtb": "efff22e1a368aa0e2628ea048f3472b9ad4b886624ef3eadd2767a04fd38007c",
+      "/boot/efi/dtb/qcom/qrb2210-arduino-imola-carrier-media-full-4lanes.dtb": "747a065abb605e71d72b37c083334e7e1e518bc9323a0bb966abadd92588739b",
+      "/boot/efi/dtb/qcom/qrb2210-arduino-imola-carrier-media-panel-10in_touch_a-dsi.dtbo": "fd4ec9738f2b60db197de3cbcdee289a167ec079da53904b4d3040c3a7b2c369",
+      "/boot/efi/dtb/qcom/qrb2210-arduino-imola-carrier-media-panel-5in_touch_a-dsi.dtbo": "6ae2508ea1e7ee29666110430d60840a27a39ed1ca25b9c63538d295382e9575",
+      "/boot/efi/dtb/qcom/qrb2210-arduino-imola-carrier-media-panel-8in_touch_a-dsi.dtbo": "ba6dd524c5e3509644eed3ce5560650621a481227bf5fc854d40c27d65163cf3",
+      "/boot/efi/dtb/qcom/qrb2210-arduino-imola-carrier-media.dtbo": "dd734121adf8b177d888fc699da4a09193a477dd906bb8ffcb791c360ea62c0e",
+      "/boot/efi/dtb/qcom/qrb2210-arduino-imola-gigadisplay.dtb": "56d4d1503ee05a8b69012c4b9b9c8e0a9c50d1eb4080add10b18cc6dd8424033",
+      "/boot/efi/dtb/qcom/qrb2210-arduino-imola-odd.dtb": "6790986a58aacbde5f86459f1ba51c7a1ae3194b9d4e1a75e805d3642d8361b7",
+      "/boot/efi/dtb/qcom/qrb2210-arduino-imola-video_sound-usbc.dtbo": "23a54fb55fb7c389f04e908fc4d8e1630f50f5a5c305eacda9e536d058c38105",
+      "/boot/efi/dtb/qcom/qrb2210-arduino-imola.dtb": "e6c798b76d0be6993ad01b9c383449416e5b9946a0763e893b492db5689fd5c5"
+    }
+  },
+  "scope": "Private compile only; module not loaded or installed; no OS package registration"
+}

@@ -1,0 +1,200 @@
+{
+  "date": "2026-11-07",
+  "provider": "Modular Cloud",
+  "model": "MiniMaxAI/MiniMax-M3.1-Flash",
+  "final_adapter": "action-specific tools",
+  "final_trials": [
+    {
+      "trial_id": "cab769b2fd5b49bfbd0384910ff47357",
+      "run_id": "9d14ce04bddd4f7a868a889ac56e72b0",
+      "elapsed_seconds": 19.944,
+      "model_calls": 5,
+      "verification": {
+        "ink_pixels": 432,
+        "path_coverage": 1.0,
+        "ink_precision": 1.0,
+        "normalized_area": 0.0876,
+        "width": 360,
+        "height": 240
+      },
+      "artifact_sha256": "3ae357aadf1a3b4e8265069c3527447e63123e46854ea32c07f5d1598a593f61",
+      "closed": true,
+      "input_released": true,
+      "variant": "tall",
+      "model_vertices": [
+        [
+          0.5,
+          0.12
+        ],
+        [
+          0.38,
+          0.85
+        ],
+        [
+          0.62,
+          0.85
+        ],
+        [
+          0.5,
+          0.12
+        ]
+      ],
+      "semantic_checks": {
+        "height_at_least_1_5_times_width": true,
+        "one_upward_tip": true
+      },
+      "model_request_ms": [
+        1019.87,
+        610.91,
+        1160.16,
+        498.97,
+        651.17
+      ]
+    },
+    {
+      "trial_id": "5c5e6dd695aa4a6b93f7b365e0a4218a",
+      "run_id": "f398a19958804da19b2b70d17360cde4",
+      "elapsed_seconds": 24.531,
+      "model_calls": 5,
+      "verification": {
+        "ink_pixels": 426,
+        "path_coverage": 1.0,
+        "ink_precision": 1.0,
+        "normalized_area": 0.09,
+        "width": 360,
+        "height": 240
+      },
+      "artifact_sha256": "6d4db17427ba67d022741e5e73820f2ed4653080791a4bdada715c7eaaa1a148",
+      "closed": true,
+      "input_released": true,
+      "variant": "inverted",
+      "model_vertices": [
+        [
+          0.2,
+          0.15
+        ],
+        [
+          0.8,
+          0.15
+        ],
+        [
+          0.5,
+          0.45
+        ],
+        [
+          0.2,
+          0.15
+        ]
+      ],
+      "semantic_checks": {
+        "in_upper_half": true,
+        "one_downward_tip": true
+      },
+      "model_request_ms": [
+        971.73,
+        3401.39,
+        1925.59,
+        1132.4,
+        1138.3
+      ]
+    },
+    {
+      "trial_id": "4e262e13ff56472cbd0d6e39830ee8a9",
+      "run_id": "324fe98694784231be638be9383fe600",
+      "elapsed_seconds": 21.16,
+      "model_calls": 5,
+      "verification": {
+        "ink_pixels": 535,
+        "path_coverage": 1.0,
+        "ink_precision": 1.0,
+        "normalized_area": 0.21,
+        "width": 360,
+        "height": 240
+      },
+      "artifact_sha256": "7e026565c5cec667a0619a35edf509cc4d6eb75fc98ec2046e33607d3ee09968",
+      "closed": true,
+      "input_released": true,
+      "variant": "centered",
+      "model_vertices": [
+        [
+          0.5,
+          0.15
+        ],
+        [
+          0.85,
+          0.75
+        ],
+        [
+          0.15,
+          0.75
+        ],
+        [
+          0.5,
+          0.15
+        ]
+      ],
+      "semantic_checks": {
+        "bounding_box_centered": true
+      },
+      "model_request_ms": [
+        703.84,
+        1048.39,
+        1507.76,
+        1247.9,
+        1112.52
+      ]
+    }
+  ],
+  "final_successes": 3,
+  "final_attempts": 3,
+  "median_end_to_end_seconds": 21.16,
+  "model_request_ms": {
+    "min": 498.97,
+    "median": 1112.52,
+    "max": 3401.39
+  },
+  "earlier_adapter_trials": [
+    {
+      "trial_id": "229dc0b1cc634acb906421315ee51692",
+      "status": "passed",
+      "model_calls": 5,
+      "error": null
+    },
+    {
+      "trial_id": "648003bb693c4aa89cefb1279d07fe04",
+      "status": "failed",
+      "model_calls": 1,
+      "error": "Provider returned an invalid or unauthorized decision"
+    },
+    {
+      "trial_id": "89e0102fcf264898b90da7aa3990c6e7",
+      "status": "failed",
+      "model_calls": 1,
+      "error": "Decision rejected: Path parameters are only valid for draw_path"
+    }
+  ],
+  "read_only_image_capability_probes": 2,
+  "credential_on_board": false,
+  "manual_coordinate_selection": false,
+  "scripted_vertices": false,
+  "production_fx_modified": false,
+  "production_desktop_mode": false,
+  "remaining_experiment_windows": [],
+  "daemon_epoch": "4e3a831b2c5e45f585b6c0f878515e78",
+  "release_id": "0.2.0-fb7e73a14acb",
+  "source_sha256": {
+    "task_policy.py": "071bc6704ff6dae1bbc2708866fda4e7b42528e7f1dec17f7b1d891cd2de6738",
+    "planner.py": "51454ba1b70283370bc9ce349a1fe1ad8f409a316b7dfbbe5c2767044db98ef3",
+    "model_worker.py": "86c211bcb1d5f7b16c8a5e226a5d3545d2049273d70bb521606196bce7a72938",
+    "model_trial.py": "f9e99c10e1997403c4f304b6828d9521b236e560cb93d23b1a17e773b0f27f27",
+    "desktop_runtime.py": "19e546fb9c3bb3c70c835fffda9e2e76ef3300b8aecb5468444a5cce807cf4ef",
+    "scene.py": "04cc58643d98b068ab8db254a5445b589d31c910cc634d9afc648a8f0b95d793",
+    "launch_rgbpaint.py": "07e0c2513add865bf6b67aa6c8d8d04247e627ca591440e308d2f33e5324f4f1"
+  },
+  "software_checks": {
+    "distinct_desktop_tests_mac": 45,
+    "distinct_desktop_tests_arm64": 45,
+    "full_suite_tests": 615,
+    "optional_skips": 15
+  }
+}

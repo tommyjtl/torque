@@ -1,0 +1,24 @@
+{
+  "demo_autostart_without_tap": true,
+  "microphone_level_observed": 0.497,
+  "input_active": true,
+  "orb_mode": "listening",
+  "animated_frames_differ": true,
+  "hold_returns_idle_without_reconnect": true,
+  "focus_preserved": true,
+  "model_calls": 0,
+  "preview_closed": true,
+  "automatic_start_on_live_open": true,
+  "bluetooth_graphic_removed": true,
+  "normal_cursor_preserved": true,
+  "software_tests": {
+    "native_focused": 15,
+    "full_suite": 642,
+    "optional_skips": 15
+  },
+  "source_sha256": {
+    "main.py": "a81e9323ece73b143aa520faa6f9c5b08939d7082021bbf5cc88f739c2ec70e1",
+    "overlay_state.py": "d1bbac14c9a376b240fda26d35a65de6f08f5e2f3515866eb3eafe1ab4b8dc6f",
+    "mini_orb.py": "40ab18af724f0e9b74ec4301f6503d9d76d735930d674dae5f744df9c021da8e"
+  }
+}

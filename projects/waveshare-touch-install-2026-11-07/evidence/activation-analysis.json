@@ -1,0 +1,17 @@
+{
+  "source_file": "activation.json",
+  "source_sha256": "864662e00baf9fe6af1b3789f0f74bc8f65cb9dfc5e531c02a72dcb82be3a0a9",
+  "package": "1169e1ef836b4911293a",
+  "installed": true,
+  "boot_enabled": true,
+  "continuous_seconds": 120.00134172400067,
+  "first_polls": 2,
+  "last_polls": 4982,
+  "errors": 0,
+  "ack_errors": 0,
+  "live_uptime_ms": 418808,
+  "adapter": 2,
+  "protected_baseline_preserved": true,
+  "physical_new_driver_test_pending": true,
+  "reboot_validation_pending": true
+}

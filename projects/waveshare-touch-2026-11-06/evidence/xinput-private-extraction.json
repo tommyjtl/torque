@@ -1,0 +1,9 @@
+{
+  "package": "xinput",
+  "version": "1.6.4-1+b2",
+  "architecture": "arm64",
+  "url": "https://deb.debian.org/debian/pool/main/x/xinput/xinput_1.6.4-1+b2_arm64.deb",
+  "package_sha256": "0e3191d88c407888c85f5ce51dbb7102dc77564041f48da27d1e635c7874f6ac",
+  "executable_sha256": "4b5a38570075530c3b79f3b55c766af70761c22fc7b3e5da31802a6de8899be7",
+  "os_package_installed": false
+}

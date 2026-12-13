@@ -1,0 +1,289 @@
+{
+  "trial_id": "fb529266fba1a25a",
+  "kernel": "7.0.0-g122c2c22d838",
+  "original_entry": "3e660e15577e4d88ad85a3673a183368-7.0.0-g122c2c22d838.conf",
+  "default_pattern": "3e660e15577e4d88ad85a3673a183368-*",
+  "entry_ids": {
+    "control": "torque-dsi-control-fb529266fba1a25a.conf",
+    "panel": "torque-dsi-panel-fb529266fba1a25a.conf"
+  },
+  "directory": "/boot/efi/torque-dsi-trial/fb529266fba1a25a",
+  "artifacts": {
+    "panel.dtb": {
+      "sha256": "a64a7d50a3ed8782d4a0d1f323447d5fde3dca477479df1e5eaf0a45cf914e80",
+      "bytes": 74743,
+      "destination": "/boot/efi/torque-dsi-trial/fb529266fba1a25a/panel.dtb"
+    },
+    "control.dtb": {
+      "sha256": "63eb82b9488abbd93ddca45ff5d3e73118094120a93d0a543e235215fd3df514",
+      "bytes": 74592,
+      "destination": "/boot/efi/torque-dsi-trial/fb529266fba1a25a/control.dtb"
+    },
+    "panel-waveshare-dsi.ko": {
+      "sha256": "06ea129efa2f1d7ff4ae0772a389434cb0ca24e1680621ad61f2f71835a7c2c6",
+      "bytes": 96112,
+      "destination": "/boot/efi/torque-dsi-trial/fb529266fba1a25a/panel-waveshare-dsi.ko"
+    },
+    "control-entry.conf": {
+      "sha256": "b8efbf7bad14e6317eec28dd930ed91cf40af434e2b67877a656fa5e5f52391e",
+      "bytes": 608,
+      "destination": "/boot/efi/loader/entries/torque-dsi-control-fb529266fba1a25a.conf"
+    },
+    "panel-entry.conf": {
+      "sha256": "bb02cc4bc6bdb8c1e8f1e5431b0b619069e0df556f4284f4edf03768bc376804",
+      "bytes": 669,
+      "destination": "/boot/efi/loader/entries/torque-dsi-panel-fb529266fba1a25a.conf"
+    }
+  },
+  "checks": {
+    "cci_enabled": true,
+    "bus_enabled": true,
+    "bus_100khz": true,
+    "panel_compatible": true,
+    "panel_address": true,
+    "two_dsi_lanes": true,
+    "dsi_to_panel": true,
+    "panel_to_dsi": true,
+    "usb_dp_bridge_disabled": true,
+    "touch_address": true,
+    "touch_disabled": true,
+    "control_only_inert_marker": true,
+    "trial_entries_excluded_from_default": true,
+    "control_entry_keeps_firmware_tree": true
+  },
+  "panel_changes": [
+    {
+      "node": "/__symbols__",
+      "property": "ws_panel",
+      "before_sha256": null,
+      "after_sha256": "01f7cfd75fa5b665a9f2a3d0c17e71f48bf6256383e0439c31a77ca6c557d5be"
+    },
+    {
+      "node": "/__symbols__",
+      "property": "ws_panel_in",
+      "before_sha256": null,
+      "after_sha256": "87996a2b979330f63deaf5f4a6842364eaffd852a2b48e05e2a6a1b967d5083a"
+    },
+    {
+      "node": "/chosen",
+      "property": "torque,dsi-trial",
+      "before_sha256": null,
+      "after_sha256": "921bd19de35229d347149c9dc989bad8cf42f6bac1d113b9964860fea4c78cd2"
+    },
+    {
+      "node": "/soc@0/cci@5c1b000",
+      "property": "status",
+      "before_sha256": "2d679c8708b9026d8963d9ff4393847d19c7b045037c52b667787d659734109d",
+      "after_sha256": "f94867c8a9609d8b280e3821e71bbdb781dbcaed23df0a4463f020462cb046cc"
+    },
+    {
+      "node": "/soc@0/cci@5c1b000/i2c-bus@0",
+      "property": "clock-frequency",
+      "before_sha256": "1c99958d76efb4837ab0018f093856340947a549b388dac5a6a0073bf7a35670",
+      "after_sha256": "b6f54d6d00b160ef946114b90c9f61182f61e2fbc9eef90d11932a2c00633a0a"
+    },
+    {
+      "node": "/soc@0/cci@5c1b000/i2c-bus@0",
+      "property": "status",
+      "before_sha256": null,
+      "after_sha256": "f94867c8a9609d8b280e3821e71bbdb781dbcaed23df0a4463f020462cb046cc"
+    },
+    {
+      "node": "/soc@0/cci@5c1b000/i2c-bus@0/goodix@14",
+      "property": "compatible",
+      "before_sha256": null,
+      "after_sha256": "8ca07da385ffee8b70b97fb62bb8251354be6073c4561eea52a7fa684cc94477"
+    },
+    {
+      "node": "/soc@0/cci@5c1b000/i2c-bus@0/goodix@14",
+      "property": "reg",
+      "before_sha256": null,
+      "after_sha256": "a7911cdfdc28e6a1867e359ba426081aacfa692fdeb3e978d2a68dd924fa8c3e"
+    },
+    {
+      "node": "/soc@0/cci@5c1b000/i2c-bus@0/goodix@14",
+      "property": "status",
+      "before_sha256": null,
+      "after_sha256": "2d679c8708b9026d8963d9ff4393847d19c7b045037c52b667787d659734109d"
+    },
+    {
+      "node": "/soc@0/cci@5c1b000/i2c-bus@0/goodix@14",
+      "property": "touchscreen-inverted-y",
+      "before_sha256": null,
+      "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "node": "/soc@0/cci@5c1b000/i2c-bus@0/goodix@14",
+      "property": "touchscreen-size-x",
+      "before_sha256": null,
+      "after_sha256": "403364558652e606fac77630e780ca72d0cffa1afdcae6897fa8c25a12d81dd4"
+    },
+    {
+      "node": "/soc@0/cci@5c1b000/i2c-bus@0/goodix@14",
+      "property": "touchscreen-size-y",
+      "before_sha256": null,
+      "after_sha256": "707a79c644f654b3f559c09c12b5f1d6b627c40edc538a8c8f84f71067112b63"
+    },
+    {
+      "node": "/soc@0/cci@5c1b000/i2c-bus@0/goodix@14",
+      "property": "touchscreen-swapped-x-y",
+      "before_sha256": null,
+      "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "node": "/soc@0/cci@5c1b000/i2c-bus@0/panel@45",
+      "property": "compatible",
+      "before_sha256": null,
+      "after_sha256": "3672e5e0de3136a5ec73d7899fb3608f2f1010d454ca85efec8f88867df92386"
+    },
+    {
+      "node": "/soc@0/cci@5c1b000/i2c-bus@0/panel@45",
+      "property": "phandle",
+      "before_sha256": null,
+      "after_sha256": "e3820096cb82366b860b8a4e668453a7aaaf423af03bdf289fa308ea03a79332"
+    },
+    {
+      "node": "/soc@0/cci@5c1b000/i2c-bus@0/panel@45",
+      "property": "reg",
+      "before_sha256": null,
+      "after_sha256": "569ce7ffc5ab3343d40276040602bb1e6d9a9f9aeb5c25e2c65f2d3c1b867ff4"
+    },
+    {
+      "node": "/soc@0/cci@5c1b000/i2c-bus@0/panel@45",
+      "property": "rotation",
+      "before_sha256": null,
+      "after_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+    },
+    {
+      "node": "/soc@0/cci@5c1b000/i2c-bus@0/panel@45/port/endpoint",
+      "property": "phandle",
+      "before_sha256": null,
+      "after_sha256": "71557d1c8bac9bbe3cbec8d00bb223a2f372279827064095447e569fbf5a760a"
+    },
+    {
+      "node": "/soc@0/cci@5c1b000/i2c-bus@0/panel@45/port/endpoint",
+      "property": "remote-endpoint",
+      "before_sha256": null,
+      "after_sha256": "ceabc12a7d3fb2521390646d57a3afb50872a6a0c7900329bbd5840a649c3727"
+    },
+    {
+      "node": "/soc@0/display-subsystem@5e00000/dsi@5e94000/ports/port@1/endpoint",
+      "property": "data-lanes",
+      "before_sha256": null,
+      "after_sha256": "cd2662154e6d76b2b2b92e70c0cac3ccf534f9b74eb5b89819ec509083d00a50"
+    },
+    {
+      "node": "/soc@0/display-subsystem@5e00000/dsi@5e94000/ports/port@1/endpoint",
+      "property": "remote-endpoint",
+      "before_sha256": null,
+      "after_sha256": "71557d1c8bac9bbe3cbec8d00bb223a2f372279827064095447e569fbf5a760a"
+    },
+    {
+      "node": "/soc@0/geniqup@4ac0000/i2c@4a84000/encoder@58",
+      "property": "status",
+      "before_sha256": null,
+      "after_sha256": "2d679c8708b9026d8963d9ff4393847d19c7b045037c52b667787d659734109d"
+    }
+  ],
+  "control_changes": [
+    {
+      "node": "/chosen",
+      "property": "torque,dsi-control",
+      "before_sha256": null,
+      "after_sha256": "b6ad5c0c3023c145151d63d50ca9b3aa33c46729b248cdf6716ab3b6100fb3b1"
+    }
+  ],
+  "dtc_warnings": {
+    "waveshare-2-8-unoq.dts": [],
+    "control-marker.dts": []
+  },
+  "kernel_artifacts": {
+    "/boot/efi/3e660e15577e4d88ad85a3673a183368/7.0.0-g122c2c22d838/linux": "9c1a3e4e666e95b34e2cc2371bcf8552f2a22caa5c8ed014ae71e5f7c9a4534d",
+    "/boot/efi/3e660e15577e4d88ad85a3673a183368/7.0.0-g122c2c22d838/initrd.img-7.0.0-g122c2c22d838": "764beae482e3faeb172fcc421c4367fbce502960b9eb8cb05d972cee3286cdd5"
+  },
+  "arduino_boot_default": "/var/lib/torque/device/uno-q/controller",
+  "baseline": {
+    "kernel": "7.0.0-g122c2c22d838",
+    "release": "/opt/torque/releases/0.2.0-9ed93a142a1d",
+    "daemon_epoch": "d3c59a6356f049049e0e356f6b16b6f4",
+    "active": false,
+    "device_ready": true,
+    "device_owner": null,
+    "mcu_boot_id": 1728290906,
+    "display_mode": "status",
+    "retained_matrix": null,
+    "service": "MainPID=1003\nUser=arduino\nNoNewPrivileges=yes\nActiveState=active\nSubState=running\nUnitFileState=enabled",
+    "hardware_configuration": {
+      "mounts": [
+        {
+          "name": "media-carrier",
+          "kind": "carrier",
+          "current_enabled": false,
+          "next_enabled": false,
+          "current": [
+            {
+              "device": "camera0",
+              "option": "none",
+              "device_type": "camera"
+            },
+            {
+              "device": "camera1",
+              "option": "none",
+              "device_type": "camera"
+            },
+            {
+              "device": "display",
+              "option": "none",
+              "device_type": "display"
+            }
+          ],
+          "next": [
+            {
+              "device": "camera0",
+              "option": "none",
+              "device_type": "camera"
+            },
+            {
+              "device": "camera1",
+              "option": "none",
+              "device_type": "camera"
+            },
+            {
+              "device": "display",
+              "option": "none",
+              "device_type": "display"
+            }
+          ]
+        }
+      ]
+    },
+    "panel_module_loaded": false,
+    "protected_file_hashes": {
+      "/etc/systemd/system/torque.service": "78c105ee13da53cc868841406fd1fa0cca816c28db8376a71162910ca97e6fc4",
+      "/var/lib/dpkg/status": "d92b146dc4ef56abc0876fc928106591a1a7c89d834fe0c25aec598949a804e8",
+      "/home/arduino/.config/torque/settings.json": "ac7c8b5c4e27bd69872738f6b19cb2b2f4643999be8f3baf089051d69be8920d",
+      "/boot/efi/loader/loader.conf": "8c91943843df2c44f225fad846286c88fe43c1727e55f6766a5de0db8c31567b",
+      "/boot/efi/loader/entries/3e660e15577e4d88ad85a3673a183368-6.16.7-g0dd6551ae96b.conf": "39c329c82dd203c086e6b46e21cd81821dde04125cb8b3052a8e8c093190e8c0",
+      "/boot/efi/loader/entries/3e660e15577e4d88ad85a3673a183368-7.0.0-g122c2c22d838.conf": "9375654032f1d42d680be1af5c4a55811ff80b49b081ab8cdf0f7481d2c7cefc",
+      "/boot/efi/dtb/qcom/qrb2210-arduino-imola-base.dtb": "a72833de0be6166f9ef96485f62c950891269ad7ba844a6d48fda9d42fcccf9b",
+      "/boot/efi/dtb/qcom/qrb2210-arduino-imola-camera-rpiv2.dtb": "0edf5882c3bb6054aaba6256b71d1674af1a92db109bf067030337b153aa9fdd",
+      "/boot/efi/dtb/qcom/qrb2210-arduino-imola-carrier-media-camera-imx219-csi0-2lanes.dtbo": "f8471537daac397ae93ccf5299e1f1cec0499f2182ab43d3607ad4a1bced27c8",
+      "/boot/efi/dtb/qcom/qrb2210-arduino-imola-carrier-media-camera-imx219-csi0-4lanes.dtbo": "d83b93243a25128cbb44f383c8b9928158ab5aaa309a208c0289b269cf2c42f3",
+      "/boot/efi/dtb/qcom/qrb2210-arduino-imola-carrier-media-camera-imx219-csi1-2lanes.dtbo": "c08399c7449b581f802c18e07d8c0e36bb6938369b21ee24028f46f9a73d342b",
+      "/boot/efi/dtb/qcom/qrb2210-arduino-imola-carrier-media-camera-imx219-csi1-4lanes.dtbo": "df2d5f2c4de2941a97b063584b1b981763ea276bcbc4effdae9ca73fececb86a",
+      "/boot/efi/dtb/qcom/qrb2210-arduino-imola-carrier-media-full-2lanes.dtb": "efff22e1a368aa0e2628ea048f3472b9ad4b886624ef3eadd2767a04fd38007c",
+      "/boot/efi/dtb/qcom/qrb2210-arduino-imola-carrier-media-full-4lanes.dtb": "747a065abb605e71d72b37c083334e7e1e518bc9323a0bb966abadd92588739b",
+      "/boot/efi/dtb/qcom/qrb2210-arduino-imola-carrier-media-panel-10in_touch_a-dsi.dtbo": "fd4ec9738f2b60db197de3cbcdee289a167ec079da53904b4d3040c3a7b2c369",
+      "/boot/efi/dtb/qcom/qrb2210-arduino-imola-carrier-media-panel-5in_touch_a-dsi.dtbo": "6ae2508ea1e7ee29666110430d60840a27a39ed1ca25b9c63538d295382e9575",
+      "/boot/efi/dtb/qcom/qrb2210-arduino-imola-carrier-media-panel-8in_touch_a-dsi.dtbo": "ba6dd524c5e3509644eed3ce5560650621a481227bf5fc854d40c27d65163cf3",
+      "/boot/efi/dtb/qcom/qrb2210-arduino-imola-carrier-media.dtbo": "dd734121adf8b177d888fc699da4a09193a477dd906bb8ffcb791c360ea62c0e",
+      "/boot/efi/dtb/qcom/qrb2210-arduino-imola-gigadisplay.dtb": "56d4d1503ee05a8b69012c4b9b9c8e0a9c50d1eb4080add10b18cc6dd8424033",
+      "/boot/efi/dtb/qcom/qrb2210-arduino-imola-odd.dtb": "6790986a58aacbde5f86459f1ba51c7a1ae3194b9d4e1a75e805d3642d8361b7",
+      "/boot/efi/dtb/qcom/qrb2210-arduino-imola-video_sound-usbc.dtbo": "23a54fb55fb7c389f04e908fc4d8e1630f50f5a5c305eacda9e536d058c38105",
+      "/boot/efi/dtb/qcom/qrb2210-arduino-imola.dtb": "e6c798b76d0be6993ad01b9c383449416e5b9946a0763e893b492db5689fd5c5"
+    }
+  },
+  "baseline_unchanged": true,
+  "recovery_verified": false,
+  "activated": false
+}

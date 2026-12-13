@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Restore Waveshare screen orientation
+Exec=/home/arduino/.local/bin/screen-orientation --apply-startup
+OnlyShowIn=XFCE;
+Terminal=false
+StartupNotify=false

@@ -1,0 +1,9 @@
+{
+  "tests": 564,
+  "skipped": 15,
+  "result": "OK",
+  "kernel_built": true,
+  "unit_statically_verified": true,
+  "root_activation_tested": false,
+  "physical_new_driver_tested": false
+}

@@ -1,0 +1,39 @@
+{
+  "source_file": "desktop-trial-v2.json",
+  "source_sha256": "318842f9aba24f5ebbec612ece11d93a80339f72250764e7dfa387e374aea5ee",
+  "raw_downs": 7,
+  "raw_ups": 7,
+  "sdl_downs": 6,
+  "sdl_ups": 6,
+  "first_target_raw_tracking_ids": [
+    0,
+    1
+  ],
+  "all_five_targets_passed": true,
+  "drag_result": {
+    "samples": 59,
+    "path_bins": 9,
+    "max_step_pixels": 14.838023783266602,
+    "start_error_pixels": 13.207819171772877,
+    "end_error_pixels": 23.87788216997742,
+    "released": true,
+    "passed": true
+  },
+  "desktop_input_passed_as_reported": false,
+  "xinput_restored": true,
+  "trial_removed": true,
+  "protected_baseline_preserved": true,
+  "cause_review": "UI initializes SDL before kernel touch device exists. SDL 2.32.10 X11 does not add a touch entry on hierarchy-add; first unknown-ID SDL_GetTouch refreshes the registry but returns NULL, so its caller cannot deliver that first down. An activation window also existed between ungrab and enable.",
+  "fix": "Keep evdev grabbed through enable and a public SDL finger-count query, verify the exact registered XI2 source ID and zero active contacts, recheck raw idle state, then release grab and print READY. Preserve strict counts and original false verdict.",
+  "sources": [
+    {
+      "url": "https://github.com/libsdl-org/SDL/blob/release-2.32.10/src/video/x11/SDL_x11xinput2.c",
+      "sha256": "22da59791d9bae0c1204d43b9e07e78c61ae1e14a4eaf2a686f3ce5ae0705562"
+    },
+    {
+      "url": "https://github.com/libsdl-org/SDL/blob/release-2.32.10/src/events/SDL_touch.c",
+      "sha256": "7b0021dbb632642efe21fd64cf919d8636f1501596d1127fdf2d590e6d9c21f6"
+    }
+  ],
+  "measurement_limit": "v2 has no contact timestamps; source review and first-target IDs support the startup explanation, but cannot time the earlier enable/ungrab interval from this report."
+}

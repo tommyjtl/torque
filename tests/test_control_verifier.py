@@ -46,6 +46,31 @@ class VerifierTests(unittest.TestCase):
             self.assertTrue(all(call.args == ('status', '--json') for call in command.call_args_list))
             board.snapshot.assert_not_called()
 
+    def test_standby_acceptance_waits_for_matching_heart_pulse_motion(self):
+        from torque.media_status import standby_clip
+        frames = standby_clip()
+        first = {'playing': True, 'preset': 1, 'bits': 3, 'frame_count': len(frames),
+                 'frame_index': 0, 'frame_hex': frames[0].to_hex()}
+        second = {**first, 'frame_index': 5, 'frame_hex': frames[5].to_hex()}
+        board = Mock()
+        board.snapshot.side_effect = [{'matrix': {'playing': False}}, {'matrix': first}, {'matrix': second}]
+        with patch.object(verify.time, 'sleep'):
+            self.assertTrue(verify.standby_readback(board))
+        self.assertEqual(board.snapshot.call_count, 3)
+
+    def test_standby_acceptance_rejects_static_or_wrong_clip_readback(self):
+        from torque.media_status import standby_clip
+        frame = standby_clip()[0]
+        base = {'playing': True, 'preset': 1, 'bits': 3, 'frame_count': 28,
+                'frame_index': 0, 'frame_hex': frame.to_hex()}
+        for changes in ({}, {'playing': False}, {'preset': 2}, {'frame_count': 24},
+                        {'frame_hex': '00' * 39}, {'frame_index': -1}, {'frame_index': 28}):
+            with self.subTest(changes=changes), patch.object(verify.time, 'sleep'), \
+                 patch.object(verify.time, 'monotonic', side_effect=[0, .1, .2, 1]):
+                board = Mock()
+                board.snapshot.return_value = {'matrix': {**base, **changes}}
+                self.assertFalse(verify.standby_readback(board, timeout=.5))
+
 
 if __name__ == '__main__':
     unittest.main()

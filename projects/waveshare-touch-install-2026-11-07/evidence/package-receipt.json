@@ -1,0 +1,58 @@
+{
+  "manifest": {
+    "schema": 1,
+    "kernel": "7.0.0-g122c2c22d838",
+    "calibration": {
+      "invert_x": true,
+      "invert_y": true
+    },
+    "module": {
+      "version": "2026.11.07",
+      "srcversion": "DCDCE79465D92DF258F4B6E",
+      "vermagic": "7.0.0-g122c2c22d838 SMP preempt mod_unload aarch64",
+      "alias": "i2c:torque_gt911",
+      "depends": ""
+    },
+    "files": {
+      "service.py": "54d2c796a4c7f581ec62aa9ba749bd1e45d0263057ef6af1a801d5eab540ab80",
+      "manage.py": "f162d752b0a4763c9e7a03d17a6f21ea8321ed0d4d3bbffb48c3400572e11646",
+      "baseline.py": "6562868f401d5c6857ffcbeb7987aea2dbd98083d6e8c566f99cada24171a75c",
+      "verify.py": "4efccb2761da9d5b07c4c250afc113a908cd8fe7b69f6d7bb3237534173ae21b",
+      "ui_common.py": "90b749400d2a1509777e1cdb9d29cf9a8f401e5b029d83884581f2e40ec137d5",
+      "input_common.py": "553abadf143f7484cbb1e2d20cd67c3a97400fd4ab99074d858d90ca4150791d",
+      "LICENSE-GPL-2.0": "8780e78a1a737e127f25a65f6d95269bffd36158dc261114de7859b490bfc5aa",
+      "torque_gt911.ko": "9f1c2cbf54cf871bf318e76fd3e2610930bdeac29465c81afd2f7a2fe900f240"
+    },
+    "id": "1169e1ef836b4911293a"
+  },
+  "sources": {
+    "service.py": "54d2c796a4c7f581ec62aa9ba749bd1e45d0263057ef6af1a801d5eab540ab80",
+    "manage.py": "f162d752b0a4763c9e7a03d17a6f21ea8321ed0d4d3bbffb48c3400572e11646",
+    "baseline.py": "6562868f401d5c6857ffcbeb7987aea2dbd98083d6e8c566f99cada24171a75c",
+    "verify.py": "4efccb2761da9d5b07c4c250afc113a908cd8fe7b69f6d7bb3237534173ae21b",
+    "ui_common.py": "90b749400d2a1509777e1cdb9d29cf9a8f401e5b029d83884581f2e40ec137d5",
+    "input_common.py": "553abadf143f7484cbb1e2d20cd67c3a97400fd4ab99074d858d90ca4150791d",
+    "LICENSE-GPL-2.0": "8780e78a1a737e127f25a65f6d95269bffd36158dc261114de7859b490bfc5aa",
+    "build.py": "db6815133e6c945a43dbd638e007dbfee834ccbe99576f801b9baf3e5e3fe724",
+    "driver/gt911_policy.h": "19f2fa7fdb778060025e5e008f843e09714052d7abf524bfa72e4f3bef8f7a2f",
+    "driver/torque_gt911.c": "007c55e3b28c17ef61ce6b704034d24e221225610892960481f0d371b7457c63",
+    "driver/gt911_protocol.h": "78312d15b000201770cbca5d5b5a853236ab486e02df192fd6f75c7c762e5ddc",
+    "driver/Makefile": "77610b9ab062f7e7afe6b1506c80604ccfff9e57e9dd5a160a959e403fb5aa0c"
+  },
+  "module_bytes": 90952,
+  "command": [
+    "/home/arduino/torque/projects/waveshare-2-8-dsi/.tools/usr/bin/make",
+    "-C",
+    "/home/arduino/torque/projects/waveshare-2-8-dsi/.tools/usr/src/linux-headers-7.0.0-g122c2c22d838",
+    "M=/home/arduino/torque/projects/waveshare-touch-install-2026-11-07/build",
+    "ARCH=arm64",
+    "CROSS_COMPILE=/home/arduino/torque/projects/waveshare-2-8-dsi/.tools/usr/bin/aarch64-linux-gnu-",
+    "CC=/home/arduino/torque/projects/waveshare-2-8-dsi/.tools/usr/bin/aarch64-linux-gnu-gcc",
+    "HOSTCC=/home/arduino/torque/projects/waveshare-2-8-dsi/.tools/usr/bin/aarch64-linux-gnu-gcc",
+    "-j1",
+    "modules"
+  ],
+  "systemd_unit_verified": true,
+  "module_loaded": false,
+  "installed": false
+}

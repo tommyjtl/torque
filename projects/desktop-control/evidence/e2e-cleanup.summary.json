@@ -1,0 +1,14 @@
+{
+  "source_hashes_match": true,
+  "mismatches": [],
+  "source_files": 8,
+  "release_id": "0.2.0-dc60e0317ffc",
+  "daemon_epoch": "8a24805cbbf5465a9fe83f0621ea717b",
+  "device_ready": true,
+  "active_turn": false,
+  "pending_approvals": 0,
+  "desktop_leases": 0,
+  "voice_aec_nodes_remaining": 0,
+  "overlay_closed": true,
+  "permission_mode": "auto"
+}

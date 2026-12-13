@@ -1,0 +1,15 @@
+{
+  "date": "2026-11-08",
+  "model_requested": "gpt-live-1",
+  "user_heard_greeting": true,
+  "user_caption_displayed": true,
+  "assistant_caption_displayed": true,
+  "canvas_tools": false,
+  "manual_disconnect": "passed",
+  "audio_saved": false,
+  "personal_caption_text_saved": false,
+  "native_uno_q_app_modified": false,
+  "idle_pill_restored": true,
+  "browser_active_microphone_indicator_off": true,
+  "personal_provider_usage_saved": false
+}

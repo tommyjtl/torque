@@ -1,0 +1,52 @@
+{
+  "passed": true,
+  "real_gpt_live_session": true,
+  "real_gpt_live_delegations": 1,
+  "modular_model_calls": 7,
+  "tools": [
+    "apps_list",
+    "app_open",
+    "paint_select",
+    "window_observe",
+    "draw_path",
+    "paint_save"
+  ],
+  "saved_document": {
+    "path": "projects/desktop-control/outputs/drawing-fb093aeb7587.png",
+    "sha256": "d61134e6893f2b57630fd780498995947381ad7c11e8d38b690f2257156b7e76",
+    "bytes": 1083,
+    "ink_pixels": 558,
+    "file_verified": true,
+    "semantic_shape_verified": false
+  },
+  "fixture_sha256": "1b6a8657160a4689bf5f41c10327801c3e6375c51b0166266493a4f149ea1aaa",
+  "fixture_terms_recognized": {
+    "paint": true,
+    "triangle": true,
+    "save": true
+  },
+  "fixture_bytes_sent": 217112,
+  "room_audio_bytes_sent": 0,
+  "physical_capture_blocks": 2397,
+  "physical_capture_nonzero_blocks": 2394,
+  "physical_output_helper_used": true,
+  "audio_output": "headset",
+  "application_playback_gain": 0.08,
+  "returned_audio_bytes": 2198400,
+  "spoken_reply_after_tool_result": true,
+  "voice_completion_text_after_tool_result": true,
+  "final_usage_confirmed": true,
+  "session_closed_event": true,
+  "audio_helper_restored_and_closed": true,
+  "elapsed_seconds": 56.074,
+  "running_after_cleanup": false,
+  "desktop_leases_after": 0,
+  "pending_approvals_after": 0,
+  "daemon_epoch_unchanged": true,
+  "last_stop": null,
+  "voice_phase": "idle",
+  "voice_error": null,
+  "card_captured_synthetic_speech_only": true,
+  "transcripts_saved": false,
+  "room_recording_saved": false
+}

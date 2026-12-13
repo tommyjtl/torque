@@ -1,0 +1,9 @@
+vendor/
+runtime/
+__pycache__/
+evidence/*
+!evidence/RESULTS.md
+!evidence/*.summary.json
+!evidence/phase0-house.svg
+!evidence/phase1-house.png
+!evidence/phase2-*.png

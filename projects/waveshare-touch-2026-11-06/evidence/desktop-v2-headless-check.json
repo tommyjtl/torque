@@ -1,0 +1,169 @@
+{
+  "synthetic_input": true,
+  "real_display_opened": false,
+  "real_xinput_used": false,
+  "physical_touch_tested": false,
+  "cases": [
+    {
+      "case": "targets-and-drag",
+      "passed": true,
+      "result": {
+        "kind": "result",
+        "reason": "desktop-targets-and-drag-passed",
+        "visual": {
+          "mapping_passed": true,
+          "tap_results": [
+            {
+              "target": "top-left",
+              "target_xy": [
+                96,
+                120
+              ],
+              "median_xy": [
+                96.0,
+                120.0
+              ],
+              "error_pixels": 0.0,
+              "samples": 2
+            },
+            {
+              "target": "top-right",
+              "target_xy": [
+                544,
+                120
+              ],
+              "median_xy": [
+                544.0,
+                120.0
+              ],
+              "error_pixels": 0.0,
+              "samples": 2
+            },
+            {
+              "target": "bottom-right",
+              "target_xy": [
+                544,
+                360
+              ],
+              "median_xy": [
+                544.0,
+                360.0
+              ],
+              "error_pixels": 0.0,
+              "samples": 2
+            },
+            {
+              "target": "bottom-left",
+              "target_xy": [
+                96,
+                360
+              ],
+              "median_xy": [
+                96.0,
+                360.0
+              ],
+              "error_pixels": 0.0,
+              "samples": 2
+            },
+            {
+              "target": "center",
+              "target_xy": [
+                320,
+                240
+              ],
+              "median_xy": [
+                320.0,
+                240.0
+              ],
+              "error_pixels": 0.0,
+              "samples": 2
+            }
+          ],
+          "missed_taps": [],
+          "drag_result": {
+            "samples": 18,
+            "path_bins": 9,
+            "max_step_pixels": 24.000000000000057,
+            "start_error_pixels": 0.0,
+            "end_error_pixels": 0.0,
+            "released": true,
+            "passed": true
+          },
+          "active_at_end": false,
+          "normalized_matrix": [
+            -1,
+            0,
+            1,
+            0,
+            -1,
+            1,
+            0,
+            0,
+            1
+          ],
+          "tap_tolerance_pixels": 28,
+          "desktop_calibration_changed": false
+        },
+        "desktop_events": {
+          "input_path": "X11/libinput -> SDL FINGER events",
+          "finger_downs": 6,
+          "finger_ups": 6,
+          "finger_motions": 16,
+          "active_fingers": 0,
+          "ordinary_mouse_events_score": false
+        }
+      }
+    },
+    {
+      "case": "zero-exit",
+      "passed": true,
+      "result": {
+        "kind": "result",
+        "reason": "exit-key-or-close",
+        "visual": {
+          "mapping_passed": false,
+          "tap_results": [],
+          "missed_taps": [],
+          "drag_result": null,
+          "active_at_end": false,
+          "normalized_matrix": [
+            -1,
+            0,
+            1,
+            0,
+            -1,
+            1,
+            0,
+            0,
+            1
+          ],
+          "tap_tolerance_pixels": 28,
+          "desktop_calibration_changed": false
+        },
+        "desktop_events": {
+          "input_path": "X11/libinput -> SDL FINGER events",
+          "finger_downs": 0,
+          "finger_ups": 0,
+          "finger_motions": 0,
+          "active_fingers": 0,
+          "ordinary_mouse_events_score": false
+        }
+      }
+    },
+    {
+      "case": "setup-error-cleanup",
+      "passed": true,
+      "result": {
+        "kind": "error",
+        "operation": "configure",
+        "error": "Synthetic setup refusal",
+        "xinput_before": {
+          "node": "/dev/input/event7",
+          "enabled": 1,
+          "simulated": true
+        },
+        "disable_error": null
+      }
+    }
+  ]
+}

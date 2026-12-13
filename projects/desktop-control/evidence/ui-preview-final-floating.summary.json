@@ -1,0 +1,16 @@
+{
+  "date": "2026-11-08",
+  "checks": [
+    "one floating card and no carousel",
+    "Auto and dots-only idle preserved",
+    "your message above Torque reply",
+    "wider 480 px card retained",
+    "both messages wrap fully and keep order at 320/375/900 px",
+    "Auto task completes",
+    "Ask first remains available",
+    "no script errors"
+  ],
+  "errors": [],
+  "model_calls": 0,
+  "board_actions": 0
+}

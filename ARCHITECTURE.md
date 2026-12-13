@@ -156,7 +156,9 @@ Explicit user display state takes priority over session feedback:
 3. `matrix_release` explicitly returns the display to session cues. Normal standby
    loops Heart Pulse; working loops the gallery's Half Helix. The MCU
    plays cached clips, and foreground ownership invalidates the status cache.
-   Explicit reset leaves a steady standby dot with playback stopped. See the
+   Successful Ctrl-C/normal reset verifies a stopped checkpoint and resumes Heart
+   Pulse after cleanup releases maintenance. `reset --blank` retains blank output;
+   failed reset blocks automatic repainting. See the
    [status animation design](docs/design-spec/2026-10-25-status-animations.md).
 4. A daemon restart adopts saved output only if MCU boot ID and framebuffer
    still match and playback is stopped. It does not replay the write onto a new

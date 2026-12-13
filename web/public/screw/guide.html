@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Screw Atlas · Torque</title>
+    <script>
+      const target = new URL("./index.html", location.href);
+      target.hash =
+        location.hash === "#top" ? "dimensions" : location.hash || "dimensions";
+      location.replace(target.href);
+    </script>
+  </head>
+  <body>
+    <a href="./index.html#dimensions">Open Screw Atlas</a>
+  </body>
+</html>

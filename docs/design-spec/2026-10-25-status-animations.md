@@ -2,7 +2,9 @@
 
 **Date:** 2026-10-25
 
-**Status:** Heart Pulse revision activated and verified on UNO Q
+**Status:** Heart Pulse revision activated and verified on UNO Q; post-reset
+idle resumption corrected on 2026-10-29; 3 × 3 error pulse activated and
+verified through MCU framebuffer readback on 2026-10-31
 
 Use Heart Pulse for normal standby and Half Helix for active
 work. These are low-priority session cues on the UNO Q's MCU-controlled 8 × 13
@@ -14,7 +16,7 @@ matrix. Rendering and selection belong to the Linux coordinator; the existing
 | Standby | Heart Pulse: centered circular 5 × 5 glow with two beats | 28 frames at 50 ms; peak 5; 1.4 s loop |
 | Working | The gallery's Half Helix in the existing centered 5 × 5 region | 24 frames at 40 ms; peak 5; 0.96 s loop |
 | Waiting for approval | Existing static exclamation mark | Unchanged |
-| Error | Existing static cross | Unchanged |
+| Error | Uniform centered 3 × 3 block, using Heart Pulse's center brightness | 28 frames at 50 ms; peak 5; 1.4 s double-beat loop |
 
 The idle revision replaces the original 3.2 s center-dot breath. Heart Pulse
 references the circular `dotm-circular-8` entry from the
@@ -41,31 +43,47 @@ retained user scenes and foreground device programs prevent all status writes.
 Changing session state must never reclaim an owned display. An explicit
 `matrix_release` or program release returns control to session cues.
 
-Use resident slots 1 and 2 for standby and working. Upload both clips once when
+Use resident slots 1, 2 and 3 for standby, working and error. Upload all three clips once when
 animated status is first needed, then switch with a single `play_cached` command,
-repeating indefinitely. Waiting/error draw their binary frames and stop playback.
+repeating indefinitely. Waiting draws its binary frame and stops playback.
 Do not upload or restart a clip on every telemetry tick.
+
+The error block occupies zero-based columns 5–7 and rows 2–4, sharing the idle
+heart's center at (6, 3). Every lit pixel uses the same double-beat brightness.
+Its static fallback uses the same nine-pixel footprint. See the
+[error pulse and session recovery journal](../journal/2026-10-31-error-pulse-and-session-recovery.md).
 
 The gallery uses all nine slots. Invalidate the status cache when a program
 acquires the device and whenever the coordinator obtains a new Board connection.
-After ownership returns, upload the status pair again before selecting it. Do not
+After ownership returns, upload the status clips again before selecting one. Do not
 reserve slots from user programs or assume their cached contents survived.
 Static draws, reset and retained scenes preserve resident slots.
 
 ## Explicit reset
 
-Preserve the separately implemented Ctrl-C/reset contract: cancel managed work,
-stop playback, restore the steady binary standby dot (or retained blank with
-`--blank`), turn MCU RGB LEDs off and verify readback. Reset leaves playback
-stopped. Normal pulsing resumes at the next status transition or explicit
-`matrix_release`. Do not restart an animation merely because a successful reset
-finished. Failed reset continues to block automatic repainting.
+Ctrl-C and normal reset cancel managed work, stop playback, restore a binary
+standby checkpoint, turn MCU RGB LEDs off and verify readback while maintenance
+still prevents status writes. The checkpoint is not the final idle cue: clear
+the renderer's completed-state marker so Heart Pulse resumes on the next normal
+rendering tick after cleanup releases maintenance. No new prompt, state
+transition or explicit `matrix_release` is required. Do not restart the clip on
+subsequent telemetry ticks.
+
+`--blank` retains an all-zero frame and blocks status rendering. Failed reset
+continues to block automatic repainting; an independently owned display still
+returns busy. These gates take priority over the cleared renderer marker. A
+default reset's synchronous result verifies the stopped checkpoint and GPIOs;
+live acceptance must then wait for matching, changing Heart Pulse frames.
+
+This supersedes the original steady-dot reset behavior. See the
+[correction journal](../journal/2026-10-29-reset-resumes-idle-animation.md).
 
 ## Verification and rollout
 
 Test pulse bounds, circular mask and double-beat cadence, shared frame output,
 unchanged key bindings and nine-slot preload, cache reuse, transitions
-to static warning/error, foreground cache replacement, reconnect, retained scenes,
+to static waiting and animated error, the error block's uniform mask and cadence,
+foreground cache replacement, reconnect, retained scenes,
 maintenance and reset failures. Run the complete Python suite and validate the
 installed wheel outside the checkout, including offline gallery previews and
 installed/source parity.

@@ -1,0 +1,11 @@
+{
+  "date": "2026-11-08",
+  "browser_microphone_permission": "explicitly granted in isolated synthetic profile",
+  "fake_audio_devices_confirmed": true,
+  "sdp_offer_completed": true,
+  "offer_intercepted_before_openai": true,
+  "model_calls": 0,
+  "capture_released": true,
+  "physical_microphone_used": false,
+  "manual_audio_acceptance": "pending"
+}

@@ -1,0 +1,79 @@
+{
+  "local_tests": 722,
+  "local_optional_skips": 16,
+  "focused_uno_q_tests": 95,
+  "focused_uno_q_skips": 0,
+  "sdk_release": "0.2.0-e4a848485e37",
+  "sdk_update_id": "0349ef440c964e758be438b973eac2b1",
+  "sdk_changed_files": [
+    "packages/session/src/torque/desktop_contract.py"
+  ],
+  "desktop_default_permissions": "full",
+  "earlier_paint_exit_cause": "unconfirmed",
+  "earlier_unsaved_rectangle_recovered": false,
+  "rocket_trial": {
+    "passed": true,
+    "model": "MiniMaxAI/MiniMax-M3.1-Flash",
+    "model_calls": 7,
+    "elapsed_seconds": 26.642,
+    "synthetic_live_events": true,
+    "openai_model_calls": 0,
+    "microphone_opened": false,
+    "playback_started": false,
+    "last_stop": null,
+    "permissions": "full",
+    "validation_corrections": 0,
+    "cleanup_completed": true,
+    "result": {
+      "runtime_records": {
+        "saved_document": {
+          "path": "projects/desktop-control/outputs/drawing-ba006b6591d6.png",
+          "file_verified": true,
+          "semantic_shape_verified": false
+        }
+      },
+      "planner_observation": "Rocket drawing completed in a fresh rgbPaint document, visibly shown in the canvas. The drawing was saved and the output file independently verified at projects"
+    },
+    "tools": [
+      "apps_list",
+      "app_open",
+      "paint_select",
+      "draw_path",
+      "paint_save",
+      "window_observe"
+    ],
+    "saved_document": {
+      "path": "projects/desktop-control/outputs/drawing-ba006b6591d6.png",
+      "sha256": "96e14b0e435f171db4e3ba6199f3a1af132eb21a1f6a183251f51d89c4fecc96",
+      "bytes": 1586,
+      "ink_pixels": 783,
+      "file_verified": true,
+      "semantic_shape_verified": false
+    },
+    "desktop_leases_after": 0,
+    "daemon_epoch_unchanged": true
+  },
+  "checkpoint_exit_trial": {
+    "passed": true,
+    "synthetic_owned_app_only": true,
+    "unsaved_source_png_unchanged": true,
+    "recovery_ink_pixels": 540,
+    "recovery_survived_process_exit": true,
+    "signal_recorded": 15,
+    "checkpoint_is_user_save": false,
+    "cloud_calls": 0,
+    "microphone_opened": false,
+    "desktop_leases_after": 0,
+    "pending_approvals_after": 0
+  },
+  "final_checks": {
+    "checkpoint_pixels_match_saved_rocket": true,
+    "new_rocket_running_after_task_cleanup": true,
+    "app_running_at_task_cleanup": true,
+    "previous_saved_rocket_still_running": true,
+    "active_tasks": 0,
+    "pending_approvals": 0,
+    "release_id": "0.2.0-e4a848485e37",
+    "mcu_boot_id": 281143716
+  }
+}

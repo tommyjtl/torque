@@ -1,0 +1,79 @@
+{
+  "local_tests": 757,
+  "local_optional_skips": 16,
+  "focused_board_tests": 111,
+  "board_skips": 0,
+  "sdk_update_required": false,
+  "trial": {
+    "passed": true,
+    "synthetic_requests": true,
+    "cloud_model": "MiniMaxAI/MiniMax-M3.1-Flash",
+    "model_calls": 15,
+    "openai_calls": 0,
+    "microphone_opened": false,
+    "steps": [
+      {
+        "step": "open",
+        "task_id": "0f0f123d4d9e4897a53d985ae3033307",
+        "tools": [
+          "apps_list",
+          "app_open"
+        ],
+        "elapsed_seconds": 8.988,
+        "new_task_receipts_verified": true,
+        "leases_after": 0
+      },
+      {
+        "step": "draw",
+        "task_id": "9452c22169cb40afa1b5ee51630dab50",
+        "tools": [
+          "windows_list",
+          "window_focus",
+          "paint_select",
+          "paint_select",
+          "window_observe",
+          "draw_path",
+          "window_observe",
+          "draw_path"
+        ],
+        "elapsed_seconds": 33.487,
+        "new_task_receipts_verified": true,
+        "leases_after": 0
+      },
+      {
+        "step": "save",
+        "task_id": "9409a4a2d81d458da1d8d877346b88cd",
+        "tools": [
+          "window_observe",
+          "paint_save"
+        ],
+        "elapsed_seconds": 9.436,
+        "new_task_receipts_verified": true,
+        "leases_after": 0
+      }
+    ],
+    "same_document_and_process": true,
+    "unsaved_canvas_preserved_between_requests": true,
+    "saved_document": {
+      "path": "projects/desktop-control/outputs/drawing-9409a4a2d81d.png",
+      "sha256": "9bc2547b25615a1a0c83b365fcc405845fb154e3882223740662422f09b37567",
+      "bytes": 726,
+      "ink_pixels": 846,
+      "file_verified": true,
+      "semantic_shape_verified": false
+    },
+    "elapsed_seconds": 53.869,
+    "daemon_epoch_unchanged": true
+  },
+  "verification": {
+    "sdk_release_unchanged": true,
+    "daemon_epoch_unchanged": true,
+    "mcu_boot_unchanged": true,
+    "normal_torque_policy_unchanged": true,
+    "model_unchanged": true,
+    "desktop_tasks_after": 0,
+    "pending_approvals_after": 0,
+    "reviewed_project_hashes_verified": true,
+    "final_notes_sha256": "0a4d8444bb8f7d6a97e9bd877cbcc83c3e23a63ffd4dab837148fe38a8f4f0c0"
+  }
+}

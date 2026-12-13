@@ -1,0 +1,59 @@
+{
+  "passed": true,
+  "synthetic_requests": true,
+  "cloud_model": "MiniMaxAI/MiniMax-M3.1-Flash",
+  "model_calls": 10,
+  "openai_calls": 0,
+  "microphone_opened": false,
+  "steps": [
+    {
+      "step": "open",
+      "task_id": "f507b03ede2241ecb81a5a505563a73e",
+      "tools": [
+        "windows_list",
+        "apps_list",
+        "app_open"
+      ],
+      "elapsed_seconds": 8.152,
+      "new_task_receipts_verified": true,
+      "leases_after": 0
+    },
+    {
+      "step": "draw",
+      "task_id": "d6342bfbf7a54180a8496cab4bc91d0b",
+      "tools": [
+        "windows_list",
+        "window_observe",
+        "paint_select",
+        "draw_path"
+      ],
+      "elapsed_seconds": 12.496,
+      "new_task_receipts_verified": true,
+      "leases_after": 0
+    },
+    {
+      "step": "save",
+      "task_id": "8248a35c1bdc495096277d24fc0f89ae",
+      "tools": [
+        "windows_list",
+        "window_observe",
+        "paint_save"
+      ],
+      "elapsed_seconds": 8.93,
+      "new_task_receipts_verified": true,
+      "leases_after": 0
+    }
+  ],
+  "same_document_and_process": true,
+  "unsaved_canvas_preserved_between_requests": true,
+  "saved_document": {
+    "path": "projects/desktop-control/outputs/drawing-8248a35c1bdc.png",
+    "sha256": "fb7cfcd376408dab6a936af8dee152ea897ac3db4889ec253244ad8c93b3ec19",
+    "bytes": 697,
+    "ink_pixels": 662,
+    "file_verified": true,
+    "semantic_shape_verified": false
+  },
+  "elapsed_seconds": 31.537,
+  "daemon_epoch_unchanged": true
+}

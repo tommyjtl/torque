@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Screw Atlas · Torque</title>
+  <script>
+    const path = location.protocol === "file:"
+      ? "../../web/public/screw/index.html"
+      : "https://torque.tjtl.io/screw/";
+    const destination = new URL(path, location.href);
+    destination.hash = !location.hash || location.hash === "#top"
+      ? "dimensions" : location.hash;
+    location.replace(destination.href);
+  </script>
+</head>
+<body><a href="../../web/public/screw/index.html#dimensions">Open Screw Atlas</a></body>
+</html>

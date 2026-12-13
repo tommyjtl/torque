@@ -310,3 +310,25 @@ fragmented native input records, signed axes, initial held state, repeat/hold
 tracking, cross-interface chords, labelled macros, SYN_DROPPED, disconnects,
 unknown numeric codes and owner-only reports. The actual capture was performed
 as UID 1000 with no sudo, against both live matching interfaces.
+
+## 2026-11-18 desktop connection pop-ups
+
+The Xfce desktop showed a centered **Keychron K0 Max — Disconnected** window.
+Blueman 2.4.4's **Connection Notifier** plugin shows connect and disconnect
+notifications for Bluetooth devices. The plugin was disabled for the `arduino`
+desktop account on `tommy-uno-q`.
+
+To change the setting from Xfce, right-click the Bluetooth tray icon, open
+**Plugins**, and uncheck **Connection Notifier**. The equivalent command on the
+board, as the desktop user while Blueman is running, is:
+
+```bash
+busctl --user call org.blueman.Applet /org/blueman/Applet \
+  org.blueman.Applet SetPluginConfig sb ConnectionNotifier false
+```
+
+After the change, Blueman's `QueryPlugins` no longer listed `ConnectionNotifier`,
+the saved `org.blueman.general` setting `plugin-list` contained
+`!ConnectionNotifier`, and `systemctl is-active bluetooth` returned `active`.
+Verification covered the live applet, the saved preference, and the service
+state. A keypad reconnect and visual check were still pending.

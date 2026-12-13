@@ -1,0 +1,82 @@
+{
+  "source_file": "desktop-trial-v4.json",
+  "source_sha256": "12dc728e6688296aec4ac096c426c1eff49128aedf9d5dcdf341451164ec2da2",
+  "desktop_input_passed": true,
+  "raw_sdl_contact_counts_match": true,
+  "raw_downs": 6,
+  "raw_ups": 6,
+  "sdl_downs": 6,
+  "sdl_ups": 6,
+  "sdl_motions": 78,
+  "frames": 90,
+  "elapsed_seconds": 13.179741672999853,
+  "five_targets_passed": true,
+  "tap_distance_pixels": [
+    9.460282694210616,
+    11.496628457907926,
+    7.50170173515192,
+    6.5965125469765615,
+    11.582771910930912
+  ],
+  "tap_distance_limit_note": "Includes human finger placement; not sensor-only accuracy",
+  "drag_result": {
+    "samples": 80,
+    "path_bins": 9,
+    "max_step_pixels": 22.6663259267807,
+    "start_error_pixels": 5.418213705941278,
+    "end_error_pixels": 12.371923085595089,
+    "released": true,
+    "passed": true
+  },
+  "sdl_readiness": {
+    "touch_id": 9,
+    "registered_ids_before": [],
+    "registered_ids_after": [
+      9
+    ],
+    "refreshed_by_finger_count_query": true,
+    "active_fingers": 0,
+    "idle_probe": "registered ID + get_finger(id,0) is None",
+    "synthetic_touch_sent": false,
+    "unknown_id_query_exception": "error: Unknown touch id 9, resetting"
+  },
+  "driver_stats": "polls=577 reports=168 errors=0 ack_errors=0 halted=0",
+  "xinput_restoration": {
+    "restored": true,
+    "disabled_for_client_removal": true,
+    "properties": {
+      "device_id": "9",
+      "node": "/dev/input/event3",
+      "enabled": 0,
+      "ctm": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "libinput_calibration": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  },
+  "trial_removed": true,
+  "protected_baseline_preserved": true,
+  "fresh_postcheck_matches": true,
+  "persistent_startup_installed": false,
+  "multitouch_validated": false,
+  "reboot_recovery_validated": false,
+  "runtime_lifetime_note": "Current kernel module is a diagnostic with a 90-second bus-activity deadline"
+}

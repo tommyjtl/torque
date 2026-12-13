@@ -1,0 +1,151 @@
+{
+  "snapshots": {
+    "thunar": {
+      "exit": 1,
+      "elapsed_ms": 128.898,
+      "ok": false,
+      "code": "WINDOW_NOT_FOUND",
+      "message": "Application 'thunar' is running but has no matching window",
+      "details": null,
+      "complete": null,
+      "ref_count": null,
+      "node_count": 0
+    },
+    "xfce4-panel": {
+      "exit": 1,
+      "elapsed_ms": 164.129,
+      "ok": false,
+      "code": "WINDOW_NOT_FOUND",
+      "message": "Application 'xfce4-panel' is running but has no matching window",
+      "details": null,
+      "complete": null,
+      "ref_count": null,
+      "node_count": 0
+    }
+  },
+  "timings": {
+    "version": {
+      "runs": 5,
+      "samples_ms": [
+        14.764,
+        14.619,
+        14.389,
+        14.076,
+        14.794
+      ],
+      "median_ms": 14.619,
+      "all_ok": true
+    },
+    "status": {
+      "runs": 5,
+      "samples_ms": [
+        44.441,
+        39.204,
+        40.48,
+        39.605,
+        38.613
+      ],
+      "median_ms": 39.605,
+      "all_ok": true
+    },
+    "list-apps": {
+      "runs": 5,
+      "samples_ms": [
+        195.039,
+        194.671,
+        205.743,
+        198.045,
+        200.745
+      ],
+      "median_ms": 198.045,
+      "all_ok": true
+    },
+    "list-windows": {
+      "runs": 5,
+      "samples_ms": [
+        181.275,
+        184.86,
+        184.967,
+        186.746,
+        193.544
+      ],
+      "median_ms": 184.967,
+      "all_ok": true
+    }
+  },
+  "source_hashes": {
+    "desktop_tools.py": "3be72a513e49f759a981f439fc3d3c184bb22ae55227f2d8cc4d8cf1bc0215fb",
+    "desktop_runtime.py": "60edd58fb1c9ab661500ac14368809274932e3658f9d53f5274ad82dc503a4c9",
+    "desktop_service.py": "c7608f736ab14f16e8ec51225c2eaa009cf4b5a83cbaec4b488e9fcae15248f7",
+    "desktop_plan.py": "24d81d2f1a2dcd47196dc03c0a203275364b5289b67d0caeef254b58e6a93cd4",
+    "backend.py": "665f4a7b418244f742f36259e700c15923e725d97d1ab818dbd2ce99c4fbca22",
+    "x11_executor.py": "6152f21a72a3352a905dcb869e57cbb977c1b8c464bda593c6989e86fde7afd5",
+    "window_capture.py": "283b61bd0abd0b4eaff28ec7c19f6b949e2a41b5430352bffca4b857bf26bc83",
+    "registry.py": "c56b1d11c7dcc2c5553b4d53184251554e0c6cf5b606024d36af8e8302591f01"
+  },
+  "services": {
+    "torque.service": "active",
+    "torque-display.service": "active",
+    "display-manager.service": "active"
+  },
+  "assessment_date": "2026-11-14",
+  "scope": "observation-only native CLI compatibility; no GUI actions or inference calls",
+  "upstream": {
+    "repository": "https://github.com/vercel-labs/agent-desktop",
+    "version": "1.3.1",
+    "source_commit": "b0b7277bea09b770ef9d1fb45aad667bc432cd57",
+    "json_contract": "2.6",
+    "archive": "agent-desktop-v1.3.1-aarch64-unknown-linux-gnu.tar.gz",
+    "archive_bytes": 3407558,
+    "archive_sha256": "438990a703fbeb19775596c341c3701435e80adbfa1b2f64b82ff17567d5573b",
+    "digest_verified": true
+  },
+  "environment": {
+    "os": "Debian GNU/Linux 13.1 trixie",
+    "architecture": "aarch64",
+    "glibc": "2.41",
+    "libc6": "2.41-12",
+    "desktop": "XFCE 4.20",
+    "window_manager": "xfwm4",
+    "display": ":0",
+    "display_server": "x11",
+    "compositing": true,
+    "logical_screen": [
+      640,
+      480
+    ],
+    "at_spi_version": "2.56.2-1",
+    "session_bus_reachable": true,
+    "a11y_bus_reachable": true,
+    "registered_a11y_applications": 13,
+    "chromium_version": "142.0.7444.134-1~deb13u1",
+    "gtk2_gail_installed": true,
+    "root_available_reported": "762M",
+    "home_available_reported": "9.4G",
+    "runtime_release": "0.2.0-d636f5ec077b",
+    "little_macintosh_release": "0.1.11"
+  },
+  "health": {
+    "accessibility": "granted",
+    "supported_surfaces": [
+      "window",
+      "sheet",
+      "alert",
+      "menu"
+    ],
+    "list_apps_count": 13,
+    "list_windows_count": 0
+  },
+  "local_desktop_sources_match_installed": true,
+  "gui_actions_run": false,
+  "inference_calls": 0,
+  "services_changed": false,
+  "packages_installed": false,
+  "runtime_updated": false,
+  "probe_directory": "/tmp/torque-agent-desktop-assessment-2026-11-14",
+  "limitations": [
+    "No successful normal native-window snapshot in this observation-only run",
+    "No GUI actions, screenshot isolation, drawing, WASM launch or interruption tests performed",
+    "Five timing samples per health command are not percentile or E2E performance evidence"
+  ]
+}

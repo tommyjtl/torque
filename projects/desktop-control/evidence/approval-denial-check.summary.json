@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "simulated_human_tapped_native_allow": false,
+  "simulated_human_tapped_native_deny": true,
+  "authorized_click_received_by_fixture": false,
+  "result_has_operation_receipt": false,
+  "denied_before_dispatch": true,
+  "model_calls": 0,
+  "microphone_opened": false,
+  "synthetic_only": true,
+  "owned_fixture_closed": true
+}

@@ -9,9 +9,11 @@ import base64
 from bisect import insort
 from collections import deque
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import ExitStack
 import hashlib
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import io
+from ipaddress import IPv4Address, IPv4Interface, IPv4Network
 import json
 import math
 import os
@@ -1379,6 +1381,35 @@ class Web(BaseHTTPRequestHandler):
         return self.reply(204 if self.server.pilot.command(self.path[5:]) else 409)
 
 
+def lan_interface(value):
+    try:
+        interface = IPv4Interface(value)
+    except ValueError:
+        interface = None
+    private_networks = ("10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16")
+    if (
+        "/" not in value
+        or interface is None
+        or interface.network.prefixlen == 32
+        or not any(interface.network.subnet_of(IPv4Network(network)) for network in private_networks)
+    ):
+        raise argparse.ArgumentTypeError("Use the Mac's private LAN IPv4 address and subnet, e.g. 192.168.1.10/24.")
+    return interface
+
+
+class ObservatoryServer(ThreadingHTTPServer):
+    def __init__(self, port, lan=None):
+        self.lan = lan
+        bind = str(lan.ip) if lan else "127.0.0.1"
+        super().__init__((bind, port), Web)
+        self.hosts = {f"{bind}:{self.server_port}"}
+        if lan is None:
+            self.hosts.add(f"localhost:{self.server_port}")
+
+    def verify_request(self, request, client_address):
+        return self.lan is None or IPv4Address(client_address[0]) in self.lan.network
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--board", default=DEFAULT_BOARD)
@@ -1393,6 +1424,8 @@ def main():
     parser.add_argument("--decision-model", choices=DECISION_MODES, default=DEFAULT_DECISION_MODE,
                         help="Use local route choices with cloud vision, local E4B for every decision, or cloud Gemma for every decision")
     parser.add_argument("--port", type=int, default=8792)
+    parser.add_argument("--lan", type=lan_interface, metavar="IPV4/PREFIX",
+                        help="Also serve the Observatory and its controls on a trusted private LAN subnet")
     parser.add_argument(
         "--start", choices=("entrance", "encounter", "closed"), default="entrance"
     )
@@ -1404,36 +1437,40 @@ def main():
         args.board = board_address(args.board)
     except ValueError as exc:
         parser.error(str(exc))
+    key = read_key(args.key_file)
     args.records.mkdir(parents=True, exist_ok=True)
-    server = ThreadingHTTPServer(("127.0.0.1", args.port), Web)
-    server.hosts = {
-        f"127.0.0.1:{server.server_port}",
-        f"localhost:{server.server_port}",
-    }
     detector = None
     if args.enemy_detector.is_file():
         profile = args.weapon_profile if args.weapon_profile.is_file() else None
         detector = GameCharacters(args.enemy_detector, profile)
     else:
         print(f"Mac guard tracking unavailable. Detector weights were not found at {args.enemy_detector}.", flush=True)
-    pilot = Pilot(args.board, read_key(args.key_file), args.records, args.key_file,
-                  decision_model=args.decision_model, guard_detector=detector)
-    server.pilot = pilot
-    try:
-        if pilot.local:
-            try:
-                pilot.local.warmup()
-            except httpx.HTTPError as exc:
-                print(f"Could not warm local E4B using Ollama on this Mac: {exc}", flush=True)
-        if args.start != "closed":
-            pilot.connect(encounter=args.start == "encounter", stage=args.stage)
-        print(f"UNO Q Observatory: http://127.0.0.1:{server.server_port}/", flush=True)
-        server.serve_forever()
-    except KeyboardInterrupt:
-        pass
-    finally:
-        server.server_close()
-        pilot.close()
+    with ExitStack() as cleanup:
+        server = cleanup.enter_context(ObservatoryServer(args.port))
+        lan_server = cleanup.enter_context(ObservatoryServer(server.server_port, args.lan)) if args.lan else None
+        pilot = Pilot(args.board, key, args.records, args.key_file,
+                      decision_model=args.decision_model, guard_detector=detector)
+        cleanup.callback(pilot.close)
+        server.pilot = pilot
+        try:
+            if pilot.local:
+                try:
+                    pilot.local.warmup()
+                except httpx.HTTPError as exc:
+                    print(f"Could not warm local E4B using Ollama on this Mac: {exc}", flush=True)
+            if args.start != "closed":
+                pilot.connect(encounter=args.start == "encounter", stage=args.stage)
+            print(f"UNO Q Observatory: http://127.0.0.1:{server.server_port}/", flush=True)
+            if lan_server:
+                lan_server.pilot = pilot
+                listener = threading.Thread(target=lan_server.serve_forever, name="observatory-lan")
+                listener.start()
+                cleanup.callback(listener.join)
+                cleanup.callback(lan_server.shutdown)
+                print(f"UNO Q Observatory LAN: http://{args.lan.ip}:{lan_server.server_port}/", flush=True)
+            server.serve_forever()
+        except KeyboardInterrupt:
+            pass
 
 
 if __name__ == "__main__":

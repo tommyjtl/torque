@@ -20,6 +20,7 @@ from .device import Device
 from . import policy
 from .models import ModelCatalog, private_json, save_json
 from .runtime import Store
+from .activity import Activity,model_event,safe
 
 
 def private_dir(path):
@@ -90,6 +91,8 @@ class Daemon:
         self.worker = None
         self.worker_ready = False
         self.pending = {}
+        from .desktop_authority import DesktopBroker
+        self.desktop=DesktopBroker(self)
         self.turn_active = False
         self.session_id = None
         self.outcome = 'idle'
@@ -98,6 +101,7 @@ class Daemon:
         self.skills = []
         self.clients = set()
         self.tool_tasks = set()
+        self.activities=Activity();self.activity_id=None
         self.registry = self.state / 'session.json'
         if self.registry.exists():
             previous = json.loads(self.registry.read_text())
@@ -141,9 +145,26 @@ class Daemon:
                 'active': self.turn_active, 'session_id': self.session_id, 'outcome': self.outcome,
                 'permission_mode': self.turn_permissions if self.turn_active else self.default_permissions,
                 'default_permission_mode': self.default_permissions,
+                'desktop':self.desktop.status(),
                 'maintenance': self.maintenance or ('cancel' if self.cancelling else None),
                 'pending': [p['public'] for p in self.pending.values()],
-                'device': self.device.status()}
+                'device': self.device.status(),'activity':self.activities.snapshot(self.activity_id,self.epoch)}
+
+    def activity_event(self,event):
+        if self.activity_id is not None:self.activities.update(self.redact(event))
+
+    def begin_activity(self,started):
+        self.activities=Activity();self.activity_id=uuid.uuid4().hex
+        self.activities.update({'id':'engine','phase':'start','kind':'engine','label':'Starting agent process'})
+        self.activities.rows['engine'].started=started
+
+    def tool_label(self,name,path=None):
+        if name not in policy.READS and name not in ('write_file','run_program','shell','matrix_fill','matrix_draw','matrix_clear','matrix_release','rgb_set'):
+            return 'Tool request'
+        if path is not None:
+            if path.is_relative_to(self.workspace):name+=' · '+str(path.relative_to(self.workspace))
+            elif path.is_relative_to(self.root):name+=' · resources/'+str(path.relative_to(self.root))
+        return safe(name,100)
 
     async def engine_send(self, value):
         if not self.worker or self.worker.returncode is not None:
@@ -179,6 +200,10 @@ class Daemon:
                 if kind == 'worker.ready':
                     self.worker_ready = True
                     self.skills = event['skills']
+                    self.activity_event({'id':'engine','phase':'end','status':'success','detail':'Native engine ready'})
+                elif kind=='engine.hook':
+                    normalized=model_event(event.get('event'),self.config['model'])
+                    if normalized and self.turn_active:self.activity_event(normalized)
                 elif kind == 'turn.accepted':
                     self.session_id = event['sessionId']
                     self.persist()
@@ -187,6 +212,7 @@ class Daemon:
                     self.outcome = event.get('result', {}).get('stopReason', 'error')
                     self.device.set_state('error' if self.outcome == 'error' else 'standby')
                     self.persist()
+                    self.activities.finish('success' if self.outcome=='end_turn' else 'failure')
                     asyncio.create_task(self.reap_idle(worker))
                 elif kind == 'tool.request':
                     task = asyncio.create_task(self.tool(event))
@@ -202,6 +228,7 @@ class Daemon:
                 self.outcome = 'interrupted'
                 self.device.set_state('error')
                 self.persist()
+                self.activities.finish('cancelled' if self.cancelling else 'failure')
                 self.publish({'type': 'worker.error', 'error': 'Engine exited; no tool was retried'})
             for pending in list(self.pending.values()):
                 if not pending['future'].done():
@@ -238,6 +265,9 @@ class Daemon:
 
     async def _cancel_work(self):
         active = self.turn_active
+        self.desktop.cancel_all()
+        desktop_deadline=self.loop.time()+5
+        while self.desktop.active() and self.loop.time()<desktop_deadline:await asyncio.sleep(.02)
         if self.probe_task and not self.probe_task.done():
             self.probe_task.cancel()
             await asyncio.gather(self.probe_task, return_exceptions=True)
@@ -263,10 +293,10 @@ class Daemon:
             self.outcome = 'cancelled'
             self.device.set_state('standby')
             self.persist()
-        return {'cancelled': active, 'managed_tasks_stopped': len(tasks)}
+        return {'cancelled': active, 'managed_tasks_stopped': len(tasks),'desktop_cleanup_confirmed':not self.desktop.active()}
 
     def reserve(self, operation):
-        if self.maintenance or self.turn_active or self.cancelling:
+        if self.maintenance or self.turn_active or self.cancelling or self.desktop.active():
             raise RuntimeError('Work is active; wait or cancel before changing the model')
         self.maintenance = operation
 
@@ -454,6 +484,12 @@ class Daemon:
                     os.killpg(process.pid, signal.SIGTERM)
                 except ProcessLookupError:
                     pass
+                except PermissionError as failure:
+                    # A fast child may already have exited before the asyncio
+                    # watcher publishes returncode (notably on macOS). Confirm
+                    # exit; never ignore a denied signal to a live process.
+                    try:await asyncio.wait_for(asyncio.shield(process.wait()),.2)
+                    except asyncio.TimeoutError:raise failure
                 try:
                     await asyncio.wait_for(process.wait(), 2)
                 except asyncio.TimeoutError:
@@ -464,24 +500,35 @@ class Daemon:
     async def tool(self, event):
         request_id = event['request_id']
         args, name = event['arguments'], event['tool']
+        owner,turn=self.worker,self.activity_id
+        pending_record=None
+        def activity_update(value):
+            if self.activity_id==turn:self.activity_event(value)
         accepted = False
         answer = {'outcome': 'denied'}
+        activity='tool:'+str(request_id)
+        label=self.tool_label(name)
+        activity_update({'id':activity,'phase':'start','kind':'tool','label':label+' request'})
         try:
             if self.maintenance or self.cancelling:
                 raise RuntimeError('A control operation is in progress; tool was not executed')
             policy.validate(name, args)
             if name in ('read_file', 'list_directory', 'search_files', 'write_file', 'run_program'):
-                self.file_path(args['path'], write=name in ('write_file', 'run_program'))
+                path=self.file_path(args['path'], write=name in ('write_file', 'run_program'))
+                label=self.tool_label(name,path)
             accepted = not policy.needs_approval(name, self.turn_permissions)
             if not accepted:
                 future = self.loop.create_future()
                 public = {'request_id': request_id, 'session_id': event['session_id'],
                           'tool': name, 'arguments': args}
-                self.pending[request_id] = {'future': future, 'public': public}
+                pending_record={'future': future, 'public': public}
+                self.pending[request_id] = pending_record
                 self.device.set_state('waiting')
                 self.publish({'type': 'approval.required', **public})
+                activity_update({'id':activity,'phase':'update','kind':'approval','label':label,'detail':'Waiting for approval'})
                 accepted = await asyncio.wait_for(future, 600)
             if accepted:
+                activity_update({'id':activity,'phase':'update','kind':'tool','label':label,'detail':'Executing approved tool'})
                 value = await self.execute(name, args)
                 answer = {'outcome': 'accepted', 'value': value}
         except asyncio.CancelledError:
@@ -490,9 +537,21 @@ class Daemon:
             answer = {'outcome': 'accepted' if accepted else 'denied',
                       'error': str(error) if isinstance(error, (ValueError, RuntimeError)) else type(error).__name__}
         finally:
-            self.pending.pop(request_id, None)
-            self.device.set_state('waiting' if self.pending else 'working' if self.turn_active else 'standby')
-        if self.worker and self.worker.returncode is None:
+            status='cancelled' if answer.get('outcome')=='cancelled' else 'success' if accepted and 'error' not in answer else 'failure'
+            value=answer.get('value');detail='Not approved' if not accepted else ''
+            if status=='success':
+                if isinstance(value,str):detail=str(len(value.encode()))+' bytes returned'
+                elif isinstance(value,dict):
+                    if 'exit_code' in value:
+                        detail='exit '+str(value['exit_code'])
+                        if value['exit_code']!=0:status='failure'
+                    elif isinstance(value.get('entries'),list):detail=str(len(value['entries']))+' entries'
+                    elif isinstance(value.get('matches'),list):detail=str(len(value['matches']))+' matches'
+                    elif isinstance(value.get('bytes'),int):detail=str(value['bytes'])+' bytes'
+            activity_update({'id':activity,'phase':'end','status':status,'detail':detail})
+            if pending_record is not None and self.pending.get(request_id) is pending_record:self.pending.pop(request_id,None)
+            if self.worker is owner:self.device.set_state('waiting' if self.pending else 'working' if self.turn_active else 'standby')
+        if owner is self.worker and owner and owner.returncode is None:
             await self.engine_send({'op': 'tool.result', 'request_id': request_id, 'result': answer})
 
     async def update_control(self, request):
@@ -515,7 +574,7 @@ class Daemon:
                 raise RuntimeError('Daemon release changed before update fencing')
             if self.update_id == update_id:
                 return self.snapshot()
-            if (self.maintenance or self.turn_active or self.cancelling or self.pending or
+            if (self.maintenance or self.turn_active or self.cancelling or self.pending or self.desktop.active() or
                     (self.probe_task and not self.probe_task.done()) or
                     any(not task.done() for task in self.tool_tasks)):
                 raise RuntimeError('Torque work is active; update refused without cancellation')
@@ -534,6 +593,8 @@ class Daemon:
         op = request.get('op')
         if op == 'update':
             return await self.update_control(request)
+        if op == 'desktop':
+            return await self.desktop.request(client,request)
         if op in ('status', 'doctor'):
             return self.snapshot()
         if op == 'events':
@@ -555,6 +616,12 @@ class Daemon:
                     'device': self.device.status(), 'session': self.snapshot()}
         if op == 'device':
             return await asyncio.to_thread(self.device.request, client, request['operation'], request.get('arguments', {}))
+        if op == 'voice':
+            if request.get('expected_epoch')!=self.epoch:
+                raise RuntimeError('Torque restarted; reopen voice mode before recording or submitting a draft')
+            if request.get('action')!='release' and (self.maintenance or self.cancelling):
+                raise RuntimeError('A control operation is in progress')
+            return await asyncio.to_thread(self.device.voice,client,request.get('action'),request.get('phase'))
         if op == 'model':
             action = request.get('action')
             if action == 'list':
@@ -573,18 +640,22 @@ class Daemon:
         if op == 'reset':
             return await self.reset_outputs(request.get('blank', False))
         if op == 'prompt':
-            if self.turn_active or self.maintenance or self.cancelling:
+            if request.get('expected_epoch',self.epoch)!=self.epoch:
+                raise RuntimeError('Torque restarted; the draft was not submitted. Reopen voice mode.')
+            if self.turn_active or self.maintenance or self.cancelling or self.desktop.active():
                 raise RuntimeError('A turn is running; attach or cancel it first')
             prompt = request.get('prompt')
             if not isinstance(prompt, str) or not 0 < len(prompt.encode()) <= 32768:
                 raise ValueError('Prompt must contain 1..32768 UTF-8 bytes')
             async with self.start_lock:
-                if self.turn_active or self.maintenance or self.cancelling:
+                if self.turn_active or self.maintenance or self.cancelling or self.desktop.active():
                     raise RuntimeError('Work is active; wait or cancel first')
                 self.maintenance = 'turn-start'
                 try:
                     self.turn_permissions = policy.mode(self.default_permissions if request.get('permissions') is None else request['permissions'])
+                    started=time.monotonic()
                     await self.start_engine()
+                    self.begin_activity(started)
                     self.turn_active = True
                     self.outcome = 'running'
                     self.device.set_state('working')
@@ -632,6 +703,7 @@ class Daemon:
         except (ConnectionError, OSError, ValueError):
             pass
         finally:
+            self.desktop.disconnect(client)
             self.device.release(client)
             self.clients.discard(writer)
             writer.close()
@@ -641,6 +713,7 @@ class Daemon:
                 pass  # A Ctrl-C reconnect can close the old stream mid-reply.
 
     async def close(self):
+        self.desktop.cancel_all()
         if self.probe_task and not self.probe_task.done():
             self.probe_task.cancel()
             await asyncio.gather(self.probe_task, return_exceptions=True)

@@ -1,0 +1,30 @@
+{
+  "measured_utc": "2026-11-09T05:44:03.906864+00:00",
+  "fixture": "same synthetic 640x448 frame, 360x240 canvas",
+  "page_equivalence_verified": true,
+  "measurements": {
+    "before": {
+      "samples_ms": [
+        777.601,
+        781.008,
+        779.642
+      ],
+      "median_ms": 779.642
+    },
+    "after": {
+      "samples_ms": [
+        12.699,
+        12.338,
+        12.335,
+        12.3,
+        12.306,
+        12.327,
+        12.317
+      ],
+      "median_ms": 12.327
+    }
+  },
+  "speedup": 63.25,
+  "gui_input_sent": false,
+  "model_calls": 0
+}

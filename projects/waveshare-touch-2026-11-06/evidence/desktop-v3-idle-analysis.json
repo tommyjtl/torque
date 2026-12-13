@@ -1,0 +1,20 @@
+{
+  "failure_file": "desktop-trial-v3.json",
+  "failure_sha256": "86037590bf182d2678bc903d49ff6c3a59eb93747cf7ca9e8f34337c794863b5",
+  "stage": "arm, before READY",
+  "message": "Desktop arm failed: ",
+  "source_url": "https://github.com/pygame-community/pygame-ce/blob/2.5.8/src_c/_sdl2/touch.c",
+  "source_sha256": "6f83a2d68d4ebc6dd20f677d044ee3f3238dda962ab50a65b2f08ff6ba90f2fc",
+  "source_functions": [
+    "pg_touch_num_fingers",
+    "pg_touch_get_finger"
+  ],
+  "cause": "pygame-ce 2.5.8 raises pygame.error when SDL_GetNumTouchFingers returns zero, including legitimate idle zero with an empty SDL error string. The known-ID readiness count call therefore failed.",
+  "fix": "Verify registration, then use get_finger(known_id,0) is None for idle. Preserve raw idle check, exact source ID and strict contact counts. Do not reinterpret empty exceptions as zero.",
+  "cleanup": {
+    "trial_removed": true,
+    "protected_baseline_preserved": true,
+    "xinput_restored": true
+  },
+  "kernel_module_changed": false
+}

@@ -1,0 +1,134 @@
+{
+  "binutils": {
+    "version": "2.44-3",
+    "bytes": 261580,
+    "sha256": "7228716cad15e78d1571f1cd4ec7141f64608790d0fbcba23a07f2eda6298272",
+    "url": "https://deb.debian.org/debian/pool/main/b/binutils/binutils_2.44-3_arm64.deb"
+  },
+  "binutils-aarch64-linux-gnu": {
+    "version": "2.44-3",
+    "bytes": 820124,
+    "sha256": "79cbf1459118bce3535133ffbf1fd2adbd57af65271f95c829af5cfa7f474168",
+    "url": "https://deb.debian.org/debian/pool/main/b/binutils/binutils-aarch64-linux-gnu_2.44-3_arm64.deb"
+  },
+  "binutils-common": {
+    "version": "2.44-3",
+    "bytes": 2508772,
+    "sha256": "f2d6b7d0b5521c4c90fc105e32819cd5268c1aa69104173b3fb856595f898249",
+    "url": "https://deb.debian.org/debian/pool/main/b/binutils/binutils-common_2.44-3_arm64.deb"
+  },
+  "gcc": {
+    "version": "4:14.2.0-1",
+    "bytes": 5136,
+    "sha256": "f543b52e29a6780a78c73cf08e551e8e524d623c1092c477cfd8beb5285a86f5",
+    "url": "https://deb.debian.org/debian/pool/main/g/gcc-defaults/gcc_14.2.0-1_arm64.deb"
+  },
+  "gcc-14": {
+    "version": "14.2.0-19",
+    "bytes": 529264,
+    "sha256": "f4ba77903d7efc3c64c69a8a98c7efa8ea1ae4331521bb74abd76bcc43f1b576",
+    "url": "https://deb.debian.org/debian/pool/main/g/gcc-14/gcc-14_14.2.0-19_arm64.deb"
+  },
+  "gcc-14-aarch64-linux-gnu": {
+    "version": "14.2.0-19",
+    "bytes": 17686496,
+    "sha256": "5ff736a332ba5d60ad463355ed25c8c39da1281acf9155cc2f8a55fc1d478be8",
+    "url": "https://deb.debian.org/debian/pool/main/g/gcc-14/gcc-14-aarch64-linux-gnu_14.2.0-19_arm64.deb"
+  },
+  "gcc-aarch64-linux-gnu": {
+    "version": "4:14.2.0-1",
+    "bytes": 1440,
+    "sha256": "c8390408ed90cc96d4fead68e313ed5ce147f1654807c23235818d535d2d7d7e",
+    "url": "https://deb.debian.org/debian/pool/main/g/gcc-defaults/gcc-aarch64-linux-gnu_14.2.0-1_arm64.deb"
+  },
+  "libasan8": {
+    "version": "14.2.0-19",
+    "bytes": 2577836,
+    "sha256": "5621bd583a3390b45726a8eebe23601f7fad86a25193e5349976cbf17e2bc9ad",
+    "url": "https://deb.debian.org/debian/pool/main/g/gcc-14/libasan8_14.2.0-19_arm64.deb"
+  },
+  "libbinutils": {
+    "version": "2.44-3",
+    "bytes": 660392,
+    "sha256": "c51c0cc0272202d00fc3e6da8b96bfed2a428c239b689363abddd3bac6bd7a02",
+    "url": "https://deb.debian.org/debian/pool/main/b/binutils/libbinutils_2.44-3_arm64.deb"
+  },
+  "libcc1-0": {
+    "version": "14.2.0-19",
+    "bytes": 42164,
+    "sha256": "f5e390b5fd65432b820afa403a61ab4d6286948fc07ca3aacb4d230a81f5c9a5",
+    "url": "https://deb.debian.org/debian/pool/main/g/gcc-14/libcc1-0_14.2.0-19_arm64.deb"
+  },
+  "libctf-nobfd0": {
+    "version": "2.44-3",
+    "bytes": 152088,
+    "sha256": "7b1894cbd09bd59507af259ba680a1f5d3b68c6ba9e5d69508ea2d75b3f01be6",
+    "url": "https://deb.debian.org/debian/pool/main/b/binutils/libctf-nobfd0_2.44-3_arm64.deb"
+  },
+  "libctf0": {
+    "version": "2.44-3",
+    "bytes": 84232,
+    "sha256": "12cb7df9eafd965c00c38a8720c5b78e7b0106390f69fe180a3b3589f407d550",
+    "url": "https://deb.debian.org/debian/pool/main/b/binutils/libctf0_2.44-3_arm64.deb"
+  },
+  "libgcc-14-dev": {
+    "version": "14.2.0-19",
+    "bytes": 2358568,
+    "sha256": "64b8ebc7182a69aa9525df6eab5e7eb849b947e350d821549f8a8a3e9b19e5ba",
+    "url": "https://deb.debian.org/debian/pool/main/g/gcc-14/libgcc-14-dev_14.2.0-19_arm64.deb"
+  },
+  "libgprofng0": {
+    "version": "2.44-3",
+    "bytes": 667648,
+    "sha256": "4642014c84f3d070d889725900fbd23165189597d45deddc7bdcf9928de9e32e",
+    "url": "https://deb.debian.org/debian/pool/main/b/binutils/libgprofng0_2.44-3_arm64.deb"
+  },
+  "libhwasan0": {
+    "version": "14.2.0-19",
+    "bytes": 1442000,
+    "sha256": "5a758db399fafd354b6488c4f250b7670fb1f61c31b4e4f329d0fbb750a17084",
+    "url": "https://deb.debian.org/debian/pool/main/g/gcc-14/libhwasan0_14.2.0-19_arm64.deb"
+  },
+  "libitm1": {
+    "version": "14.2.0-19",
+    "bytes": 24192,
+    "sha256": "d6f0255b498af876ab7bf4420672e43cbe58dcd577f0711131cbfbcbee283cdb",
+    "url": "https://deb.debian.org/debian/pool/main/g/gcc-14/libitm1_14.2.0-19_arm64.deb"
+  },
+  "liblsan0": {
+    "version": "14.2.0-19",
+    "bytes": 1161132,
+    "sha256": "488a54a5fe01a926ae16d73dc7ea9f530f1bf63fae73640f741695eec2541a38",
+    "url": "https://deb.debian.org/debian/pool/main/g/gcc-14/liblsan0_14.2.0-19_arm64.deb"
+  },
+  "libsframe1": {
+    "version": "2.44-3",
+    "bytes": 77772,
+    "sha256": "d4a90764fa79858347aaa3197bc4489404f005d9cdbea9b2ec75a607ea5ff518",
+    "url": "https://deb.debian.org/debian/pool/main/b/binutils/libsframe1_2.44-3_arm64.deb"
+  },
+  "libtsan2": {
+    "version": "14.2.0-19",
+    "bytes": 2383440,
+    "sha256": "c767c05f3dade13b5780478366029f2ff32e44bea852c6a4d7a1f93f1363d3e3",
+    "url": "https://deb.debian.org/debian/pool/main/g/gcc-14/libtsan2_14.2.0-19_arm64.deb"
+  },
+  "libubsan1": {
+    "version": "14.2.0-19",
+    "bytes": 1038924,
+    "sha256": "b5539003465ea1e60f66b9e3a1019da182e826c82d480944f3656b12351c74c8",
+    "url": "https://deb.debian.org/debian/pool/main/g/gcc-14/libubsan1_14.2.0-19_arm64.deb"
+  },
+  "linux-headers-7.0.0-g122c2c22d838": {
+    "version": "7.0.0-g122c2c22d838-1",
+    "bytes": 9113684,
+    "sha256": "4d1fb6b7f3b7633ac8d42b5c1d4638bccfc81a09e6a62c845f0609be264a82d6",
+    "url": "https://apt-repo.arduino.cc/pool/main/l/linux-upstream/linux-headers-7.0.0-g122c2c22d838_7.0.0-g122c2c22d838-1_arm64.deb"
+  },
+  "make": {
+    "version": "4.4.1-2",
+    "bytes": 452396,
+    "sha256": "043219839669c431def9bb410c4a827f115ee5bf377469d55c4ed905f81f73be",
+    "url": "https://deb.debian.org/debian/pool/main/m/make-dfsg/make_4.4.1-2_arm64.deb"
+  }
+}

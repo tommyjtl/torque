@@ -1,0 +1,28 @@
+{
+  "failure_evidence": "User-pasted stderr and complete desktop-trial-badmatch.json copied from board",
+  "cause": "The trial disabled the device before setting libinput Calibration Matrix. The matching driver source rejects driver property changes when its libinput device is disabled.",
+  "format_review": "xinput --type=float already selects format 32; the request format was not the identified cause.",
+  "sources": [
+    {
+      "url": "https://sources.debian.org/data/main/x/xserver-xorg-input-libinput/1.5.0-1/src/xf86libinput.c",
+      "package_source_version": "1.5.0-1",
+      "sha256": "1b97307fa2d83e39fd3feee79898304281b16dd23689924c5bffbd3889e9c7bb",
+      "reviewed_functions": [
+        "xf86libinput_check_device",
+        "LibinputSetPropertyCalibration"
+      ]
+    },
+    {
+      "url": "https://sources.debian.org/data/main/x/xinput/1.6.4-1/src/property.c",
+      "package_source_version": "1.6.4-1",
+      "sha256": "1e8bf4ea3b5610f5e2a70f205d8161db64d3487ef9fc54d5c3efd957d8b421f9",
+      "reviewed_functions": [
+        "set_prop",
+        "do_set_prop_xi2"
+      ]
+    }
+  ],
+  "fix": "Require identity libinput calibration without writing it; apply and restore only the X11 CTM. Send structured setup errors and before-properties while the UI remains available for cleanup.",
+  "kernel_module_changed": false,
+  "retry_requires_reboot": false
+}

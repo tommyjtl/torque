@@ -16,8 +16,42 @@ def command(*arguments):
     return json.loads(result.stdout)
 
 
+def standby_readback(board, timeout=5):
+    """Allow the post-reset renderer tick, then require matching moving frames."""
+    from torque import Frame
+    from torque.media_status import standby_clip
+    frames = standby_clip()
+    def body(frame):
+        return tuple(p for i, p in enumerate(frame.pixels) if i % 13 < 10)
+    hearts = {body(frame) for frame in frames}
+    observed = set()
+    deadline = time.monotonic() + timeout
+    while time.monotonic() < deadline:
+        matrix = board.snapshot()['matrix']
+        index = matrix.get('frame_index')
+        match = None
+        if (matrix.get('playing') and matrix.get('preset') == 1 and matrix.get('bits') == 3 and
+                matrix.get('frame_count') == len(frames) and type(index) is int and 0 <= index < len(frames) and
+                matrix['frame_hex'] == frames[index].to_hex()):
+            match = body(frames[index])
+        elif matrix.get('playing') is False and matrix.get('preset') == 0 and matrix.get('bits') == 3:
+            # Live media draws single frames. Verify that the heartbeat itself moves.
+            candidate = Frame.from_hex(matrix['frame_hex'], bits=3)
+            shape = body(candidate)
+            if shape in hearts and candidate.pixels[-3:] in ((1, 1, 1), (7, 7, 7)):
+                match = shape
+        if match is not None:
+            observed.add(match)
+            if len(observed) >= 2:
+                return True
+        else:
+            observed.clear()
+        time.sleep(.05)
+    return False
+
+
 def verify(*, models=False, reset=False):
-    from torque import Board, Frame
+    from torque import Board
     from torque.installation import verify_python_sources
     before = command('status', '--json')
     if before['active'] or before['pending'] or before['device']['owner'] is not None:
@@ -55,11 +89,10 @@ def verify(*, models=False, reset=False):
                           current['device']['display_mode'] == 'user')
         standby = command('reset', '--json')
         with Board() as board:
-            state = board.snapshot()
-        cue = Frame.from_rows(json.loads((Path(settings['release_root']) / 'assets/status.json').read_text())['standby'])
+            idle = standby_readback(board)
         report.update(blank=blank, standby=standby, blank_retained=blank_retained,
-                      standby_readback=state['matrix']['frame_hex'] == cue.to_hex())
-        if not blank_retained or not report['standby_readback']:
+                      standby_readback=idle)
+        if not blank['passed'] or not standby['passed'] or not blank_retained or not idle:
             raise RuntimeError('Reset readback/retention did not match')
     after = command('status', '--json')
     with Board() as board:

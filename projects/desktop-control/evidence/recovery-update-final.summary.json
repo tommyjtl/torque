@@ -1,0 +1,10 @@
+{
+  "checkpoint_pixels_match_saved_rocket": true,
+  "new_rocket_running_after_task_cleanup": true,
+  "app_running_at_task_cleanup": true,
+  "previous_saved_rocket_still_running": true,
+  "active_tasks": 0,
+  "pending_approvals": 0,
+  "release_id": "0.2.0-e4a848485e37",
+  "mcu_boot_id": 281143716
+}

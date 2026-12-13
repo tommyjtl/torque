@@ -1,0 +1,27 @@
+[Unit]
+Description=UNO Q Waveshare GT911 touch input
+After=systemd-udev-trigger.service torque-display.service
+Before=display-manager.service
+ConditionPathExists=/sys/firmware/devicetree/base/chosen/torque,dsi-trial
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/bin/python3 -B -I /usr/local/lib/torque-touch/1169e1ef836b4911293a/service.py start
+ExecStop=/usr/bin/python3 -B -I /usr/local/lib/torque-touch/1169e1ef836b4911293a/service.py stop
+ExecStopPost=/usr/bin/python3 -B -I /usr/local/lib/torque-touch/1169e1ef836b4911293a/service.py stop
+RuntimeDirectory=torque-touch
+RuntimeDirectoryMode=0755
+RuntimeDirectoryPreserve=restart
+TimeoutStartSec=25
+TimeoutStopSec=15
+NoNewPrivileges=yes
+ProtectSystem=full
+ProtectHome=yes
+PrivateTmp=yes
+CapabilityBoundingSet=CAP_SYS_MODULE
+RestrictAddressFamilies=AF_UNIX
+UMask=0022
+
+[Install]
+WantedBy=multi-user.target

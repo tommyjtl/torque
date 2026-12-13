@@ -1,0 +1,8 @@
+{
+  "tests": 568,
+  "skipped": 15,
+  "result": "OK",
+  "double_tap_user_confirmed": true,
+  "login_autostart_installed": true,
+  "reboot_persistence_tested": false
+}

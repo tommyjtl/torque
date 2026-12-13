@@ -1,0 +1,41 @@
+{
+  "passed": true,
+  "model": "MiniMaxAI/MiniMax-M3.1-Flash",
+  "model_calls": 6,
+  "elapsed_seconds": 22.611,
+  "synthetic_live_events": true,
+  "openai_model_calls": 0,
+  "microphone_opened": false,
+  "playback_started": false,
+  "last_stop": null,
+  "permissions": "full",
+  "validation_corrections": 0,
+  "cleanup_completed": true,
+  "result": {
+    "runtime_records": {
+      "saved_document": {
+        "path": "projects/desktop-control/outputs/drawing-dd2cf0f3c178.png",
+        "file_verified": true,
+        "semantic_shape_verified": false
+      }
+    },
+    "planner_observation": "Drew a rocket outline in a fresh rgbPaint document and saved it; the PNG file was independently verified at projects/desktop-control/outputs/drawing-dd2cf0f3c17"
+  },
+  "tools": [
+    "apps_list",
+    "app_open",
+    "paint_select",
+    "draw_path",
+    "paint_save"
+  ],
+  "saved_document": {
+    "path": "projects/desktop-control/outputs/drawing-dd2cf0f3c178.png",
+    "sha256": "ca40136d8c49d652e43009eb88f09f2dd19b8670a95084c78399a1a03eedd8dc",
+    "bytes": 1327,
+    "ink_pixels": 598,
+    "file_verified": true,
+    "semantic_shape_verified": false
+  },
+  "desktop_leases_after": 0,
+  "daemon_epoch_unchanged": true
+}

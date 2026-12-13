@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "overlay_visible_on_display": true,
+  "overlay_absent_from_app_capture": true,
+  "application_pixels_preserved": true,
+  "capture_source": "xcomposite-client-pixmap",
+  "input_events_sent": 0,
+  "model_calls": 0,
+  "synthetic_only": true,
+  "owned_fixture_closed": true
+}

@@ -116,6 +116,8 @@ Mac guard tracking uses the existing YOLO11n detector and short RGB patch tracke
 
 Open [UNO Q live](http://127.0.0.1:8792/) and choose **Open board game** to start paused at the level entrance in a fresh private profile. **Single step** runs one decision and pauses. The first single step asks Gemma to choose a left or right turn at the entrance. **Play** continues choosing inputs and **Close game** releases the board display. **Fire** requires a fresh sighting of a living opponent ahead and available ammunition. The dashboard shows the shell count and kill tally. [Static preview HTML](agent_view/board.html) · [Preview JavaScript](agent_view/board.js)
 
+To share the Observatory with devices on a trusted LAN, add `--lan 192.168.1.10/24` to the Mac launch command, using the Mac's private IPv4 address and subnet prefix. Open the LAN URL printed at startup on the other device. Both URLs connect to the same session. Devices on that subnet can view the dashboard and use its board controls.
+
 With the game closed, edit **Board address** in **Game settings** if the Mac can no longer reach the board at `tommy-uno-q.local`. The field accepts a hostname, an IPv4 address, or `user@host`. A bare host uses the `arduino` account. **Open board game** and **First encounter** verify or stage the bundle and start the bridge at the same address. The running Observatory remembers the last submitted address. `--board` sets the initial address when launching a new Observatory.
 
 Check **Unlimited health** in **Game settings** before opening a game to enable native Quake invulnerability for that practice run. This works from the entrance and in **First encounter**. The control clears when the game closes.

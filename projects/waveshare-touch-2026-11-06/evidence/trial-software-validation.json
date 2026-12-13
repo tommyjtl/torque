@@ -1,0 +1,8 @@
+{
+  "command": "python3 -m unittest discover -s tests -v",
+  "tests": 512,
+  "skipped": 15,
+  "result": "OK",
+  "physical_touch_tested": false,
+  "native_C_protocol_test_executed": true
+}

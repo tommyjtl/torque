@@ -1,0 +1,21 @@
+{
+  "date": "2026-11-08",
+  "checks": [
+    "Auto is the fresh default",
+    "idle is a small dots-only pill without empty captions",
+    "routine status heading is visually hidden",
+    "Auto proceeds without an approval pause",
+    "Auto still waits for verification before completion",
+    "caption card is compact without a status row",
+    "explicit approval choice persists across refresh",
+    "Ask first blocks drawing",
+    "manual rejection hands control back",
+    "interruption still prevents late completion",
+    "hold ends and collapses to the dots",
+    "both layouts fit 320/375/900 px with separated caption labels",
+    "no script errors"
+  ],
+  "errors": [],
+  "model_calls": 0,
+  "board_actions": 0
+}

@@ -1,6 +1,6 @@
 # Bill of materials
 
-Hardware inventory and planned additions as of October 25, 2026.
+Hardware inventory and planned additions as of October 26, 2026.
 Prices are in USD, using the item prices shown in the supplied order/product
 screenshots before cashback or other discounts, except for the M-1 retail
 reference noted below. Tax, shipping and recycling fees are excluded; these are
@@ -23,17 +23,18 @@ Accessories and expansion hardware for the current and planned build.
 | Anker Nano Power Bank, 5,000mAh, 22.5W, built-in USB-C connector | Portable power for the board. | In use | 1 | $23.99 | [Anker](https://www.anker.com/products/a1653-usb-c-portable-charger-5000mah) |
 | Arduino UNO Media Carrier (`ASX00083`) | Carrier for display, camera and audio connections. | In use | 1 | $19.99 | [Arduino](https://store-usa.arduino.cc/products/uno-media-carrier) |
 | teenage engineering M-1 | Voice input using the microphone only. | In use | 1 | $79.00 | [teenage engineering](https://teenage.engineering/products/op-z/m-1) |
-| Waveshare 2.8inch DSI LCD, 480 × 640, IPS capacitive touch | Compact display for the Linux side through the Media Carrier. | Planned | 1 | $56.99 | [Waveshare](https://www.waveshare.com/2.8inch-dsi-lcd.htm) |
+| Waveshare 2.8inch DSI LCD, 480 × 640, IPS capacitive touch | Compact display for the Linux side through the Media Carrier. | Purchased; awaiting bring-up | 1 | $56.99 | [Waveshare](https://www.waveshare.com/2.8inch-dsi-lcd.htm) |
 
 The M-1 is already owned. Its price is the manufacturer's
 [$79 retail reference for the complete headset](https://teenage.engineering/store/m-1/),
 checked October 25, 2026; the amount originally paid was not supplied. Only its
 microphone is used in this build.
 
-The display price is from the supplied Amazon listing; the link is the original
-Waveshare product page, whose price may differ. The display is not yet purchased
-or tested with the UNO Q. See the [display investigation](journal/2026-10-24-compact-dsi-display.md)
-for integration status.
+The display price is the Amazon listing's item price, not a supplied receipt
+total; the manufacturer price may differ. The user confirmed purchasing the
+[DSI model](https://www.amazon.com/dp/B0B2LKQ2QB) on October 26. It has not been
+tested with the UNO Q. See the [bring-up plan](design-spec/2026-10-26-compact-dsi-bring-up.md)
+and [display investigation](journal/2026-10-24-compact-dsi-display.md).
 
 ## Microphone alternative under consideration
 

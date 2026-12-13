@@ -1,5 +1,14 @@
 # Torque command reference
 
+Use `torque --voice` for automatic speech input with an editable transcript before
+sending. Wait for the opening sweep, speak, and press Enter to finish. Review and
+edit, then Enter sends. Ctrl-C pauses recording for typed input.
+See the [voice input guide](voice.md) for cues, controls and setup.
+
+Interactive terminals show purple branding and labels, the `>` prompt, and a
+single animated working row. Speech recognition uses the same spinner. See
+[terminal feedback](terminal-ui.md) for streaming, approval and plain-output behavior.
+
 This guide covers the current Torque CLI, checked against its implementation and
 the validation board's installed help on 2026-10-26. Torque is the user command;
 stock `fx` remains a separate application with its own commands and settings.
@@ -197,6 +206,35 @@ capture and requests routing/matrix cleanup; the helper also detects parent
 exit. See the [example guide](../examples/07-microphone-level-meter/README.md)
 for the supported source, duration limits and cleanup limitations.
 
+The local speech example uses matching CLI and matrix cues for one sentence:
+
+```bash
+torque example speech-recognition
+torque example speech-recognition --seconds 10
+torque example speech-recognition --input-boost 1
+torque example --mode check speech-recognition
+torque example --mode preview speech-recognition
+```
+
+In the speech example, press Enter at Ready, stay quiet while the microphone
+prepares, then speak after the left-to-right sweep. Enter finishes with a
+right-to-left sweep; the default speaking limit is 20 seconds. Recognition uses
+three animated dots. Voice chat starts recording automatically instead.
+The microphone closes before local CPU transcription, then the CLI prints the
+text and the matrix shows completion. No spoken command is executed. Audio stays
+in memory by default; `--save` explicitly retains a private WAV and diagnostic
+metadata outside the repository for later replay. The CLI reports whether Enter
+or the time limit ended capture. Ctrl-C requests cleanup. The prepared Zipformer assets must already
+exist under `WORKSPACE/projects/zipformer-cpu`; `--runtime-dir` overrides that
+location. Check and preview never record. See the
+[speech example guide](../examples/08-speech-recognition/README.md) for replay,
+experimental capture behavior and accuracy limitations.
+
+The default speech input boost is 3× after normalization, with soft peak
+limiting. `--input-boost 1` restores the previous recognizer level; 1..3 is
+accepted. Saved WAVs preserve the original capture rather than this boosted
+signal; saved metadata includes the actual recognizer input levels.
+
 ### Add an example to the catalog
 
 Add `examples/<folder>/main.py` and an `example.toml` alongside it:
@@ -309,7 +347,8 @@ torque reset --blank
 
 Reset cancels active work and pending approvals, stops managed programs and
 matrix playback, turns MCU RGB LEDs 3/4 off, and verifies readback. Default reset
-restores standby; `--blank` retains an all-zero matrix instead. An independently
+resumes the idle Heart Pulse after cleanup; `--blank` retains an all-zero matrix
+instead. An independently
 launched program still owning the device is reported busy rather than killed.
 The Linux user RGB LED is reported unmanaged/skipped in this version.
 
@@ -357,10 +396,13 @@ framebuffer/GPIO evidence, not optical observation.
 
 When the matrix is available for session status, normal standby loops Heart
 Pulse (1.4 seconds per double beat) and active work loops Half Helix (0.96
-seconds per cycle). Approval waiting and errors keep their static symbols.
-Retained drawings and foreground programs take priority. Ctrl-C/reset leaves
-the steady standby dot with playback stopped; normal animation resumes at the
-next status transition or explicit `matrix_release`. The gallery's 25 ms frame
+seconds per cycle). Approval waiting keeps its static symbol. Errors loop a
+centered 3×3 block with Heart Pulse's 1.4-second double-beat timing.
+Retained drawings and foreground programs take priority. A successful Ctrl-C or
+normal reset resumes Heart Pulse on the coordinator's next rendering tick,
+without needing another prompt or status change. Reset verifies a stopped,
+static checkpoint before releasing cleanup; `--blank` stays blank, and a failed
+reset blocks automatic repainting. The gallery's 25 ms frame
 default is independent of these cues. See the
 [status animation design](design-spec/2026-10-25-status-animations.md).
 
@@ -409,6 +451,25 @@ The examples scope uses the active application's code and dependencies. An
 identical resulting source/dependency identity returns `unchanged` without a
 restart. New Python/Node/device-SDK dependencies or a different controller bundle
 require a separately reviewed update; they are not repaired automatically.
+
+The terminal frontend has one explicit reviewed bundle path. After installing
+the updater support through a normal dependency-preserving application update,
+prepare the frontend release with the two pinned, hash-verified pure-Python
+wheels (`prompt_toolkit` 3.0.53 and `wcwidth` 0.2.13):
+
+```bash
+torque update prepare --source ~/reviewed-tui-source --frontend-bundle ~/reviewed-tui-wheels
+torque update apply UPDATE_ID
+torque update status UPDATE_ID
+```
+
+This option permits only those exact additions; it cannot remove or upgrade an
+existing dependency or change build tools, Node, the SDK or firmware. Installation
+runs offline in a temporary home-directory seed. The candidate is then built and
+verified at its final managed prefix, using the usual activation/recovery path.
+Normal `prepare` still refuses dependency changes without the explicit bundle.
+Repeated identical source/bundle preparation is a no-op. The active environment,
+service, sudo policy and boot defaults are not modified by preparation.
 
 Apply refuses active turns, approvals, model operations, reset, device owners and
 managed programs. It never cancels them to make room. `torque run` and live example

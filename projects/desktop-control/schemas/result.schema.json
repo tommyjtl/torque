@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Desktop runtime result v1",
+  "type": "object",
+  "required": [
+    "receipt"
+  ],
+  "properties": {
+    "receipt": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": 1
+        },
+        "task_id": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{32}$"
+        },
+        "task_revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000
+        },
+        "operation_id": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{32}$"
+        },
+        "tool": {
+          "enum": [
+            "apps_list",
+            "windows_list",
+            "app_open",
+            "window_observe",
+            "window_focus",
+            "window_close",
+            "window_fit",
+            "click",
+            "type_text",
+            "element_click",
+            "element_type",
+            "terminal_command",
+            "press_keys",
+            "draw_path",
+            "paint_select",
+            "paint_save",
+            "task_status",
+            "task_cancel",
+            "session_end",
+            "overlay_close",
+            "finish",
+            "clarify"
+          ]
+        },
+        "status": {
+          "enum": [
+            "read",
+            "dispatched",
+            "window_verified",
+            "file_verified"
+          ]
+        },
+        "command_digest": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      },
+      "required": [
+        "schema_version",
+        "task_id",
+        "task_revision",
+        "operation_id",
+        "tool",
+        "status",
+        "command_digest"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": true,
+  "description": "Tool-specific observed data accompanies the strict receipt. It is emitted by the runtime, never accepted from a model."
+}

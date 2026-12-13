@@ -1,0 +1,55 @@
+{
+  "evidence_source": "Complete original JSON retrieved from the user-run visual trial on the board",
+  "source_file": "visual-trial.json",
+  "source_sha256": "cb2fe89c0465d920f07268715afe2dddf277f2db6b051d006346f3a43c9e3603",
+  "mapping_passed": true,
+  "normalized_matrix": [
+    -1,
+    0,
+    1,
+    0,
+    -1,
+    1,
+    0,
+    0,
+    1
+  ],
+  "accepted_tap_count": 5,
+  "accepted_tap_error_pixels": {
+    "min": 3.408989400108402,
+    "median": 14.721200097294656,
+    "mean": 13.28910976679749,
+    "max": 21.34302220868728
+  },
+  "missed_tap_count": 1,
+  "missed_tap_note": "One 35.28-pixel attempt was rejected at the 28-pixel threshold; the retry passed. Touch placement includes human aiming error.",
+  "drag_result": {
+    "samples": 42,
+    "path_bins": 9,
+    "max_step_pixels": 50.71527501928612,
+    "start_error_pixels": 12.47160034860853,
+    "end_error_pixels": 15.618874549627929,
+    "released": true,
+    "passed": true
+  },
+  "visual_process": {
+    "ready": true,
+    "uid": 1000,
+    "size": [
+      640,
+      480
+    ],
+    "video_driver": "x11"
+  },
+  "frames": 56,
+  "downs_seen": 7,
+  "releases_seen": 7,
+  "driver_stats": "polls=520 reports=148 errors=0 ack_errors=0 halted=0",
+  "elapsed_seconds": 12.822238331000335,
+  "trial_removed": true,
+  "protected_baseline_preserved": true,
+  "desktop_calibration_changed": false,
+  "normal_desktop_input_path_tested": false,
+  "multitouch_tested": false,
+  "startup_persistence_tested": false
+}

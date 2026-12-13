@@ -1,0 +1,75 @@
+// SPDX-License-Identifier: GPL-2.0
+// Qualcomm/Linux-side image bring-up. Touch remains disabled for the first gate.
+/dts-v1/;
+/plugin/;
+
+/ {
+	fragment@0 {
+		target = <&cci>;
+		__overlay__ {
+			status = "okay";
+		};
+	};
+
+	fragment@1 {
+		target = <&cci_i2c0>;
+		__overlay__ {
+			#address-cells = <1>;
+			#size-cells = <0>;
+			clock-frequency = <100000>;
+			status = "okay";
+
+			ws_panel: panel@45 {
+				compatible = "waveshare,2.8inch-panel";
+				reg = <0x45>;
+				rotation = <0>;
+
+				port {
+					ws_panel_in: endpoint {
+						remote-endpoint = <&mdss_dsi0_out>;
+					};
+				};
+			};
+
+			goodix@14 {
+				compatible = "goodix,gt911";
+				reg = <0x14>;
+				touchscreen-size-x = <480>;
+				touchscreen-size-y = <640>;
+				touchscreen-inverted-y;
+				touchscreen-swapped-x-y;
+				status = "disabled";
+			};
+		};
+	};
+
+	fragment@2 {
+		target = <&mdss_dsi0>;
+		__overlay__ {
+			vdda-supply = <&pm4125_l5>;
+			status = "okay";
+		};
+	};
+
+	fragment@3 {
+		target = <&mdss_dsi0_out>;
+		__overlay__ {
+			remote-endpoint = <&ws_panel_in>;
+			data-lanes = <0 1>;
+		};
+	};
+
+	fragment@4 {
+		target = <&anx7625>;
+		__overlay__ {
+			status = "disabled";
+		};
+	};
+
+	fragment@5 {
+		target-path = "/chosen";
+		__overlay__ {
+			torque,dsi-trial = "waveshare-2-8-image-v1";
+		};
+	};
+};

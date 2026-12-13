@@ -318,15 +318,14 @@ def check(plan, account, after_boot=False):
             raise RuntimeError('A denied file write was not verified')
         time.sleep(.5)
         with Board() as board:
+            if not module('verify-controls').standby_readback(board):
+                raise RuntimeError('Idle Heart Pulse was not restored')
             snapshot, health = board.snapshot(), board.health()
-        standby = Frame.from_rows(json.loads((ROOT / 'assets/status.json').read_text())['standby']).to_hex()
-        if snapshot['matrix']['frame_hex'] != standby or snapshot['matrix']['playing']:
-            raise RuntimeError('Idle framebuffer was not restored')
         preserved(plan)
         report.update(passed=True, linux_boot_id=boot, reboot_verified=after_boot,
                       service_user=service_user, credential_persisted=True, permission_denial=True,
                       workspace_preserved=True, global_fx_preserved=True, private_socket=True,
-                      cli_without_activation=True, exact_idle_framebuffer=True,
+                      cli_without_activation=True, animated_idle_readback=True,
                       controller_boot_id=snapshot['boot_id'], health=health)
     except Exception as error:
         report['error'] = str(error)

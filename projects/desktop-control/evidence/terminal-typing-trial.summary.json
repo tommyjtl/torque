@@ -1,0 +1,25 @@
+{
+  "passed": true,
+  "cloud_model": "MiniMaxAI/MiniMax-M3.1-Flash",
+  "model_calls": 9,
+  "tools": [
+    "windows_list",
+    "window_observe",
+    "terminal_command",
+    "window_observe",
+    "terminal_command",
+    "window_observe",
+    "window_observe",
+    "terminal_command"
+  ],
+  "terminal_cwd_changed_to_home": true,
+  "last_stop": null,
+  "validation_corrections": 0,
+  "synthetic_request": true,
+  "openai_calls": 0,
+  "microphone_opened": false,
+  "fixture_window_only": true,
+  "elapsed_seconds": 26.528,
+  "desktop_tasks_after": 0,
+  "pending_approvals_after": 0
+}

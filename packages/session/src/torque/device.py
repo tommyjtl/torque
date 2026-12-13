@@ -9,6 +9,7 @@ import tempfile
 from pathlib import Path
 from unoq_control import Board, Frame
 from .status_display import StatusDisplay
+from .media_status import MEDIA_HZ, PROBE_INTERVAL, MediaInputs, QUIET
 
 READS = {'system.info', 'system.capability', 'matrix.status'}
 WRITES = {'rgb.set', 'matrix.draw', 'matrix.clear', 'matrix.stop', 'matrix.begin',
@@ -25,7 +26,11 @@ class Device:
         self.lock = threading.RLock()
         self.board = self.watcher = None
         self.display = None
+        self.media_inputs = MediaInputs()
+        self.media_state = QUIET
         self.owner = None
+        self.voice_owner = None
+        self.voice_state = None
         self.maintenance = False
         self.reset_fault = False
         self.staging_upload = None
@@ -51,6 +56,15 @@ class Device:
     def run(self):
         while not self.stop.is_set():
             try:
+                started = time.monotonic()
+                # Read Linux activity outside the lock used for foreground device requests.
+                with self.lock:
+                    observing = self.board is not None and self.standby_available()
+                if observing:
+                    media = self.media_inputs.sample(started)
+                else:
+                    self.media_inputs.close()
+                    media = QUIET
                 with self.lock:
                     if self.board is None:
                         board = self.factory(timeout=2)
@@ -72,14 +86,20 @@ class Device:
                     if not self.snapshot or self.snapshot.get('stale'):
                         raise RuntimeError('Controller telemetry is stale')
                     self.error = None
+                    self.media_state = media if self.standby_available() else QUIET
                     self.render()
                 try:
-                    event = self.watcher.get(timeout=0.2)
+                    period = PROBE_INTERVAL if observing else .2
+                    if self.media_state.active:
+                        period = 1 / MEDIA_HZ
+                    event = self.watcher.get(timeout=max(0., started + period - time.monotonic()))
                     self.publish({'type': 'device.event', 'event': event})
                 except queue.Empty:
                     pass
             except Exception as error:
+                self.media_inputs.close()
                 with self.lock:
+                    self.media_state = QUIET
                     self.error = str(error)
                     if self.snapshot:
                         self.snapshot['stale'] = True
@@ -91,12 +111,49 @@ class Device:
                     self.rendered = None
                 self.stop.wait(2)
 
+    def render_state(self):
+        if self.voice_owner and self.voice_state and self.state not in ('working','waiting'):
+            if self.state=='standby' or self.voice_state!='ready':
+                return 'voice-'+self.voice_state
+        return self.state
+
     def render(self):
-        if not self.maintenance and not self.reset_fault and self.owner is None and self.intent is None and self.rendered != self.state:
-            if self.display is None or self.display.board is not self.board:
-                self.display = StatusDisplay(self.board, self.frames)
-            self.display.show(self.state)
-            self.rendered = self.state
+        target=self.render_state()
+        if not self.status_available():
+            return
+        if self.display is None or self.display.board is not self.board:
+            self.display = StatusDisplay(self.board, self.frames)
+            self.rendered = None
+        if target == 'standby' and self.media_state.active:
+            self.display.show_media(self.media_state, time.monotonic(), force=self.rendered != 'standby-media')
+            self.rendered = 'standby-media'
+        elif self.rendered != target:
+            self.display.show(target)
+            self.rendered = target
+
+    def status_available(self):
+        return not self.maintenance and not self.reset_fault and self.owner is None and self.intent is None
+
+    def standby_available(self):
+        return self.status_available() and self.render_state() == 'standby'
+
+    def voice(self,client,action,phase=None):
+        """Connection-scoped status only; never acquire hardware or erase intent."""
+        with self.lock:
+            if action=='release':
+                if self.voice_owner==client:self.voice_owner=self.voice_state=None
+            elif action=='claim':
+                if self.maintenance:raise RuntimeError('A control operation is in progress')
+                if self.voice_owner not in (None,client):raise RuntimeError('Another terminal is using voice mode')
+                if self.voice_owner is None:self.voice_owner,self.voice_state=client,'ready'
+            elif action=='state':
+                if self.voice_owner!=client:raise RuntimeError('This terminal does not own the voice session')
+                if phase not in ('ready','loading','preparing','opening','closing','3','2','1','listening','processing','done','empty','error'):
+                    raise ValueError('Unknown voice cue')
+                self.voice_state=phase
+            else:raise ValueError('Unknown voice action')
+            if self.board is not None and self.error is None:self.render()
+            return {'enabled':self.voice_owner is not None,'state':self.voice_state}
 
     def set_state(self, state):
         with self.lock:
@@ -107,6 +164,10 @@ class Device:
             return {'ready': self.board is not None and self.error is None,
                     'error': self.error, 'owner': self.owner,
                     'display_state': self.state, 'snapshot': copy.deepcopy(self.snapshot),
+                    'standby_media': {'speaker': self.media_state.speaker, 'bars': self.media_state.bars,
+                                      'mic': self.media_state.mic, 'camera': self.media_state.camera}
+                                     if self.standby_available() and self.board is not None else None,
+                    'voice_mode': self.voice_owner is not None, 'voice_state': self.voice_state,
                     'display_mode': 'program' if self.owner else 'user' if self.intent else 'status',
                     'retained_matrix': copy.deepcopy(self.intent), 'intent_note': self.intent_note,
                     'evidence': 'firmware framebuffer and GPIO readback; no optical measurement',
@@ -245,6 +306,8 @@ class Device:
 
     def release(self, client):
         with self.lock:
+            if self.voice_owner==client:
+                self.voice_owner=self.voice_state=None
             if self.owner == client:
                 self.owner = None
                 self.rendered = None
@@ -293,7 +356,10 @@ class Device:
                 self.snapshot = after
                 result['passed'] = all(components[name]['status'] == 'completed' for name in ('matrix', 'rgb_3', 'rgb_4'))
                 self.state = 'standby'
-                self.rendered = 'standby'
+                # The verified static frame is only the reset checkpoint. Let
+                # normal status resume after the daemon releases maintenance;
+                # retained blank intent and reset_fault still block rendering.
+                self.rendered = None
                 if blank and matrix_ok:
                     self.intent = {'schema': 1, 'boot_id': boot, 'frame_hex': target.to_hex(), 'retained': True,
                                    'until': 'changed, program ownership or explicit status release'}
@@ -311,5 +377,7 @@ class Device:
         self.stop.set()
         self.thread.join(timeout=12)
         with self.lock:
+            if not self.thread.is_alive():
+                self.media_inputs.close()
             if self.board:
                 self.board.close()

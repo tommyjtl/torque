@@ -1,0 +1,7 @@
+{
+  "real_pygame_api_used": true,
+  "dummy_video": true,
+  "unknown_device_refused": true,
+  "finger_lookup_none_does_not_bypass_registration": true,
+  "physical_touch_tested": false
+}

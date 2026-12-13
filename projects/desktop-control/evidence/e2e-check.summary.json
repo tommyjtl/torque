@@ -1,0 +1,151 @@
+{
+  "current_checks_passed": true,
+  "real_voice_round_trip": {
+    "passed": true,
+    "real_gpt_live_session": true,
+    "real_gpt_live_delegations": 1,
+    "modular_model_calls": 7,
+    "tools": [
+      "apps_list",
+      "app_open",
+      "paint_select",
+      "window_observe",
+      "draw_path",
+      "paint_save"
+    ],
+    "saved_document": {
+      "path": "projects/desktop-control/outputs/drawing-3b80bf3d39d3.png",
+      "sha256": "bdd5f7b1a6b48e1d6d283fd1572e808b8eca1112d7a0236e217e7573411fdfb6",
+      "bytes": 1151,
+      "ink_pixels": 625,
+      "file_verified": true,
+      "semantic_shape_verified": false
+    },
+    "fixture_sha256": "1b6a8657160a4689bf5f41c10327801c3e6375c51b0166266493a4f149ea1aaa",
+    "fixture_terms_recognized": {
+      "paint": true,
+      "triangle": true,
+      "save": true
+    },
+    "fixture_bytes_sent": 217112,
+    "room_audio_bytes_sent": 0,
+    "physical_capture_blocks": 1877,
+    "physical_capture_nonzero_blocks": 1876,
+    "physical_output_helper_used": true,
+    "audio_output": "headset",
+    "application_playback_gain": 0.08,
+    "returned_audio_bytes": 1670400,
+    "spoken_reply_after_tool_result": true,
+    "voice_completion_text_after_tool_result": true,
+    "generated_path_spoken_without_request": false,
+    "final_usage_confirmed": true,
+    "session_closed_event": true,
+    "audio_helper_restored_and_closed": true,
+    "elapsed_seconds": 45.35,
+    "running_after_cleanup": false,
+    "desktop_leases_after": 0,
+    "pending_approvals_after": 0,
+    "daemon_epoch_unchanged": true,
+    "last_stop": null,
+    "voice_phase": "idle",
+    "voice_error": null,
+    "card_captured_synthetic_speech_only": true,
+    "transcripts_saved": false,
+    "room_recording_saved": false
+  },
+  "native_allow": {
+    "passed": true,
+    "simulated_human_tapped_native_allow": true,
+    "simulated_human_tapped_native_deny": false,
+    "scoped_pending_cancellation_confirmed": false,
+    "authorized_click_received_by_fixture": true,
+    "result_has_operation_receipt": true,
+    "denied_before_dispatch": false,
+    "model_calls": 0,
+    "microphone_opened": false,
+    "synthetic_only": true,
+    "owned_fixture_closed": true,
+    "pending_approvals_after": 0,
+    "desktop_leases_after": 0
+  },
+  "native_deny": {
+    "passed": true,
+    "simulated_human_tapped_native_allow": false,
+    "simulated_human_tapped_native_deny": true,
+    "authorized_click_received_by_fixture": false,
+    "result_has_operation_receipt": false,
+    "denied_before_dispatch": true,
+    "model_calls": 0,
+    "microphone_opened": false,
+    "synthetic_only": true,
+    "owned_fixture_closed": true
+  },
+  "scoped_cancel_pending": {
+    "passed": true,
+    "simulated_human_tapped_native_allow": false,
+    "simulated_human_tapped_native_deny": false,
+    "scoped_pending_cancellation_confirmed": true,
+    "authorized_click_received_by_fixture": false,
+    "result_has_operation_receipt": false,
+    "denied_before_dispatch": true,
+    "model_calls": 0,
+    "microphone_opened": false,
+    "synthetic_only": true,
+    "owned_fixture_closed": true,
+    "pending_approvals_after": 0,
+    "desktop_leases_after": 0
+  },
+  "isolated_capture": {
+    "passed": true,
+    "overlay_visible_on_display": true,
+    "overlay_absent_from_app_capture": true,
+    "application_pixels_preserved": true,
+    "capture_source": "xcomposite-client-pixmap",
+    "input_events_sent": 0,
+    "model_calls": 0,
+    "synthetic_only": true,
+    "owned_fixture_closed": true
+  },
+  "cleanup": {
+    "source_hashes_match": true,
+    "mismatches": [],
+    "source_files": 8,
+    "release_id": "0.2.0-dc60e0317ffc",
+    "daemon_epoch": "8a24805cbbf5465a9fe83f0621ea717b",
+    "device_ready": true,
+    "active_turn": false,
+    "pending_approvals": 0,
+    "desktop_leases": 0,
+    "voice_aec_nodes_remaining": 0,
+    "overlay_closed": true,
+    "permission_mode": "auto"
+  },
+  "tests": {
+    "repository": 704,
+    "optional_skips": 16,
+    "native_arm64": 77
+  },
+  "fixes": [
+    "Late fragments of the same utterance refresh/replan instead of awaiting another delegation",
+    "Full desktop voice policy is separate from legacy shortcut-only policy",
+    "Quiet progress uses verified runtime records; routine speech omits generated paths/IDs"
+  ],
+  "historical_failure": "live-audio-late-fragment-before-fix.summary.json",
+  "audio_route_check": {
+    "headset_available": true,
+    "bluetooth_available": false,
+    "bluetooth_reason": "Connect your Bluetooth speaker before starting the voice session."
+  },
+  "limitations": [
+    "Input speech was synthesized; captured room audio was discarded locally",
+    "A person must still judge real-mic recognition quality and acoustic audibility",
+    "General arbitrary desktop tasks are not established by this paint workflow"
+  ],
+  "source_sha256": {
+    "projects/desktop-control/live_audio_trial.py": "0e9907b7e4b826ff8825276a36c99eb363a4a5e85f6f8424fd397a2d167db8f7",
+    "projects/desktop-control/approval_check.py": "7c67b3f06f2da3416027d464959f85e6d61ff0ec7df36ff54a4f75dcce8bfedc",
+    "projects/desktop-control/desktop_service.py": "a5443a9b8c1ed6b9e4460f735138809a72e3613f6447e11e4f38b1ac21df2f42",
+    "projects/desktop-control/desktop_tools.py": "0364f1ab9e67da1368e33a6f758250640b06078c90226a2465e9c859a38fca5c",
+    "projects/desktop-control/native-voice/desktop_info.py": "ccd0e892f155e75e2fefc26c8bbc290c7fd222091c7bd518a077fde6ef994c61"
+  }
+}

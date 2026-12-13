@@ -1,0 +1,68 @@
+{
+  "installed": true,
+  "package": "1169e1ef836b4911293a",
+  "service": "active",
+  "startup": "enabled",
+  "continuous_check": {
+    "seconds": 120.00134172400067,
+    "first": {
+      "polls": 2,
+      "reports": 2,
+      "errors": 0,
+      "ack_errors": 0,
+      "downs": 1,
+      "ups": 1,
+      "active": 0,
+      "degraded": 0,
+      "wait_release": 0,
+      "suspended": 0,
+      "recovery_checks": 0,
+      "recoveries": 0,
+      "uptime_ms": 128
+    },
+    "last": {
+      "polls": 4982,
+      "reports": 4,
+      "errors": 0,
+      "ack_errors": 0,
+      "downs": 1,
+      "ups": 1,
+      "active": 0,
+      "degraded": 0,
+      "wait_release": 0,
+      "suspended": 0,
+      "recovery_checks": 0,
+      "recoveries": 0,
+      "uptime_ms": 120132
+    },
+    "passed": true
+  },
+  "protected_baseline_preserved": true,
+  "reboot_required": false,
+  "reboot_validation_pending": true,
+  "physical_calibration_retest_pending": true,
+  "status": {
+    "package": "1169e1ef836b4911293a",
+    "kernel": "7.0.0-g122c2c22d838",
+    "owned": true,
+    "module_loaded": true,
+    "bus": 2,
+    "phase": "ready",
+    "client_present": true,
+    "stats": {
+      "polls": 5138,
+      "reports": 4,
+      "errors": 0,
+      "ack_errors": 0,
+      "downs": 1,
+      "ups": 1,
+      "active": 0,
+      "degraded": 0,
+      "wait_release": 0,
+      "suspended": 0,
+      "recovery_checks": 0,
+      "recoveries": 0,
+      "uptime_ms": 123936
+    }
+  }
+}

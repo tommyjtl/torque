@@ -1,0 +1,15 @@
+{
+  "user_reported_double_tap_opens_app": true,
+  "helper_sha256": "ced86b22382f57e84dc262465c6e748a19164007c2c1120dd00b57ccec7447d9",
+  "autostart_sha256": "e8c787829960ed16c9646a704ee8ab7d58ccd30f9ece7b8523b4f5b42aa0bf5b",
+  "autostart": "/home/arduino/.config/autostart/torque-desktop-touch.desktop",
+  "confirmed_pid": 24461,
+  "idempotent_start": {
+    "running": true,
+    "already_configured": true,
+    "restarted": false
+  },
+  "driver_changed": false,
+  "system_services_changed": false,
+  "reboot_persistence_tested": false
+}

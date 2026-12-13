@@ -1,0 +1,168 @@
+{
+  "connected_standalone_uno_q": true,
+  "mac_required": false,
+  "voice_model": "gpt-live-1",
+  "planner_model": "MiniMaxAI/MiniMax-M3.1-Flash",
+  "planner_provider": "Modular Cloud",
+  "gemma_or_jev_inference_enabled": false,
+  "shared_schema_version": 1,
+  "tests": {
+    "repository": 701,
+    "optional_skips": 16,
+    "native_focused_arm64": 74
+  },
+  "triangle": {
+    "passed": true,
+    "model": "MiniMaxAI/MiniMax-M3.1-Flash",
+    "model_calls": 7,
+    "elapsed_seconds": 21.38,
+    "synthetic_live_events": true,
+    "openai_model_calls": 0,
+    "microphone_opened": false,
+    "playback_started": false,
+    "last_stop": null,
+    "cleanup_completed": true,
+    "result": {
+      "runtime_records": {
+        "saved_document": {
+          "path": "projects/desktop-control/outputs/drawing-2fb9797d5281.png",
+          "file_verified": true,
+          "semantic_shape_verified": false
+        }
+      },
+      "planner_observation": "rgbPaint was opened, a centered triangle was drawn, and the drawing was saved and file-verified at projects/desktop-control/outputs/drawing-2fb9797d5281.png. Th"
+    },
+    "tools": [
+      "apps_list",
+      "app_open",
+      "paint_select",
+      "window_observe",
+      "draw_path",
+      "paint_save"
+    ],
+    "saved_document": {
+      "path": "projects/desktop-control/outputs/drawing-2fb9797d5281.png",
+      "sha256": "c513fbb2c2e91ea013c5b1ac60c4e630bb361ede254aad080a8d89426f8e4fae",
+      "bytes": 1132,
+      "ink_pixels": 594,
+      "file_verified": true,
+      "semantic_shape_verified": false
+    },
+    "desktop_leases_after": 0,
+    "daemon_epoch_unchanged": true
+  },
+  "diamond": {
+    "passed": true,
+    "model": "MiniMaxAI/MiniMax-M3.1-Flash",
+    "model_calls": 7,
+    "elapsed_seconds": 24.263,
+    "synthetic_live_events": true,
+    "openai_model_calls": 0,
+    "microphone_opened": false,
+    "playback_started": false,
+    "last_stop": null,
+    "cleanup_completed": true,
+    "result": {
+      "runtime_records": {
+        "saved_document": {
+          "path": "projects/desktop-control/outputs/drawing-650906c05965.png",
+          "file_verified": true,
+          "semantic_shape_verified": false
+        }
+      },
+      "planner_observation": "Opened a new private rgbPaint document and drew a centered diamond outline. The diamond is visibly confirmed in the canvas. Saved the file at projects/desktop-c"
+    },
+    "tools": [
+      "apps_list",
+      "app_open",
+      "paint_select",
+      "window_observe",
+      "draw_path",
+      "paint_save"
+    ],
+    "saved_document": {
+      "path": "projects/desktop-control/outputs/drawing-650906c05965.png",
+      "sha256": "88db741b193ce6bf4befafef5e6dababaa61072758d7fc1a348df03e420e7936",
+      "bytes": 1434,
+      "ink_pixels": 600,
+      "file_verified": true,
+      "semantic_shape_verified": false
+    },
+    "desktop_leases_after": 0,
+    "daemon_epoch_unchanged": true
+  },
+  "capture_privacy": {
+    "passed": true,
+    "overlay_visible_on_display": true,
+    "overlay_absent_from_app_capture": true,
+    "application_pixels_preserved": true,
+    "capture_source": "xcomposite-client-pixmap",
+    "input_events_sent": 0,
+    "model_calls": 0,
+    "synthetic_only": true,
+    "owned_fixture_closed": true
+  },
+  "native_approval": {
+    "passed": true,
+    "simulated_human_tapped_native_allow": true,
+    "authorized_click_received_by_fixture": true,
+    "result_has_operation_receipt": true,
+    "model_calls": 0,
+    "microphone_opened": false,
+    "synthetic_only": true,
+    "owned_fixture_closed": true
+  },
+  "runtime_rollout": {
+    "release_id": "0.2.0-dc60e0317ffc",
+    "daemon_epoch": "8a24805cbbf5465a9fe83f0621ea717b",
+    "daemon_epoch_changed": true,
+    "device_ready": true,
+    "mcu_boot_unchanged": true,
+    "settings_launcher_service_files_unchanged": true,
+    "unit_security_and_boot_enablement_unchanged": true,
+    "arduino_app_catalog_and_running_state_unchanged": true,
+    "model": "MiniMaxAI/MiniMax-M3.1-Flash",
+    "permission_mode": "auto",
+    "credential_ready": true,
+    "active_turn": false,
+    "pending_count": 0,
+    "desktop": {
+      "schema_version": 1,
+      "active_tasks": 0,
+      "stopped_tasks": []
+    },
+    "native_overlay_closed_after_checks": true
+  },
+  "runtime_updates": [
+    "4353bf04c6824fa08eb26e6d23910330",
+    "4ac456c8f5514b56902255f4ce57188a"
+  ],
+  "installed_python_source_parity": {
+    "matched": true,
+    "modules": 35
+  },
+  "new_spoken_voice_to_action_test_completed": false,
+  "mac_preview_ports_8874_8875_closed": true,
+  "installed_project_source_hashes_match": true,
+  "source_sha256": {
+    "projects/desktop-control/desktop_tools.py": "634f39fb130ff6a5a5f4e5b378ef9a953ff7c426ec147303a0a8ee5d5f0596c0",
+    "projects/desktop-control/desktop_plan.py": "89b5f952748071b7ab1fd1efd3fc92da27940dbeb126798a829d90b62e59b7e8",
+    "projects/desktop-control/desktop_service.py": "7a84b2f7e4485fe5a5ce1ef1f9899d4ff25bee19ea12725f4c3114c3e06521cb",
+    "projects/desktop-control/window_capture.py": "283b61bd0abd0b4eaff28ec7c19f6b949e2a41b5430352bffca4b857bf26bc83",
+    "projects/desktop-control/integrated_trial.py": "223c6b30c410aa39e27d16cac9b7e9e064e3f59bf706a9954b4bb3c55042f31e",
+    "projects/desktop-control/capture_check.py": "38e85a2034f21d3869bafa00df33a7af530bd1ab94e3bc1c2c3ae6cec5f2eb87",
+    "projects/desktop-control/approval_check.py": "d41a6beda9e789ff8fe4ede043e8485f312b5f935a6583c3d994738c1b866409",
+    "projects/desktop-control/native-voice/main.py": "579ef41f69277df69af02710d9ed2cf0473cccbe7375d691cdc17954a97528a9",
+    "projects/desktop-control/native-voice/desktop_info.py": "b226d1bbc969fe80393524fdbfe59572e640ed6c9012dc5b3f0e4bd1aef5c9cc",
+    "projects/desktop-control/native-voice/overlay_state.py": "7a4e3807a38b1352eb58ecc22a63475b95f5e0ab0a982885eee14ff16bdb1010",
+    "projects/desktop-control/native-voice/voice_exit.py": "7fb84cb14c7714b3079b228dfcd2c254bf2b8f7a359f18c6e4a7da9e9800bbb4",
+    "projects/desktop-control/native-voice/approval_state.py": "e3c471027c650cd862f9b3fd737f67bc271fef43a78abff417bfc36842168eac",
+    "projects/desktop-control/native-voice/conversation_context.py": "bc3700588d966540faa0753122b198d44d333f13bb144770ef31fb5cf46faa4f",
+    "projects/desktop-control/native-voice/mini_orb.py": "852977c5c69a95dd30067690b4bfebcbc05461e407a607cca9781db950818f6b",
+    "projects/desktop-control/native-voice/Torque-Desktop.desktop": "fa5368c50d7106a350d1199a356bec0a31f85b546b2c774a64294e08fd2237e0",
+    "projects/desktop-control/schemas/command.schema.json": "a937286f4e8e68bfc011ad27320eb8147eed0bc2c81c004a18f29d9fe072ac97",
+    "projects/desktop-control/schemas/decision.schema.json": "75d499e269023db11d02e84ec743af15e0ef469f10f65ba6201bd71ee68e3890",
+    "projects/desktop-control/schemas/result.schema.json": "1218188439bfe9c3af88ec65a688b54cf43bb9686f940a22f22e8597d306d600",
+    "projects/desktop-control/schemas/context.schema.json": "788aa24fdb3cec8161c69942ff2fa949669edfb140690b1e6f4a9f414bf0f763"
+  }
+}

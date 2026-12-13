@@ -76,7 +76,7 @@ def play(seconds, input_mode, seed, address=None):
                     raise
                 print('No readable keypad: running finite autoplay.')
         if keypad:
-            print('4/6 or knob down/up move; 5 or knob press pause; Escape exits.')
+            print('4/6 or knob down/up move; 5 or knob press pause; 0 exits (Escape also works).')
         else:
             print(f'Autoplay for {seconds:g} seconds.')
         board = stack.enter_context(Board())
@@ -99,7 +99,7 @@ def play(seconds, input_mode, seed, address=None):
                 quit_requested = False
                 for event in events:
                     if event.action == 'press':
-                        if event.key == 'ESC':
+                        if event.key in ('KP0', '0', 'ESC'):
                             quit_requested = True
                             break
                         game.press(event.key)

@@ -1,0 +1,55 @@
+{
+  "evidence_source": "User-pasted stdout from the staged probe; selected-field summary, not a saved original full report",
+  "probe_sha256": "4f775dbb1c54bf325b4aa36d4f2669790bd18b14ec2fbd577bddd5b877ce6061",
+  "phase": "identity-probe",
+  "bus_opened": true,
+  "kernel": "7.0.0-g122c2c22d838",
+  "linux_boot_id": "73976a34-506b-4c7a-8bf5-8840808a2e9f",
+  "bus": 0,
+  "bus_node": "soc@0/cci@5c1b000/i2c-bus@0",
+  "touch_status_before": "disabled",
+  "touch_status_after": "disabled",
+  "touch_clients_before": [],
+  "touch_clients_after": [],
+  "panel_driver_before": "ws_touchscreen",
+  "panel_driver_after": "ws_touchscreen",
+  "goodix_module_sha256": "4ea464546479a779ef7af57a9fc7e3643812e62c34b06d81f24470ac8b41f1e0",
+  "reads": [
+    {
+      "address": "0x14",
+      "product_id_bytes": [
+        57,
+        49,
+        49,
+        0
+      ],
+      "product_id": "911",
+      "expected_gt911_family": true,
+      "config_header_bytes": [
+        93,
+        224,
+        1,
+        128,
+        2,
+        5,
+        61,
+        32
+      ],
+      "config_summary": {
+        "version": 93,
+        "size_x": 480,
+        "size_y": 640,
+        "max_contacts": 5
+      }
+    }
+  ],
+  "elapsed_seconds": 0.0118960940000008,
+  "baseline_preserved": true,
+  "release_before": "0.2.0-fb7e73a14acb",
+  "release_after": "0.2.0-fb7e73a14acb",
+  "daemon_epoch_before": "2aab23816bc3484fac2d6b90661de0e5",
+  "daemon_epoch_after": "2aab23816bc3484fac2d6b90661de0e5",
+  "mcu_boot_id_before": 239017785,
+  "mcu_boot_id_after": 239017785,
+  "physical_touch_events_tested": false
+}

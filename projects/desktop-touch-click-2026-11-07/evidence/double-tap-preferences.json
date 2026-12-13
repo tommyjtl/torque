@@ -1,0 +1,17 @@
+{
+  "before": {
+    "/Net/DoubleClickDistance": 5,
+    "/Net/DoubleClickTime": 400
+  },
+  "requested": {
+    "/Net/DoubleClickDistance": 24,
+    "/Net/DoubleClickTime": 500
+  },
+  "scope": "arduino xsettings only",
+  "root_required": false,
+  "driver_changed": false,
+  "after": {
+    "/Net/DoubleClickDistance": 24,
+    "/Net/DoubleClickTime": 500
+  }
+}
